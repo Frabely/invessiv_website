@@ -11,7 +11,7 @@ import { COMPANY_CALENDLY } from "@/config/company";
 import { ContactSection } from "@/components/marketing/home/sections/contact-section/contact-section";
 import { FooterSection } from "@/components/marketing/home/sections/footer-section/footer-section";
 import { HeroSection } from "@/components/marketing/home/sections/hero-section/hero-section";
-import { HomeHeroPhoto } from "@/components/marketing/home/sections/hero-section/home-hero-photo/home-hero-photo";
+import { HomeHeroVideo } from "@/components/marketing/home/sections/hero-section/home-hero-video/home-hero-video";
 import { ProcessSection } from "@/components/marketing/home/sections/process-section/process-section";
 import { ReferencesSection } from "@/components/marketing/home/sections/references-section/references-section";
 import { QAndASection } from "@/components/marketing/home/sections/q-and-a-section/q-and-a-section";
@@ -107,7 +107,7 @@ export function HomePage() {
           }}
           secondaryCtaHref={SECTION_HREFS.services}
           title={heroSection.title}
-          visualSlot={<HomeHeroPhoto alt={ui.heroVisualAriaLabel} />}
+          visualSlot={<HomeHeroVideo alt={ui.heroVisualAriaLabel} />}
         />
 
         <LayoutShell>

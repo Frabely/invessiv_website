@@ -1,0 +1,3 @@
+[mcp_servers.higgsfield]
+url = "https://mcp.higgsfield.ai/mcp"
+default_tools_approval_mode = "prompt"

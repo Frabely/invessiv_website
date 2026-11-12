@@ -37,7 +37,7 @@ describe("HomeHeroPhoto", () => {
       name: "Moritz Hecht, persönlicher Ansprechpartner für Webdesign aus Chemnitz",
     });
 
-    expect(image.getAttribute("src")).toContain("hero_cutted.jpg");
+    expect(image.getAttribute("src")).toContain("hero-studio.jpg");
     expect(image).toHaveAttribute("data-fill", "true");
     expect(image).toHaveAttribute("data-priority", "true");
     expect(image).toHaveAttribute("fetchpriority", "high");

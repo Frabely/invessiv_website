@@ -1,0 +1,22 @@
+.root,
+.still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Hides the end-frame still where the video plays, so the first paint does not jump from the end frame to the start. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .still {
+    visibility: hidden;
+  }
+}

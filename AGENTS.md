@@ -213,5 +213,11 @@ Detailregeln stehen in den scope-spezifischen Dateien (siehe Index). Global gilt
 - PR enthält: Was/Warum, Screenshots (bei UI), Testplan, Risiko/Rollback, Security/Privacy-Impact.
 - Definition of Done: Akzeptanzkriterien erfüllt, relevante Tests grün, Security-/A11y-Auswirkungen geprüft,
   Monitoring/Logging für neue kritische Flows vorhanden, Rollback-Pfad im PR beschrieben.
+- **Kostenpflichtige MCP-Server (Higgsfield):** Für GPT/Codex und Claude gleichermaßen verbindlich. Tools des
+  Higgsfield-MCP (`higgsfield`) werden nur nach ausdrücklicher Bestätigung des Nutzers für genau diesen Aufruf
+  verwendet, auch für lesende Tools. Vor der Rückfrage Tool, Modell, Anzahl der Generierungen und Zweck nennen. Eine
+  Freigabe gilt nur für den genannten Aufruf, nicht für Folgeaufrufe, Wiederholungen oder Varianten. Die technische
+  Sperre liegt in `.codex/config.toml` (`default_tools_approval_mode = "prompt"`) bzw. lokal in
+  `.claude/settings.local.json` (`permissions.ask`) und wird nicht gelockert.
 - Kritische User-Flows mit strukturierten Events versehen (CTA-Klick, Formular-Submit) und Fehlerpfade observierbar
   halten; jede neue kritische Integration mit dokumentiertem Fallback.
