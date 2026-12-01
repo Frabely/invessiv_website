@@ -203,6 +203,16 @@ describe("ServicesSection", () => {
   it("renders all three web design packages in the picker", () => {
     const { container } = renderSection();
 
+    const picker = within(
+      screen.getByRole("group", { name: servicePickerName }),
+    );
+    for (const card of serviceCards.filter(
+      (entry) => entry.key !== "maintenance",
+    )) {
+      expect(picker.getByText(card.title)).toBeTruthy();
+      expect(picker.getByText(card.fit)).toBeTruthy();
+    }
+
     expect(
       within(screen.getByRole("group", { name: servicePickerName }))
         .getAllByRole("button")

@@ -251,12 +251,12 @@ const HOME_SECTIONS = [
       de: {
         title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
         description:
-          "Ich bin Moritz Hecht und entwickle verkaufspsychologisch durchdachte Websites, die dein Angebot verständlich vermitteln und Interessenten gezielt zur Anfrage führen.",
+          "Ich bin Moritz Hecht, Webdesigner aus Chemnitz. Ich entwickle Websites für Dienstleister und kleine Unternehmen. Kundenstimmen schaffen Vertrauen und kurze Kontaktwege bringen Anfragen direkt zu dir.",
       },
       en: {
         title: "Websites that build trust and bring you inquiries.",
         description:
-          "I’m Moritz Hecht, and I create conversion-focused websites that communicate your offer clearly and guide prospects toward an inquiry.",
+          "I’m Moritz Hecht, a web designer in Chemnitz. I build websites for service providers and small businesses. Customer stories build trust, and a simple contact form brings inquiries straight to you.",
       },
     },
   },
@@ -266,13 +266,13 @@ const HOME_SECTIONS = [
       de: {
         kicker: "Projekte & Kundenstimmen",
         title: "Was entsteht, wenn wir zusammenarbeiten?",
-        linkLabel: "Projekt im Detail ansehen",
+        linkLabel: "Webprojekt für {client} ansehen",
         referenceKeys: ["allmacher", "kolja"],
       },
       en: {
         kicker: "Projects & client voices",
         title: "What can we create together?",
-        linkLabel: "View project details",
+        linkLabel: "Explore the website project for {client}",
         referenceKeys: ["allmacher", "kolja"],
       },
     },
@@ -290,7 +290,7 @@ const HOME_SECTIONS = [
             title: "Landingpage",
             description:
               "Eine fokussierte Seite für ein konkretes Angebot, eine Kampagne oder ein klares Ziel.",
-            fit: "Ein einzelnes Angebot, das verständlich präsentiert und gezielt angefragt werden soll.",
+            fit: "Stelle ein einzelnes Angebot vor und führe Interessenten direkt zur Anfrage.",
             isRecommended: true,
             highlight: "ein klarer Auftritt mit einem eindeutigen Ziel",
             pricingHint: "Individuelles Angebot nach Ziel und Umfang",
@@ -308,7 +308,7 @@ const HOME_SECTIONS = [
             title: "Kompakte Website",
             description:
               "Eine übersichtliche Webpräsenz mit den wichtigsten Inhalten und mehreren Themenbereichen.",
-            fit: "Selbstständige und kleinere Unternehmen, die professionell sichtbar werden möchten.",
+            fit: "Zeige auf wenigen Seiten, was du anbietest, wer dahintersteht und wie man dich erreicht.",
             highlight: "alle wichtigen Inhalte in einem stimmigen Webauftritt",
             pricingHint: "Individuelles Angebot nach Aufbau und Umfang",
             delivery: "2–4 Wochen",
@@ -325,7 +325,7 @@ const HOME_SECTIONS = [
             title: "Business Website",
             description:
               "Eine umfangreichere, individuell aufgebaute Website für Unternehmen mit mehreren Leistungen und Wachstumsplänen.",
-            fit: "Unternehmen, die unterschiedliche Angebote klar vermitteln und ihren Webauftritt langfristig ausbauen möchten.",
+            fit: "Gib jeder Leistung eine eigene Seite, damit Kunden das passende Angebot finden.",
             highlight:
               "eine starke digitale Basis, die mit dem Unternehmen wachsen kann",
             pricingHint: "Individuelles Angebot nach Anforderungen und Tiefe",
@@ -372,7 +372,7 @@ const HOME_SECTIONS = [
             title: "Landing page",
             description:
               "A focused page for one specific offer, campaign, or clearly defined goal.",
-            fit: "A single offer that needs to be presented clearly and guide visitors toward an inquiry.",
+            fit: "Introduce one offer and give visitors a direct way to enquire about it.",
             isRecommended: true,
             highlight: "a focused presence built around one clear goal",
             pricingHint: "Individual quote based on goal and scope",
@@ -390,7 +390,7 @@ const HOME_SECTIONS = [
             title: "Compact Website",
             description:
               "A clear web presence with your essential content organised across several key topics.",
-            fit: "Self-employed professionals and smaller businesses that want a credible, professional presence online.",
+            fit: "Use a few pages to explain what you do, introduce yourself and share your contact details.",
             highlight: "all essential content in one coherent web presence",
             pricingHint: "Individual quote based on structure and scope",
             delivery: "2–4 weeks",
@@ -407,7 +407,7 @@ const HOME_SECTIONS = [
             title: "Business Website",
             description:
               "A more extensive, individually structured website for businesses with multiple services and plans for growth.",
-            fit: "Businesses that need to communicate different services clearly and expand their website over time.",
+            fit: "Give each service its own page so customers can find the offer that suits them.",
             highlight:
               "a strong digital foundation that can grow with your business",
             pricingHint: "Individual quote based on requirements and depth",

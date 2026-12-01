@@ -70,13 +70,15 @@ describe("ReferencesSection", () => {
       }
 
       expect(
-        within(teaser).getAllByRole("heading", {
-          name: reference.clientName,
-        })[0],
+        within(teaser).getByRole("heading", {
+          name: reference.title,
+        }),
       ).toBeInTheDocument();
       expect(within(teaser).getByText(reference.result)).toBeInTheDocument();
       expect(
-        within(teaser).getByRole("link", { name: section.linkLabel }),
+        within(teaser).getByRole("link", {
+          name: `Webprojekt für ${reference.clientName} ansehen`,
+        }),
       ).toHaveAttribute("href", `/de/references#${reference.imageKey}`);
     });
   });

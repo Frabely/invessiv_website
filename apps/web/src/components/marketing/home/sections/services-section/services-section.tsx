@@ -44,10 +44,6 @@ type ServicesSectionProps = {
   title: string;
 };
 
-function isPrimaryServiceKey(key: string): key is PrimaryServiceKey {
-  return PRIMARY_SERVICE_ORDER.some((serviceKey) => serviceKey === key);
-}
-
 export function ServicesSection({
   deliveryLabel,
   detailPageCtaLabel,
@@ -127,37 +123,44 @@ export function ServicesSection({
       >
         {serviceOptions.map((option) => {
           const optionServiceKey = option.serviceKey ?? option.key;
-          const isActive = optionServiceKey === selectedCard.key;
+          const card = primaryCards.find(
+            (entry) => entry.key === optionServiceKey,
+          );
+          if (!card) return null;
+          const isActive = card.key === selectedCard.key;
 
           return (
-            <button
-              aria-pressed={isActive}
-              className={`${styles.serviceChip}${
-                isActive ? ` ${styles.serviceChipActive}` : ""
-              }`}
-              key={option.key}
-              onClick={() => {
-                if (isPrimaryServiceKey(optionServiceKey)) {
+            <div className={styles.offer} key={option.key}>
+              <strong className={styles.offerTitle}>{card.title}</strong>
+              <p className={styles.offerSummary}>
+                {card.fit ?? card.description}
+              </p>
+              <button
+                aria-pressed={isActive}
+                className={`${styles.serviceChip}${
+                  isActive ? ` ${styles.serviceChipActive}` : ""
+                }`}
+                onClick={() => {
                   hasChosenServiceRef.current = true;
-                  setSelectedServiceKey(optionServiceKey);
-                }
-              }}
-              type="button"
-              {...(isActive
-                ? {}
-                : analyticsAttributes(AnalyticsEventName.OptionSelected, {
-                    group: AnalyticsOptionGroup.HomeServices,
-                    option: optionServiceKey,
-                  }))}
-            >
-              <span
-                className={
-                  isActive ? styles.selectedLabel : styles.serviceChipLabel
-                }
+                  setSelectedServiceKey(card.key);
+                }}
+                type="button"
+                {...(isActive
+                  ? {}
+                  : analyticsAttributes(AnalyticsEventName.OptionSelected, {
+                      group: AnalyticsOptionGroup.HomeServices,
+                      option: optionServiceKey,
+                    }))}
               >
-                {option.label}
-              </span>
-            </button>
+                <span
+                  className={
+                    isActive ? styles.selectedLabel : styles.serviceChipLabel
+                  }
+                >
+                  {option.label}
+                </span>
+              </button>
+            </div>
           );
         })}
       </div>

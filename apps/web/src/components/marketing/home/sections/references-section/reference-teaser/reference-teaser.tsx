@@ -45,7 +45,7 @@ export function ReferenceTeaser({
       <div className={styles.intro}>
         <div className={styles.header}>
           <EyebrowPill variant="subtle">{reference.industry}</EyebrowPill>
-          <h3 className={styles.name}>{reference.clientName}</h3>
+          <h3 className={styles.name}>{reference.title}</h3>
         </div>
         <div className={styles.result}>
           <p className={styles.resultLabel}>{labels.result}</p>
@@ -103,7 +103,7 @@ export function ReferenceTeaser({
           linkComponent={Link}
           {...referenceOpenedAttributes}
         >
-          {linkLabel}
+          {linkLabel.replace("{client}", reference.clientName)}
         </TertiaryCta>
       </div>
     </article>
