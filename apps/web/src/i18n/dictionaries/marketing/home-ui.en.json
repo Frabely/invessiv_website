@@ -108,12 +108,12 @@
     },
     {
       "key": "compact_website",
-      "label": "Build a professional online presence",
+      "label": "Showcase several services",
       "serviceKey": "upgrade"
     },
     {
       "key": "business_website",
-      "label": "Bring an extensive web project to life",
+      "label": "Build a website with custom features",
       "serviceKey": "web"
     }
   ],

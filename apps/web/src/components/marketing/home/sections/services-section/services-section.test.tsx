@@ -85,12 +85,12 @@ const serviceOptions = [
   },
   {
     key: "compact_website",
-    label: "Professionell online auftreten",
+    label: "Mehrere Leistungen vorstellen",
     serviceKey: "upgrade",
   },
   {
     key: "business_website",
-    label: "Ein umfangreiches Webprojekt umsetzen",
+    label: "Eine Website mit individuellen Funktionen aufbauen",
     serviceKey: "web",
   },
 ];
@@ -151,8 +151,11 @@ describe("ServicesSection", () => {
     ).getAllByRole("tab");
     expect(tabs.map((tab) => tab.textContent)).toEqual([
       tabName("Ein Angebot gezielt verkaufen", "Landingpage"),
-      tabName("Professionell online auftreten", "Kompakte Website"),
-      tabName("Ein umfangreiches Webprojekt umsetzen", "Business Website"),
+      tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
+      tabName(
+        "Eine Website mit individuellen Funktionen aufbauen",
+        "Business Website",
+      ),
     ]);
     expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual([
       "true",
@@ -215,7 +218,7 @@ describe("ServicesSection", () => {
     expect(offerChanges).toHaveLength(0);
 
     const tab = screen.getByRole("tab", {
-      name: tabName("Professionell online auftreten", "Kompakte Website"),
+      name: tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
     });
     fireEvent.click(tab);
     fireEvent.click(tab);
@@ -226,7 +229,7 @@ describe("ServicesSection", () => {
     expect(panel.getAttribute("data-card-key")).toBe("upgrade");
     expect(
       within(panel).getByRole("link", { name: ctaLabel }).dataset.projectGoal,
-    ).toBe("Professionell online auftreten");
+    ).toBe("Mehrere Leistungen vorstellen");
     expect(within(panel).queryByText("Ablauf & Kosten ansehen")).toBeNull();
     expect(trackAnalyticsEvent).toHaveBeenCalledTimes(1);
     expect(trackAnalyticsEvent).toHaveBeenCalledWith(
@@ -234,7 +237,7 @@ describe("ServicesSection", () => {
       { group: AnalyticsOptionGroup.HomeServices, option: "upgrade" },
     );
     expect(offerChanges.map((event) => event.detail)).toEqual([
-      { offerKey: "upgrade", projectGoal: "Professionell online auftreten" },
+      { offerKey: "upgrade", projectGoal: "Mehrere Leistungen vorstellen" },
     ]);
   });
 
@@ -247,7 +250,7 @@ describe("ServicesSection", () => {
 
     const selected = screen.getByRole("tab", { selected: true });
     expect(selected.textContent).toBe(
-      tabName("Professionell online auftreten", "Kompakte Website"),
+      tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
     );
     expect(document.activeElement).toBe(selected);
     expect(screen.getByRole("tabpanel").getAttribute("data-card-key")).toBe(

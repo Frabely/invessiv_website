@@ -108,12 +108,12 @@
     },
     {
       "key": "compact_website",
-      "label": "Professionell online auftreten",
+      "label": "Mehrere Leistungen vorstellen",
       "serviceKey": "upgrade"
     },
     {
       "key": "business_website",
-      "label": "Ein umfangreiches Webprojekt umsetzen",
+      "label": "Eine Website mit individuellen Funktionen aufbauen",
       "serviceKey": "web"
     }
   ],

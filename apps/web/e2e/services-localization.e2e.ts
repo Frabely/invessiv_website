@@ -31,11 +31,11 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     imprintPageTitle: "Impressum",
     heading: "Was hast du mit deiner Website vor?",
     detailLinkLabel: "Mehr zu Landingpages",
-    growthChip: "Ein umfangreiches Webprojekt umsetzen",
+    growthChip: "Eine Website mit individuellen Funktionen aufbauen",
     intentChips: [
       "Ein Angebot gezielt verkaufen",
-      "Professionell online auftreten",
-      "Ein umfangreiches Webprojekt umsetzen",
+      "Mehrere Leistungen vorstellen",
+      "Eine Website mit individuellen Funktionen aufbauen",
     ],
     landingChip: "Ein Angebot gezielt verkaufen",
     maintenanceTitle: "Wartung & Support",
@@ -57,11 +57,11 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     imprintPageTitle: "Legal Notice",
     heading: "What are you planning for your website?",
     detailLinkLabel: "More about landing pages",
-    growthChip: "Bring an extensive web project to life",
+    growthChip: "Build a website with custom features",
     intentChips: [
       "Sell one offer with clear focus",
-      "Build a professional online presence",
-      "Bring an extensive web project to life",
+      "Showcase several services",
+      "Build a website with custom features",
     ],
     landingChip: "Sell one offer with clear focus",
     maintenanceTitle: "Maintenance & support",
@@ -91,6 +91,11 @@ test("root permanently redirects to /de", async ({ request }) => {
 });
 
 for (const expectations of LOCALE_EXPECTATIONS) {
+  const homeImagePath = `/og/home-${expectations.htmlLang}.png`;
+  const homeImageUrlPattern = new RegExp(
+    `/og/home-${expectations.htmlLang}\\.png$`,
+  );
+
   test(`service CTA labels fit their buttons for ${expectations.localePath}`, async ({
     page,
   }) => {
@@ -138,7 +143,7 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     expect(html).toContain('rel="canonical"');
     expect(html).toContain('property="og:image"');
     expect(html).toContain('name="twitter:image"');
-    expect(html).toContain("/og/landing.png");
+    expect(html).toContain(homeImagePath);
     expect(html).toContain('name="description"');
   });
 
@@ -162,11 +167,11 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      /\/og\/landing\.png$/,
+      homeImageUrlPattern,
     );
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       "content",
-      /\/og\/landing\.png$/,
+      homeImageUrlPattern,
     );
     await expect(
       page.locator(`#footer a[href="${expectations.imprintHref}"]`).first(),
@@ -210,7 +215,7 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     await expect(
       servicesSection
         .locator('[data-card-key="web"]')
-        .getByText(expectations.webTitle, { exact: true }),
+        .getByRole("heading", { name: expectations.webTitle, exact: true }),
     ).toBeVisible();
     await expect(
       servicesSection

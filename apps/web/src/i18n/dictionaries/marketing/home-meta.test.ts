@@ -10,7 +10,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
     );
     expect(content.description).toBe(
-      "Webdesign aus Chemnitz für Dienstleister und kleine Unternehmen. Plane deine neue Website im kostenlosen Erstgespräch mit Moritz Hecht.",
+      "Webdesign aus Chemnitz für Dienstleister und kleine Unternehmen. Kläre mit Moritz Hecht im kostenlosen Erstgespräch, was deine Website braucht.",
     );
     expect(content.serviceName).toBe("Webdesign und Landingpages aus Chemnitz");
     expect(content.serviceType).toBe(
@@ -27,7 +27,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Web Design from Chemnitz",
     );
     expect(content.description).toBe(
-      "Web design in Chemnitz for service providers and small businesses. Plan your new website with Moritz Hecht in a free consultation.",
+      "Web design in Chemnitz for service providers and small businesses. Talk to Moritz Hecht about what your website needs in a free consultation.",
     );
     expect(content.serviceName).toBe(
       "Web design and landing pages from Chemnitz",

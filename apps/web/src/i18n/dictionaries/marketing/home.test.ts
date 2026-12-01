@@ -305,7 +305,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
       description:
-        "Ich bin Moritz Hecht, Webdesigner aus Chemnitz. Ich entwickle Websites für Dienstleister und kleine Unternehmen. Kundenstimmen schaffen Vertrauen und kurze Kontaktwege bringen Anfragen direkt zu dir.",
+        "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Schon vor dem ersten Kontakt erfahren Besucher, wer du bist, wie du ihnen helfen kannst und warum sie dir vertrauen können.",
     });
     expect(getHomeUiContent("de")).toMatchObject({
       heroPrimaryCta: "Kostenloses Erstgespräch anfragen",
@@ -326,7 +326,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites that build trust and bring you inquiries.",
       description:
-        "I’m Moritz Hecht, a web designer in Chemnitz. I build websites for service providers and small businesses. Customer stories build trust, and easy ways to get in touch bring inquiries straight to you.",
+        "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Before they get in touch, visitors can see who you are, how you can help and why they can trust you.",
     });
     expect(getHomeUiContent("en")).toMatchObject({
       heroPrimaryCta: "Request a free consultation",

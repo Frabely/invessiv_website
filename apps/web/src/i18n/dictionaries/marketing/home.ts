@@ -251,12 +251,12 @@ const HOME_SECTIONS = [
       de: {
         title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
         description:
-          "Ich bin Moritz Hecht, Webdesigner aus Chemnitz. Ich entwickle Websites für Dienstleister und kleine Unternehmen. Kundenstimmen schaffen Vertrauen und kurze Kontaktwege bringen Anfragen direkt zu dir.",
+          "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Schon vor dem ersten Kontakt erfahren Besucher, wer du bist, wie du ihnen helfen kannst und warum sie dir vertrauen können.",
       },
       en: {
         title: "Websites that build trust and bring you inquiries.",
         description:
-          "I’m Moritz Hecht, a web designer in Chemnitz. I build websites for service providers and small businesses. Customer stories build trust, and easy ways to get in touch bring inquiries straight to you.",
+          "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Before they get in touch, visitors can see who you are, how you can help and why they can trust you.",
       },
     },
   },
@@ -307,7 +307,7 @@ const HOME_SECTIONS = [
             iconAlt: "Kompakte Website Icon",
             title: "Kompakte Website",
             description:
-              "Eine übersichtliche Webpräsenz mit den wichtigsten Inhalten und mehreren Themenbereichen.",
+              "Eine übersichtliche Website für mehrere Leistungen und die wichtigsten Infos zu deinem Unternehmen.",
             fit: "Zeige auf wenigen Seiten, was du anbietest, wer dahintersteht und wie man dich erreicht.",
             highlight: "alle wichtigen Inhalte in einem stimmigen Webauftritt",
             pricingHint: "Individuelles Angebot nach Aufbau und Umfang",
@@ -324,14 +324,15 @@ const HOME_SECTIONS = [
             iconAlt: "Business Website Icon",
             title: "Business Website",
             description:
-              "Eine umfangreichere, individuell aufgebaute Website für Unternehmen mit mehreren Leistungen und Wachstumsplänen.",
-            fit: "Gib jeder Leistung eine eigene Seite, damit Kunden das passende Angebot finden.",
+              "Eine individuell aufgebaute Website mit vielen Unterseiten und Platz für komplexe Funktionen.",
+            fit: "Für große Webprojekte, die du langfristig ausbauen oder mit bestehenden Systemen verbinden möchtest.",
             highlight:
               "eine starke digitale Basis, die mit dem Unternehmen wachsen kann",
             pricingHint: "Individuelles Angebot nach Anforderungen und Tiefe",
             delivery: "ab 4 Wochen",
             included: [
-              "Strategische Struktur für mehrere Leistungen",
+              "Klare Struktur für viele Unterseiten",
+              "Bei Bedarf mit CMS und Anbindung externer Systeme über APIs",
               "Eigenständiges Design passend zu deinem Unternehmen",
               "Ausbaubar Richtung Web-App: Login, Kundenbereich, eigenes Backend",
             ],
@@ -389,7 +390,7 @@ const HOME_SECTIONS = [
             iconAlt: "Compact website icon",
             title: "Compact Website",
             description:
-              "A clear web presence with your essential content organised across several key topics.",
+              "A clear website for several services and the essentials about your business.",
             fit: "Use a few pages to explain what you do, introduce yourself and share your contact details.",
             highlight: "all essential content in one coherent web presence",
             pricingHint: "Individual quote based on structure and scope",
@@ -406,14 +407,15 @@ const HOME_SECTIONS = [
             iconAlt: "Business website icon",
             title: "Business Website",
             description:
-              "A more extensive, individually structured website for businesses with multiple services and plans for growth.",
-            fit: "Give each service its own page so customers can find the offer that suits them.",
+              "A custom website with many pages and room for more complex features.",
+            fit: "For large web projects you want to expand over time or connect to existing systems.",
             highlight:
               "a strong digital foundation that can grow with your business",
             pricingHint: "Individual quote based on requirements and depth",
             delivery: "from 4 weeks",
             included: [
-              "Strategic structure for multiple services",
+              "Clear structure for many pages",
+              "CMS and external system integrations via APIs when needed",
               "A distinctive design tailored to your business",
               "Extendable toward a web app: login, client area, own backend",
             ],
