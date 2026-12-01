@@ -53,11 +53,10 @@ export function ReferenceTeaser({
         </div>
       </div>
 
-      <Link
-        aria-hidden="true"
+      <TertiaryCta
         className={styles.media}
         href={projectHref}
-        tabIndex={-1}
+        linkComponent={Link}
         {...referenceOpenedAttributes}
       >
         <ReferenceCollage
@@ -66,7 +65,8 @@ export function ReferenceTeaser({
           shots={reference.shots}
           sizes={COLLAGE_IMAGE_SIZES}
         />
-      </Link>
+        {linkLabel.replace("{client}", reference.clientName)}
+      </TertiaryCta>
 
       <div className={styles.details}>
         {reference.testimonial ? (
@@ -96,15 +96,6 @@ export function ReferenceTeaser({
             />
           </div>
         ) : null}
-
-        <TertiaryCta
-          className={styles.link}
-          href={projectHref}
-          linkComponent={Link}
-          {...referenceOpenedAttributes}
-        >
-          {linkLabel.replace("{client}", reference.clientName)}
-        </TertiaryCta>
       </div>
     </article>
   );

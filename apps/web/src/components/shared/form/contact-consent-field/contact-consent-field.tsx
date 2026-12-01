@@ -43,6 +43,7 @@ export function ContactConsentField<TValues extends FieldValues>({
         aria-describedby={errorId}
         aria-invalid={errorMessage ? "true" : undefined}
         className={checkboxClassName}
+        required
       />
       <span className={styles.text}>
         {consentLabel}{" "}
@@ -51,7 +52,7 @@ export function ContactConsentField<TValues extends FieldValues>({
             {privacyLabel}
           </TertiaryCta>
           {privacySuffix}
-          <FormRequiredMarker className={styles.requiredMarker} />
+          <FormRequiredMarker className={styles.requiredMarker} decorative />
         </span>
       </span>
       <p

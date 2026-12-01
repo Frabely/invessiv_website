@@ -35,7 +35,9 @@ describe("FooterSection", () => {
       screen.getByText("© 2026 Invessiv. Alle Rechte vorbehalten."),
     ).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: "Referenzen" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Alle Webdesign-Referenzen" })
+        .getAttribute("href"),
     ).toBe("/de/references");
     expect(screen.queryByRole("link", { name: "Invessiv" })).toBeNull();
     expect(
