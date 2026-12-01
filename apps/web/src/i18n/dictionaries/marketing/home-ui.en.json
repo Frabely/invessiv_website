@@ -119,10 +119,10 @@
   ],
   "servicesPrimaryCta": "Request a free consultation",
   "servicesPrimaryCtaLabels": {
-    "landing": "Plan your landing page in a free consultation",
-    "web": "Plan your business website in a free consultation",
+    "landing": "Discuss your landing page",
+    "web": "Discuss your business website",
     "process": "Request a free consultation",
-    "upgrade": "Plan your compact website in a free consultation",
+    "upgrade": "Discuss your compact website",
     "maintenance": "Request a free consultation"
   },
   "servicesDetailPageCta": "More about landing pages",

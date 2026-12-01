@@ -1,6 +1,3 @@
-"use client";
-
-import type { CSSProperties } from "react";
 import { AnalyticsCtaId } from "@/common/constants/analytics/analytics-cta-id";
 import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event-name";
 import { AnalyticsTarget } from "@/common/constants/analytics/analytics-target";
@@ -11,93 +8,84 @@ import type { PrimaryServiceCardData } from "@/common/contracts/marketing";
 
 import { ServiceActionCta } from "../service-action-cta/service-action-cta";
 import { ServiceCardIcon } from "../service-card-icon";
-import styles from "../services-section.module.css";
+import styles from "./service-panel.module.css";
 
-type SelectedServiceProps = {
+type ServicePanelProps = {
+  card: PrimaryServiceCardData;
   ctaLabel: string;
   ctaProjectGoal: string;
   defaultDeliveryLabel: string;
   detailHref?: string;
   detailPageCtaLabel: string;
+  id: string;
+  isActive: boolean;
   recommendedBadgeLabel: string;
-  selectedCard: PrimaryServiceCardData;
+  tabId: string;
 };
 
-const CALENDAR_ICON_MASK_STYLE = {
-  WebkitMaskImage: 'url("/services/calender-icon.svg")',
-  maskImage: 'url("/services/calender-icon.svg")',
-} satisfies CSSProperties;
-
-export function SelectedService({
+export function ServicePanel({
+  card,
   ctaLabel,
   ctaProjectGoal,
   defaultDeliveryLabel,
   detailHref,
   detailPageCtaLabel,
+  id,
+  isActive,
   recommendedBadgeLabel,
-  selectedCard,
-}: SelectedServiceProps) {
-  const selectedDeliveryLabel =
-    selectedCard.deliveryLabel ?? defaultDeliveryLabel;
-  const selectedTitle = selectedCard.title.replace(
-    "Prozessoptimierung",
-    "Prozess\u00ADoptimierung",
-  );
-  const selectedDescription = selectedCard.description;
-
+  tabId,
+}: ServicePanelProps) {
   return (
-    <article
-      aria-label={selectedCard.title}
-      className={styles.activeService}
-      data-card-key={selectedCard.key}
+    <div
+      aria-labelledby={tabId}
+      className={styles.panel}
+      data-card-key={card.key}
       data-service-card="true"
-      data-service-variant="active"
+      data-service-variant={isActive ? "active" : undefined}
+      hidden={!isActive}
+      id={id}
+      role="tabpanel"
     >
-      <div className={styles.activeMain}>
-        <div className={styles.activeHeading}>
-          <ServiceCardIcon
-            iconAlt={selectedCard.iconAlt}
-            iconSrc={selectedCard.iconSrc}
-          />
-          <div className={styles.activeHeadingText}>
-            <p className={styles.activeEyebrow}>{recommendedBadgeLabel}</p>
-            <h3 className={styles.activeTitle}>
+      <div className={styles.main}>
+        <div className={styles.heading}>
+          <ServiceCardIcon iconAlt={card.iconAlt} iconSrc={card.iconSrc} />
+          <div className={styles.headingText}>
+            <p className={styles.eyebrow}>{recommendedBadgeLabel}</p>
+            <h3 className={styles.title}>
               <span>
-                {selectedTitle}
+                {card.title}
                 <span aria-hidden="true" className={styles.titleDot}>
                   .
                 </span>
               </span>
             </h3>
+            {card.fit ? <p className={styles.fit}>{card.fit}</p> : null}
           </div>
         </div>
 
-        <div className={styles.activeSummary}>
-          {selectedDescription ? (
-            <p className={styles.activeDescription}>{selectedDescription}</p>
+        <div className={styles.summary}>
+          {card.description ? (
+            <p className={styles.description}>{card.description}</p>
           ) : null}
 
           <ul className={styles.bulletList}>
-            {selectedCard.included.slice(0, 4).map((bullet) => (
+            {card.included.slice(0, 4).map((bullet) => (
               <li key={bullet}>{bullet}</li>
             ))}
           </ul>
         </div>
       </div>
 
-      <aside className={styles.activeAside}>
-        <div className={styles.timeBlock}>
-          <div className={styles.timeHeader}>
-            <span aria-hidden="true" className={styles.timeIcon}>
-              <span
-                className={styles.timeIconImage}
-                style={CALENDAR_ICON_MASK_STYLE}
-              />
-            </span>
-            <div className={styles.timeText}>
-              <p className={styles.timeLabel}>{selectedDeliveryLabel}</p>
-              <p className={styles.timeValue}>{selectedCard.delivery}</p>
-            </div>
+      <aside className={styles.aside}>
+        <div className={styles.timeHeader}>
+          <span aria-hidden="true" className={styles.timeIcon}>
+            <span className={styles.timeIconImage} />
+          </span>
+          <div className={styles.timeText}>
+            <p className={styles.timeLabel}>
+              {card.deliveryLabel ?? defaultDeliveryLabel}
+            </p>
+            <p className={styles.timeValue}>{card.delivery}</p>
           </div>
         </div>
 
@@ -105,7 +93,7 @@ export function SelectedService({
           <PrimaryCtaLink
             className={styles.primaryCta}
             data-project-goal={ctaProjectGoal}
-            data-project-offer={selectedCard.key}
+            data-project-offer={card.key}
             href={SECTION_HREFS.contact}
             {...analyticsAttributes(AnalyticsEventName.CtaClicked, {
               cta: AnalyticsCtaId.HomeServicesSelect,
@@ -128,6 +116,6 @@ export function SelectedService({
           ) : null}
         </div>
       </aside>
-    </article>
+    </div>
   );
 }

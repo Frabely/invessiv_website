@@ -100,10 +100,11 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     for (const width of [320, 360, 390, 768, 1120, 1280]) {
       await page.setViewportSize({ width, height: 840 });
       for (const name of expectations.intentChips) {
-        const option = services.getByRole("button", { name, exact: true });
+        const option = services.getByRole("tab", { name });
         await option.click();
-        await expect(option).toHaveAttribute("aria-pressed", "true");
+        await expect(option).toHaveAttribute("aria-selected", "true");
         const fits = await services
+          .getByRole("tabpanel")
           .locator("a[data-project-offer]")
           .evaluate((link) => {
             const button = link.getBoundingClientRect();
@@ -111,6 +112,8 @@ for (const expectations of LOCALE_EXPECTATIONS) {
             range.selectNodeContents(link);
             const text = range.getBoundingClientRect();
             return (
+              (link.getAttribute("data-project-offer") !== "upgrade" ||
+                range.getClientRects().length === 1) &&
               button.left >= -1 &&
               button.right <= innerWidth + 1 &&
               text.left >= button.left - 1 &&
@@ -183,24 +186,26 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     );
     await expect(
       servicesSection.locator('[data-service-card="true"]'),
-    ).toHaveCount(1);
+    ).toHaveCount(expectations.intentChips.length);
+    await expect(servicesSection.getByRole("tabpanel")).toHaveCount(1);
     await expect(
       servicesSection.locator('[data-card-key="landing"]'),
     ).toBeVisible();
     await expect(
       servicesSection.locator('[data-card-key="process"]'),
     ).toHaveCount(0);
-    await expect(
-      servicesSection.getByRole("group").getByRole("button"),
-    ).toHaveText(expectations.intentChips);
+    const tabs = servicesSection.getByRole("tab");
+    await expect(tabs).toHaveCount(expectations.intentChips.length);
+    for (const [index, answer] of expectations.intentChips.entries()) {
+      await expect(
+        tabs.nth(index).getByText(answer, { exact: true }),
+      ).toBeVisible();
+    }
     await expect(
       servicesSection.getByText(expectations.maintenanceTitle, { exact: true }),
     ).toHaveCount(0);
-    await expect(
-      servicesSection.getByRole("button", { name: expectations.growthChip }),
-    ).toBeVisible();
     await servicesSection
-      .getByRole("button", { name: expectations.growthChip })
+      .getByRole("tab", { name: expectations.growthChip })
       .click();
     await expect(
       servicesSection
@@ -213,13 +218,15 @@ for (const expectations of LOCALE_EXPECTATIONS) {
         .getByText(expectations.webAppTeaser, { exact: true }),
     ).toBeVisible();
     await servicesSection
-      .getByRole("button", { name: expectations.landingChip })
+      .getByRole("tab", { name: expectations.landingChip })
       .click();
     await expect(
       servicesSection.locator('[data-card-key="landing"]'),
     ).toBeVisible();
     await expect(
-      servicesSection.getByText(expectations.recommendedBadge, { exact: true }),
+      servicesSection
+        .getByRole("tabpanel")
+        .getByText(expectations.recommendedBadge, { exact: true }),
     ).toBeVisible();
 
     const landingCard = servicesSection
