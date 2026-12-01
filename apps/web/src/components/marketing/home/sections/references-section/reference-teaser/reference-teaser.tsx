@@ -32,6 +32,7 @@ export function ReferenceTeaser({
   referencesHref,
 }: ReferenceTeaserProps) {
   const projectHref = `${referencesHref}${REFERENCE_SECTION_HREFS[reference.imageKey]}`;
+  const projectLinkLabel = linkLabel.replace("{client}", reference.clientName);
   const referenceOpenedAttributes = analyticsAttributes(
     AnalyticsEventName.ReferenceOpened,
     {
@@ -54,6 +55,7 @@ export function ReferenceTeaser({
       </div>
 
       <TertiaryCta
+        aria-label={projectLinkLabel}
         className={styles.media}
         href={projectHref}
         linkComponent={Link}
@@ -65,7 +67,7 @@ export function ReferenceTeaser({
           shots={reference.shots}
           sizes={COLLAGE_IMAGE_SIZES}
         />
-        {linkLabel.replace("{client}", reference.clientName)}
+        {projectLinkLabel}
       </TertiaryCta>
 
       <div className={styles.details}>

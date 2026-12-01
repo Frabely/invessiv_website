@@ -24,8 +24,10 @@ export function ReferenceIndexCard({
   priority,
   shots,
 }: ReferenceIndexCardProps) {
+  const labelId = `reference-index-label-${imageKey}`;
   return (
     <a
+      aria-labelledby={labelId}
       className={styles.card}
       href={`#${REFERENCE_SECTION_IDS[imageKey]}`}
       {...analyticsAttributes(AnalyticsEventName.ReferenceOpened, {
@@ -39,7 +41,7 @@ export function ReferenceIndexCard({
         shots={shots}
         sizes={COLLAGE_IMAGE_SIZES}
       />
-      <span className={styles.copy}>
+      <span className={styles.copy} id={labelId}>
         <span className={styles.name}>{clientName}</span>
         <span className={styles.industry}>{industry}</span>
       </span>

@@ -346,8 +346,10 @@
   text-align: center;
 }
 
-.primaryCta {
-  white-space: nowrap;
+.actionRow > .primaryCta {
+  padding-block: 0.65rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 760px) {

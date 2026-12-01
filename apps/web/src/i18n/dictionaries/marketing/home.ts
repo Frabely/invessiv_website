@@ -256,7 +256,7 @@ const HOME_SECTIONS = [
       en: {
         title: "Websites that build trust and bring you inquiries.",
         description:
-          "I’m Moritz Hecht, a web designer in Chemnitz. I build websites for service providers and small businesses. Customer stories build trust, and a simple contact form brings inquiries straight to you.",
+          "I’m Moritz Hecht, a web designer in Chemnitz. I build websites for service providers and small businesses. Customer stories build trust, and easy ways to get in touch bring inquiries straight to you.",
       },
     },
   },
@@ -372,7 +372,7 @@ const HOME_SECTIONS = [
             title: "Landing page",
             description:
               "A focused page for one specific offer, campaign, or clearly defined goal.",
-            fit: "Introduce one offer and give visitors a direct way to enquire about it.",
+            fit: "Introduce one offer and give visitors a direct way to inquire about it.",
             isRecommended: true,
             highlight: "a focused presence built around one clear goal",
             pricingHint: "Individual quote based on goal and scope",

@@ -91,6 +91,39 @@ test("root permanently redirects to /de", async ({ request }) => {
 });
 
 for (const expectations of LOCALE_EXPECTATIONS) {
+  test(`service CTA labels fit their buttons for ${expectations.localePath}`, async ({
+    page,
+  }) => {
+    await page.goto(expectations.localePath);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const services = page.locator("#services");
+    for (const width of [320, 360, 390, 768, 1120, 1280]) {
+      await page.setViewportSize({ width, height: 840 });
+      for (const name of expectations.intentChips) {
+        const option = services.getByRole("button", { name, exact: true });
+        await option.click();
+        await expect(option).toHaveAttribute("aria-pressed", "true");
+        const fits = await services
+          .locator("a[data-project-offer]")
+          .evaluate((link) => {
+            const button = link.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(link);
+            const text = range.getBoundingClientRect();
+            return (
+              button.left >= -1 &&
+              button.right <= innerWidth + 1 &&
+              text.left >= button.left - 1 &&
+              text.right <= button.right + 1 &&
+              text.top >= button.top - 1 &&
+              text.bottom <= button.bottom + 1
+            );
+          });
+        expect(fits, `${name} at ${width}px`).toBe(true);
+      }
+    }
+  });
+
   test(`server metadata is correct for ${expectations.localePath}`, async ({
     request,
   }) => {

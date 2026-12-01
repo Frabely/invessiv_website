@@ -326,7 +326,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites that build trust and bring you inquiries.",
       description:
-        "I’m Moritz Hecht, a web designer in Chemnitz. I build websites for service providers and small businesses. Customer stories build trust, and a simple contact form brings inquiries straight to you.",
+        "I’m Moritz Hecht, a web designer in Chemnitz. I build websites for service providers and small businesses. Customer stories build trust, and easy ways to get in touch bring inquiries straight to you.",
     });
     expect(getHomeUiContent("en")).toMatchObject({
       heroPrimaryCta: "Request a free consultation",

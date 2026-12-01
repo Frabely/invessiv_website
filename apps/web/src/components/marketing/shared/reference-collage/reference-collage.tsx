@@ -23,7 +23,6 @@ export function ReferenceCollage({
 }: ReferenceCollageProps) {
   return (
     <span
-      aria-hidden="true"
       className={styles.collage}
       data-device={REFERENCE_IMAGE_DEVICE[imageKey]}
     >
@@ -34,7 +33,7 @@ export function ReferenceCollage({
           key={shot.shotKey}
         >
           <Image
-            alt=""
+            alt={shot.alt}
             className={styles.image}
             priority={priority && index === 0}
             sizes={sizes}
