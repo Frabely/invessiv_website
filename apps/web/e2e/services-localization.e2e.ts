@@ -40,8 +40,7 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     landingChip: "Ein Angebot gezielt verkaufen",
     maintenanceTitle: "Wartung & Support",
     recommendedBadge: "Empfohlen für dich",
-    webAppTeaser:
-      "Ausbaubar Richtung Web-App: Login, Kundenbereich, eigenes Backend",
+    webAppTeaser: "Auf Wunsch ein geschützter Bereich für deine Kunden",
     navAriaLabel: "Hauptnavigation",
     privacyPageTitle: "Datenschutzerklärung",
     privacyHref: "/de/privacy",
@@ -66,8 +65,7 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     landingChip: "Sell one offer with clear focus",
     maintenanceTitle: "Maintenance & support",
     recommendedBadge: "Recommended for you",
-    webAppTeaser:
-      "Extendable toward a web app: login, client area, own backend",
+    webAppTeaser: "An optional private area for your clients",
     navAriaLabel: "Primary navigation",
     privacyPageTitle: "Privacy Policy",
     privacyHref: "/en/privacy",

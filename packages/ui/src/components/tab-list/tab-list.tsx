@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, type ReactNode, useRef } from "react";
 import { TabListVariant } from "@invessiv/common/constants/ui/tab-list-variants";
+import { useMediaQuery } from "../../hooks/use-media-query";
 import styles from "./tab-list.module.css";
 
 type TabListProps<Value extends string> = {
@@ -37,6 +38,10 @@ export function TabList<Value extends string>({
   variant = TabListVariant.Default,
 }: TabListProps<Value>) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Mirrors the 760px layout breakpoint in tab-list.module.css.
+  const isVertical = useMediaQuery(
+    variant === TabListVariant.Prominent ? "(width < 760px)" : null,
+  );
   const activeIndex = Math.max(
     0,
     items.findIndex((item) => item.value === activeValue),
@@ -44,18 +49,10 @@ export function TabList<Value extends string>({
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (disabled || items.length < 2) return;
-    // The prominent variant stacks vertically on narrow screens, so it also follows the vertical arrows.
-    const followsVerticalArrows = variant === TabListVariant.Prominent;
     let nextIndex: number | null = null;
-    if (
-      event.key === "ArrowRight" ||
-      (followsVerticalArrows && event.key === "ArrowDown")
-    )
+    if (event.key === (isVertical ? "ArrowDown" : "ArrowRight"))
       nextIndex = (activeIndex + 1) % items.length;
-    if (
-      event.key === "ArrowLeft" ||
-      (followsVerticalArrows && event.key === "ArrowUp")
-    )
+    if (event.key === (isVertical ? "ArrowUp" : "ArrowLeft"))
       nextIndex = (activeIndex - 1 + items.length) % items.length;
     if (event.key === "Home") nextIndex = 0;
     if (event.key === "End") nextIndex = items.length - 1;
@@ -70,6 +67,7 @@ export function TabList<Value extends string>({
   return (
     <div
       aria-label={ariaLabel}
+      aria-orientation={isVertical ? "vertical" : "horizontal"}
       className={className ? `${styles.list} ${className}` : styles.list}
       data-variant={variant}
       role="tablist"

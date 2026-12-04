@@ -4,10 +4,10 @@ import { AnalyticsOptionGroup } from "@/common/constants/analytics/analytics-opt
 import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event-name";
 import { analyticsAttributes } from "@/common/patterns/analytics/analytics-properties";
 import { useCallback, useRef, useState } from "react";
+import { useMediaQuery } from "@invessiv/ui";
 
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import type { Locale } from "@/config/i18n";
-import { useMediaQuery } from "@/hooks/marketing/use-media-query";
 import { useStaggeredSectionReveal } from "@/hooks/marketing/use-staggered-section-reveal";
 import type { LandingAudienceContent } from "@/i18n/dictionaries/landing/audience";
 import { AudienceDetailPanel } from "./audience-detail-panel/audience-detail-panel";

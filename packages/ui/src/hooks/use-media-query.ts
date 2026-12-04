@@ -10,10 +10,10 @@ import { useCallback, useSyncExternalStore } from "react";
  * after hydration. Use it for behaviour that only starts on interaction, and
  * leave first-paint layout to CSS.
  */
-export function useMediaQuery(query: string): boolean {
+export function useMediaQuery(query: string | null): boolean {
   const subscribe = useCallback(
     (onStoreChange: () => void) => {
-      if (!window.matchMedia) {
+      if (!query || !window.matchMedia) {
         return () => {};
       }
 
@@ -28,7 +28,7 @@ export function useMediaQuery(query: string): boolean {
   );
 
   const getSnapshot = useCallback(() => {
-    if (!window.matchMedia) {
+    if (!query || !window.matchMedia) {
       return false;
     }
 

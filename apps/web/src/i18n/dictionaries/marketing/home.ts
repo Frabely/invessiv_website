@@ -251,12 +251,12 @@ const HOME_SECTIONS = [
       de: {
         title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
         description:
-          "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Schon vor dem ersten Kontakt erfahren Besucher, wer du bist, wie du ihnen helfen kannst und warum sie dir vertrauen können.",
+          "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Wer auf deine Website kommt, sieht gleich, ob du bei seinem Anliegen helfen kannst und wie er dich erreicht.",
       },
       en: {
         title: "Websites that build trust and bring you inquiries.",
         description:
-          "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Before they get in touch, visitors can see who you are, how you can help and why they can trust you.",
+          "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Visitors can quickly see whether you can help them and how to get in touch.",
       },
     },
   },
@@ -324,17 +324,17 @@ const HOME_SECTIONS = [
             iconAlt: "Business Website Icon",
             title: "Business Website",
             description:
-              "Eine individuell aufgebaute Website mit vielen Unterseiten und Platz für komplexe Funktionen.",
-            fit: "Für große Webprojekte, die du langfristig ausbauen oder mit bestehenden Systemen verbinden möchtest.",
+              "Ich plane mit dir, wie das auf deiner Website funktioniert und was du später ergänzen möchtest.",
+            fit: "Du brauchst einen Kundenbereich oder möchtest ein Programm anbinden, mit dem du schon arbeitest?",
             highlight:
               "eine starke digitale Basis, die mit dem Unternehmen wachsen kann",
             pricingHint: "Individuelles Angebot nach Anforderungen und Tiefe",
             delivery: "ab 4 Wochen",
             included: [
-              "Klare Struktur für viele Unterseiten",
-              "Bei Bedarf mit CMS und Anbindung externer Systeme über APIs",
+              "Eigene Seiten für deine Leistungen",
+              "Wenn du Texte selbst ändern möchtest, richte ich dir das ein.",
               "Eigenständiges Design passend zu deinem Unternehmen",
-              "Ausbaubar Richtung Web-App: Login, Kundenbereich, eigenes Backend",
+              "Auf Wunsch ein geschützter Bereich für deine Kunden",
             ],
           },
           {
@@ -407,17 +407,17 @@ const HOME_SECTIONS = [
             iconAlt: "Business website icon",
             title: "Business Website",
             description:
-              "A custom website with many pages and room for more complex features.",
-            fit: "For large web projects you want to expand over time or connect to existing systems.",
+              "Together we’ll work out how that should work on your site and what you might want to add later.",
+            fit: "Do you need a client portal or want to connect your website to software you already use?",
             highlight:
               "a strong digital foundation that can grow with your business",
             pricingHint: "Individual quote based on requirements and depth",
             delivery: "from 4 weeks",
             included: [
-              "Clear structure for many pages",
-              "CMS and external system integrations via APIs when needed",
+              "Dedicated pages for your services",
+              "If you want to edit the text yourself, I’ll set that up for you.",
               "A distinctive design tailored to your business",
-              "Extendable toward a web app: login, client area, own backend",
+              "An optional private area for your clients",
             ],
           },
           {

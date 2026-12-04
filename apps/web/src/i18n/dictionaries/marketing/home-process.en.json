@@ -5,38 +5,38 @@
       "step": "01",
       "title": "Free consultation",
       "effort": "Effort: about 15 min",
-      "result": "Outcome: I get to know you and your project. You get clarity on what your website needs."
+      "result": "Outcome: You tell me what you have in mind. I give you a rough idea of the work involved and what it might cost."
     },
     {
       "step": "02",
       "title": "Preview & decision",
       "effort": "Effort: 60–90 min",
-      "result": "Outcome: I show you a free design preview for the top of your homepage. We discuss the process and decide together."
+      "result": "Outcome: I show you what the top of your homepage could look like, free of charge. Then we decide whether to work together."
     },
     {
       "step": "03",
       "title": "Onboarding",
       "effort": "Effort: Provide images, copy, and access credentials",
-      "result": "Outcome: Everything is ready for the start"
+      "result": "Outcome: I have your images, copy and login details, so I can start working on your website."
     },
     {
       "step": "04",
       "title": "First website draft",
       "effort": "Effort: None – I do the work",
-      "result": "Outcome: You see the first complete draft of your website."
+      "result": "Outcome: You see the first complete draft of your website and get a sense of how the pages fit together."
     },
     {
       "step": "05",
       "title": "Feedback rounds",
       "effort": "Effort: Depends on the scope of your change requests",
-      "result": "Outcome: The draft becomes your website"
+      "result": "Outcome: I revise the draft based on your feedback. Together we get the website ready to go live."
     },
     {
       "step": "06",
       "title": "Tech & launch",
       "effort": "Effort: One final check together",
-      "result": "Outcome: Your site is live and checked"
+      "result": "Outcome: We go through the website together one last time. Then it goes live and visitors can access it."
     }
   ],
-  "processCtaLabel": "Start with a free consultation"
+  "processCtaLabel": "Request a free consultation"
 }

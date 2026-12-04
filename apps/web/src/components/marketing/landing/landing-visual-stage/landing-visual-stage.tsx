@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useMediaQuery } from "@invessiv/ui";
 
 import type { LandingPreviewAnchor } from "@/common/constants/marketing";
 import type {
@@ -13,7 +14,6 @@ import { CoachingLandingPreview } from "@/components/marketing/landing/coaching-
 import { ProblemSolutionSection } from "@/components/marketing/landing/problem-solution-section/problem-solution-section";
 import type { Locale } from "@/config/i18n";
 import { useElementInView } from "@/hooks/marketing/use-element-in-view";
-import { useMediaQuery } from "@/hooks/marketing/use-media-query";
 import styles from "./landing-visual-stage.module.css";
 
 /** Mirrors the `max-width: 900px` block in problem-solution-section.module.css. */

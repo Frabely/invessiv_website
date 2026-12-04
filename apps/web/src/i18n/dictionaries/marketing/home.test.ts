@@ -305,7 +305,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
       description:
-        "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Schon vor dem ersten Kontakt erfahren Besucher, wer du bist, wie du ihnen helfen kannst und warum sie dir vertrauen können.",
+        "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Wer auf deine Website kommt, sieht gleich, ob du bei seinem Anliegen helfen kannst und wie er dich erreicht.",
     });
     expect(getHomeUiContent("de")).toMatchObject({
       heroPrimaryCta: "Kostenloses Erstgespräch anfragen",
@@ -326,7 +326,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites that build trust and bring you inquiries.",
       description:
-        "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Before they get in touch, visitors can see who you are, how you can help and why they can trust you.",
+        "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Visitors can quickly see whether you can help them and how to get in touch.",
     });
     expect(getHomeUiContent("en")).toMatchObject({
       heroPrimaryCta: "Request a free consultation",

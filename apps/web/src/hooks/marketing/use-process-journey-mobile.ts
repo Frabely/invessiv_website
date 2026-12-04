@@ -2,12 +2,12 @@
 
 import type { RefObject } from "react";
 import { useEffect } from "react";
+import { useMediaQuery } from "@invessiv/ui";
 
 import {
   PROCESS_JOURNEY_MOBILE_QUERY,
   PROCESS_JOURNEY_STATES,
 } from "@/common/constants/marketing/process-journey";
-import { useMediaQuery } from "@/hooks/marketing/use-media-query";
 
 type UseProcessJourneyMobileParams = {
   endCtaRef: RefObject<HTMLAnchorElement | null>;

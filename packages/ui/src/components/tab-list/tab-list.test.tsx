@@ -1,13 +1,22 @@
 // @vitest-environment jsdom
 
 import "@testing-library/jest-dom/vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TabListVariant } from "@invessiv/common/constants/ui/tab-list-variants";
 import { TabList } from "@invessiv/ui";
 
 describe("TabList", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
   it("selects and focuses tabs with arrow and boundary keys", () => {
     const onSelectAction = vi.fn();
     render(
@@ -98,7 +107,9 @@ describe("TabList", () => {
     );
   });
 
-  it("names prominent tabs by label and sublabel and follows vertical arrows", () => {
+  it("names prominent tabs by label and sublabel and follows the current orientation", () => {
+    const mediaQuery = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal("matchMedia", () => mediaQuery);
     const onSelectAction = vi.fn();
     render(
       <TabList
@@ -135,11 +146,26 @@ describe("TabList", () => {
     const second = screen.getByRole("tab", {
       name: "Look professional Compact website",
     });
+    const list = screen.getByRole("tablist");
+    expect(list).toHaveAttribute("aria-orientation", "vertical");
+    expect(fireEvent.keyDown(first, { key: "ArrowRight" })).toBe(true);
+    expect(onSelectAction).not.toHaveBeenCalled();
     fireEvent.keyDown(first, { key: "ArrowDown" });
     expect(onSelectAction).toHaveBeenLastCalledWith("second");
     expect(second).toHaveFocus();
     fireEvent.keyDown(first, { key: "ArrowUp" });
     expect(onSelectAction).toHaveBeenLastCalledWith("second");
+    act(() => {
+      mediaQuery.matches = false;
+      mediaQuery.dispatchEvent(new Event("change"));
+    });
+    expect(list).toHaveAttribute("aria-orientation", "horizontal");
+    onSelectAction.mockClear();
+    expect(fireEvent.keyDown(first, { key: "ArrowDown" })).toBe(true);
+    expect(fireEvent.keyDown(first, { key: "ArrowUp" })).toBe(true);
+    expect(onSelectAction).not.toHaveBeenCalled();
+    fireEvent.keyDown(first, { key: "ArrowRight" });
+    expect(onSelectAction).toHaveBeenCalledWith("second");
   });
 
   it("ignores vertical arrows in the default variant", () => {

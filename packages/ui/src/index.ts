@@ -40,6 +40,7 @@ export * from "./components/message-thread/message-thread/message-thread";
 export type { MessageComposerAttachmentsProps } from "./components/message-thread/message-composer/message-composer";
 export * from "./components/message-thread/message-thread-status/message-thread-status";
 export * from "./hooks/use-is-browser";
+export * from "./hooks/use-media-query";
 export * from "./hooks/use-file-drag-target";
 export * from "./components/files/file-kind-icon/file-kind-icon";
 export * from "./components/files/file-thumbnail/file-thumbnail";
