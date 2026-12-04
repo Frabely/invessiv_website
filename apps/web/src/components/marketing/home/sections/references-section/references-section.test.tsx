@@ -70,14 +70,21 @@ describe("ReferencesSection", () => {
       }
 
       expect(
-        within(teaser).getAllByRole("heading", {
-          name: reference.clientName,
-        })[0],
+        within(teaser).getByRole("heading", {
+          name: reference.title,
+        }),
       ).toBeInTheDocument();
       expect(within(teaser).getByText(reference.result)).toBeInTheDocument();
-      expect(
-        within(teaser).getByRole("link", { name: section.linkLabel }),
-      ).toHaveAttribute("href", `/de/references#${reference.imageKey}`);
+      const link = within(teaser).getByRole("link", {
+        name: `Webprojekt für ${reference.clientName} ansehen`,
+      });
+      expect(teaser.querySelectorAll("a[href]")).toHaveLength(1);
+      expect(link.querySelector("img")).toBeInTheDocument();
+      expect(link).toHaveAttribute(
+        "href",
+        `/de/references#${reference.imageKey}`,
+      );
+      expect(link).toHaveAttribute("data-analytics-event", "reference_opened");
     });
   });
 

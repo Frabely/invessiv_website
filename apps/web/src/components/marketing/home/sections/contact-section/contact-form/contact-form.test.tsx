@@ -75,6 +75,29 @@ const copy = {
 };
 
 describe("ContactForm", () => {
+  it("marks the required controls natively and keeps their visible asterisks decorative", () => {
+    render(
+      <ContactForm
+        calendlyHref="/booking"
+        formCopy={copy}
+        privacyHref="/privacy"
+      />,
+    );
+    const controls = [
+      screen.getByRole("textbox", { name: copy.nameLabel }),
+      screen.getByRole("textbox", { name: copy.emailLabel }),
+      screen.getByRole("checkbox"),
+    ];
+    for (const control of controls) {
+      expect(control.hasAttribute("required")).toBe(true);
+    }
+    const markers = screen.getAllByText("*", { exact: true });
+    expect(markers).toHaveLength(3);
+    for (const marker of markers) {
+      expect(marker.matches('span[aria-hidden="true"]')).toBe(true);
+    }
+  });
+
   it.each(["call", "email"] as const)(
     "ignores a late %s response after unmount",
     async (channel) => {

@@ -251,12 +251,12 @@ const HOME_SECTIONS = [
       de: {
         title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
         description:
-          "Ich bin Moritz Hecht und entwickle verkaufspsychologisch durchdachte Websites, die dein Angebot verständlich vermitteln und Interessenten gezielt zur Anfrage führen.",
+          "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Wer auf deine Website kommt, sieht gleich, ob du bei seinem Anliegen helfen kannst und wie er dich erreicht.",
       },
       en: {
         title: "Websites that build trust and bring you inquiries.",
         description:
-          "I’m Moritz Hecht, and I create conversion-focused websites that communicate your offer clearly and guide prospects toward an inquiry.",
+          "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Visitors can quickly see whether you can help them and how to get in touch.",
       },
     },
   },
@@ -266,13 +266,13 @@ const HOME_SECTIONS = [
       de: {
         kicker: "Projekte & Kundenstimmen",
         title: "Was entsteht, wenn wir zusammenarbeiten?",
-        linkLabel: "Projekt im Detail ansehen",
+        linkLabel: "Webprojekt für {client} ansehen",
         referenceKeys: ["allmacher", "kolja"],
       },
       en: {
         kicker: "Projects & client voices",
         title: "What can we create together?",
-        linkLabel: "View project details",
+        linkLabel: "Explore the website project for {client}",
         referenceKeys: ["allmacher", "kolja"],
       },
     },
@@ -290,7 +290,7 @@ const HOME_SECTIONS = [
             title: "Landingpage",
             description:
               "Eine fokussierte Seite für ein konkretes Angebot, eine Kampagne oder ein klares Ziel.",
-            fit: "Ein einzelnes Angebot, das verständlich präsentiert und gezielt angefragt werden soll.",
+            fit: "Stelle ein einzelnes Angebot vor und führe Interessenten direkt zur Anfrage.",
             isRecommended: true,
             highlight: "ein klarer Auftritt mit einem eindeutigen Ziel",
             pricingHint: "Individuelles Angebot nach Ziel und Umfang",
@@ -307,8 +307,8 @@ const HOME_SECTIONS = [
             iconAlt: "Kompakte Website Icon",
             title: "Kompakte Website",
             description:
-              "Eine übersichtliche Webpräsenz mit den wichtigsten Inhalten und mehreren Themenbereichen.",
-            fit: "Selbstständige und kleinere Unternehmen, die professionell sichtbar werden möchten.",
+              "Eine übersichtliche Website für mehrere Leistungen und die wichtigsten Infos zu deinem Unternehmen.",
+            fit: "Zeige auf wenigen Seiten, was du anbietest, wer dahintersteht und wie man dich erreicht.",
             highlight: "alle wichtigen Inhalte in einem stimmigen Webauftritt",
             pricingHint: "Individuelles Angebot nach Aufbau und Umfang",
             delivery: "2–4 Wochen",
@@ -324,16 +324,17 @@ const HOME_SECTIONS = [
             iconAlt: "Business Website Icon",
             title: "Business Website",
             description:
-              "Eine umfangreichere, individuell aufgebaute Website für Unternehmen mit mehreren Leistungen und Wachstumsplänen.",
-            fit: "Unternehmen, die unterschiedliche Angebote klar vermitteln und ihren Webauftritt langfristig ausbauen möchten.",
+              "Ich plane mit dir, wie das auf deiner Website funktioniert und was du später ergänzen möchtest.",
+            fit: "Du brauchst einen Kundenbereich oder möchtest ein Programm anbinden, mit dem du schon arbeitest?",
             highlight:
               "eine starke digitale Basis, die mit dem Unternehmen wachsen kann",
             pricingHint: "Individuelles Angebot nach Anforderungen und Tiefe",
             delivery: "ab 4 Wochen",
             included: [
-              "Strategische Struktur für mehrere Leistungen",
+              "Eigene Seiten für deine Leistungen",
+              "Wenn du Texte selbst ändern möchtest, richte ich dir das ein.",
               "Eigenständiges Design passend zu deinem Unternehmen",
-              "Ausbaubar Richtung Web-App: Login, Kundenbereich, eigenes Backend",
+              "Auf Wunsch ein geschützter Bereich für deine Kunden",
             ],
           },
           {
@@ -372,7 +373,7 @@ const HOME_SECTIONS = [
             title: "Landing page",
             description:
               "A focused page for one specific offer, campaign, or clearly defined goal.",
-            fit: "A single offer that needs to be presented clearly and guide visitors toward an inquiry.",
+            fit: "Introduce one offer and give visitors a direct way to inquire about it.",
             isRecommended: true,
             highlight: "a focused presence built around one clear goal",
             pricingHint: "Individual quote based on goal and scope",
@@ -389,8 +390,8 @@ const HOME_SECTIONS = [
             iconAlt: "Compact website icon",
             title: "Compact Website",
             description:
-              "A clear web presence with your essential content organised across several key topics.",
-            fit: "Self-employed professionals and smaller businesses that want a credible, professional presence online.",
+              "A clear website for several services and the essentials about your business.",
+            fit: "Use a few pages to explain what you do, introduce yourself and share your contact details.",
             highlight: "all essential content in one coherent web presence",
             pricingHint: "Individual quote based on structure and scope",
             delivery: "2–4 weeks",
@@ -406,16 +407,17 @@ const HOME_SECTIONS = [
             iconAlt: "Business website icon",
             title: "Business Website",
             description:
-              "A more extensive, individually structured website for businesses with multiple services and plans for growth.",
-            fit: "Businesses that need to communicate different services clearly and expand their website over time.",
+              "Together we’ll work out how that should work on your site and what you might want to add later.",
+            fit: "Do you need a client portal or want to connect your website to software you already use?",
             highlight:
               "a strong digital foundation that can grow with your business",
             pricingHint: "Individual quote based on requirements and depth",
             delivery: "from 4 weeks",
             included: [
-              "Strategic structure for multiple services",
+              "Dedicated pages for your services",
+              "If you want to edit the text yourself, I’ll set that up for you.",
               "A distinctive design tailored to your business",
-              "Extendable toward a web app: login, client area, own backend",
+              "An optional private area for your clients",
             ],
           },
           {

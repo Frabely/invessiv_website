@@ -9,7 +9,15 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event-name";
+import { AnalyticsOptionGroup } from "@/common/constants/analytics/analytics-option-group";
+import { PROJECT_OFFER_CHANGE_EVENT } from "@/common/constants/marketing";
+import { trackAnalyticsEvent } from "@/lib/analytics/track-analytics-event";
 import { ServicesSection } from "./services-section";
+
+vi.mock("@/lib/analytics/track-analytics-event", () => ({
+  trackAnalyticsEvent: vi.fn(),
+}));
 
 const serviceCards = [
   {
@@ -77,18 +85,19 @@ const serviceOptions = [
   },
   {
     key: "compact_website",
-    label: "Professionell online auftreten",
+    label: "Mehrere Leistungen vorstellen",
     serviceKey: "upgrade",
   },
   {
     key: "business_website",
-    label: "Ein umfangreiches Webprojekt umsetzen",
+    label: "Eine Website mit individuellen Funktionen aufbauen",
     serviceKey: "web",
   },
 ];
 
 const servicePickerName =
   "Wähle das Vorhaben, das deinen Plänen am nächsten kommt.";
+const ctaLabel = "Kostenloses Erstgespräch anfragen";
 
 function renderSection() {
   return render(
@@ -97,13 +106,13 @@ function renderSection() {
       detailPageCtaLabel="Ablauf & Kosten ansehen"
       id="services"
       kicker="LEISTUNGEN"
-      primaryCtaLabel="Kostenloses Erstgespräch anfragen"
+      primaryCtaLabel={ctaLabel}
       primaryCtaLabels={{
-        landing: "Kostenloses Erstgespräch anfragen",
-        maintenance: "Kostenloses Erstgespräch anfragen",
-        process: "Kostenloses Erstgespräch anfragen",
-        upgrade: "Kostenloses Erstgespräch anfragen",
-        web: "Kostenloses Erstgespräch anfragen",
+        landing: ctaLabel,
+        maintenance: ctaLabel,
+        process: ctaLabel,
+        upgrade: ctaLabel,
+        web: ctaLabel,
       }}
       recommendedBadgeLabel="Empfohlen für dich"
       sectionRef={{ current: null }}
@@ -112,125 +121,158 @@ function renderSection() {
         landing: "/de/services/landing-page",
       }}
       serviceOptions={serviceOptions}
-      servicePickerTitle="Wähle das Vorhaben, das deinen Plänen am nächsten kommt."
+      servicePickerTitle={servicePickerName}
       title="Was hast du mit deiner Website vor?"
     />,
   );
 }
 
+function tabName(answer: string, serviceTitle: string) {
+  return `${answer} ${serviceTitle}`;
+}
+
 describe("ServicesSection", () => {
   afterEach(() => {
     cleanup();
-    vi.restoreAllMocks();
+    vi.mocked(trackAnalyticsEvent).mockClear();
   });
 
-  it("renders service chips in the requested order and shows landing as the default active service", () => {
-    const { container } = renderSection();
+  it("answers the question with tabs and shows the landing page by default", () => {
+    renderSection();
 
-    expect(screen.getByText("LEISTUNGEN")).toBeTruthy();
     expect(
       screen.getByRole("heading", {
         level: 2,
         name: "Was hast du mit deiner Website vor?",
       }),
     ).toBeTruthy();
-    expect(
-      within(screen.getByRole("group", { name: servicePickerName }))
-        .getAllByRole("button")
-        .map((button) => button.textContent),
-    ).toEqual([
-      "Ein Angebot gezielt verkaufen",
-      "Professionell online auftreten",
-      "Ein umfangreiches Webprojekt umsetzen",
+    const tabs = within(
+      screen.getByRole("tablist", { name: servicePickerName }),
+    ).getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent)).toEqual([
+      tabName("Ein Angebot gezielt verkaufen", "Landingpage"),
+      tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
+      tabName(
+        "Eine Website mit individuellen Funktionen aufbauen",
+        "Business Website",
+      ),
+    ]);
+    expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual([
+      "true",
+      "false",
+      "false",
     ]);
 
-    const activeService = container.querySelector(
-      "[data-service-variant='active']",
-    );
-
-    expect(activeService?.getAttribute("data-card-key")).toBe("landing");
+    const panel = screen.getByRole("tabpanel");
+    expect(panel.getAttribute("data-card-key")).toBe("landing");
+    expect(panel.getAttribute("aria-labelledby")).toBe(tabs[0]?.id);
+    expect(tabs[0]?.getAttribute("aria-controls")).toBe(panel.id);
+    expect(within(panel).getByText("Empfohlen für dich")).toBeTruthy();
     expect(
-      within(activeService as HTMLElement).getByText("Empfohlen für dich"),
+      within(panel).getByText("Angebotsseiten mit klarem Conversion-Ziel."),
     ).toBeTruthy();
     expect(
-      within(activeService as HTMLElement)
-        .getByRole("link", { name: "Kostenloses Erstgespräch anfragen" })
+      within(panel)
+        .getByRole("link", { name: ctaLabel })
         .getAttribute("data-project-offer"),
     ).toBe("landing");
     expect(
-      within(activeService as HTMLElement)
+      within(panel)
         .getByRole("link", { name: "Ablauf & Kosten ansehen" })
         .getAttribute("href"),
     ).toBe("/de/services/landing-page");
-    expect(
-      within(activeService as HTMLElement).queryByText("Mehr Infos"),
-    ).toBeNull();
-    expect(within(activeService as HTMLElement).queryByText(/→/)).toBeNull();
-    expect(screen.queryByText("Weitere Webdesign-Pakete")).toBeNull();
-    expect(
-      container.querySelector("[data-service-variant='alternative']"),
-    ).toBeNull();
+    expect(within(panel).queryByText(/→/)).toBeNull();
   });
 
-  it("selects the compact website from the package picker", () => {
+  it("keeps every web design package in the markup, visible or not", () => {
     const { container } = renderSection();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Professionell online auftreten" }),
+    const panels = Array.from(
+      container.querySelectorAll<HTMLElement>("[role='tabpanel']"),
     );
-
-    const activeService = container.querySelector(
-      "[data-service-variant='active']",
-    ) as HTMLElement;
-    expect(activeService.getAttribute("data-card-key")).toBe("upgrade");
-    expect(within(activeService).getByText("Kompakte Website")).toBeTruthy();
+    expect(panels.map((panel) => panel.dataset.cardKey)).toEqual([
+      "landing",
+      "upgrade",
+      "web",
+    ]);
+    expect(panels.map((panel) => panel.hidden)).toEqual([false, true, true]);
     expect(
-      within(activeService).queryByText("Empfohlen für dich"),
-    ).toBeTruthy();
-    expect(
-      within(activeService)
-        .getByRole("link", { name: "Kostenloses Erstgespräch anfragen" })
-        .getAttribute("data-project-offer"),
-    ).toBe("upgrade");
-    expect(
-      within(activeService)
-        .getByRole("link", { name: "Kostenloses Erstgespräch anfragen" })
-        .getAttribute("data-project-goal"),
-    ).toBe("Professionell online auftreten");
-    expect(within(activeService).queryByText("Mehr Infos")).toBeNull();
+      screen
+        .getAllByRole("heading", { level: 3, hidden: true })
+        .map((heading) => heading.textContent),
+    ).toEqual(["Landingpage.", "Kompakte Website.", "Business Website."]);
+    for (const card of serviceCards.filter(
+      (entry) => entry.key !== "maintenance",
+    )) {
+      expect(container.textContent).toContain(card.description);
+      expect(container.textContent).toContain(card.fit);
+    }
   });
 
-  it("renders all three web design packages in the picker", () => {
-    const { container } = renderSection();
+  it("switches the panel, tracks the choice and preselects the contact offer", () => {
+    const offerChanges: CustomEvent[] = [];
+    const onOfferChange = (event: Event) =>
+      offerChanges.push(event as CustomEvent);
+    window.addEventListener(PROJECT_OFFER_CHANGE_EVENT, onOfferChange);
+    renderSection();
+    expect(offerChanges).toHaveLength(0);
 
+    const tab = screen.getByRole("tab", {
+      name: tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
+    });
+    fireEvent.click(tab);
+    fireEvent.click(tab);
+    window.removeEventListener(PROJECT_OFFER_CHANGE_EVENT, onOfferChange);
+
+    expect(tab.getAttribute("aria-selected")).toBe("true");
+    const panel = screen.getByRole("tabpanel");
+    expect(panel.getAttribute("data-card-key")).toBe("upgrade");
     expect(
-      within(screen.getByRole("group", { name: servicePickerName }))
-        .getAllByRole("button")
-        .map((button) => button.textContent),
-    ).toEqual([
-      "Ein Angebot gezielt verkaufen",
-      "Professionell online auftreten",
-      "Ein umfangreiches Webprojekt umsetzen",
+      within(panel).getByRole("link", { name: ctaLabel }).dataset.projectGoal,
+    ).toBe("Mehrere Leistungen vorstellen");
+    expect(within(panel).queryByText("Ablauf & Kosten ansehen")).toBeNull();
+    expect(trackAnalyticsEvent).toHaveBeenCalledTimes(1);
+    expect(trackAnalyticsEvent).toHaveBeenCalledWith(
+      AnalyticsEventName.OptionSelected,
+      { group: AnalyticsOptionGroup.HomeServices, option: "upgrade" },
+    );
+    expect(offerChanges.map((event) => event.detail)).toEqual([
+      { offerKey: "upgrade", projectGoal: "Mehrere Leistungen vorstellen" },
     ]);
-    expect(container.querySelector("[data-card-key='process']")).toBeNull();
+  });
+
+  it("moves to the next answer with the arrow keys", () => {
+    renderSection();
+
+    fireEvent.keyDown(screen.getByRole("tab", { selected: true }), {
+      key: "ArrowRight",
+    });
+
+    const selected = screen.getByRole("tab", { selected: true });
+    expect(selected.textContent).toBe(
+      tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
+    );
+    expect(document.activeElement).toBe(selected);
+    expect(screen.getByRole("tabpanel").getAttribute("data-card-key")).toBe(
+      "upgrade",
+    );
   });
 
   it("keeps the picker hint accessible only", () => {
     renderSection();
 
     expect(screen.queryByText(servicePickerName)).toBeNull();
-    expect(screen.getByRole("group", { name: servicePickerName })).toBeTruthy();
+    expect(
+      screen.getByRole("tablist", { name: servicePickerName }),
+    ).toBeTruthy();
   });
 
-  it("does not render the maintenance service", () => {
+  it("does not render the maintenance or process service", () => {
     const { container } = renderSection();
 
-    expect(
-      within(screen.getByRole("group", { name: servicePickerName }))
-        .getAllByRole("button")
-        .map((button) => button.textContent),
-    ).not.toContain("Wartung & Support");
+    expect(screen.getAllByRole("tab")).toHaveLength(3);
     expect(container.querySelector("[data-card-key='maintenance']")).toBeNull();
-    expect(screen.queryByText("Wartung & Support")).toBeNull();
+    expect(container.querySelector("[data-card-key='process']")).toBeNull();
+    expect(container.textContent).not.toContain("Wartung & Support");
   });
 });

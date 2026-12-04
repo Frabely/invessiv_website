@@ -3,22 +3,24 @@
 import type { RefObject } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { TabList } from "@invessiv/ui";
 import type { ContactOfferKey } from "@invessiv/common/constants/contact/contact-offer-keys";
 import { CONTACT_OFFER_KEY } from "@invessiv/common/constants/contact/contact-offer-keys";
+import { TabListVariant } from "@invessiv/common/constants/ui/tab-list-variants";
 import { BrandMarkBackdrop } from "@/components/marketing/shared/brand-mark-backdrop/brand-mark-backdrop";
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import type { ServiceCardCopy } from "@/i18n/dictionaries/marketing/home";
 import { PROJECT_OFFER_CHANGE_EVENT } from "@/common/constants/marketing";
 import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event-name";
 import { AnalyticsOptionGroup } from "@/common/constants/analytics/analytics-option-group";
-import { analyticsAttributes } from "@/common/patterns/analytics/analytics-properties";
+import { trackAnalyticsEvent } from "@/lib/analytics/track-analytics-event";
 import type {
   PrimaryServiceCardData,
   PrimaryServiceKey,
   ServiceOption,
 } from "@/common/contracts/marketing";
 
-import { SelectedService } from "./selected-service/selected-service";
+import { ServicePanel } from "./service-panel/service-panel";
 import styles from "./services-section.module.css";
 
 const PRIMARY_SERVICE_ORDER = [
@@ -44,9 +46,10 @@ type ServicesSectionProps = {
   title: string;
 };
 
-function isPrimaryServiceKey(key: string): key is PrimaryServiceKey {
-  return PRIMARY_SERVICE_ORDER.some((serviceKey) => serviceKey === key);
-}
+type ServiceChoice = {
+  card: PrimaryServiceCardData;
+  option: ServiceOption;
+};
 
 export function ServicesSection({
   deliveryLabel,
@@ -67,47 +70,59 @@ export function ServicesSection({
     useState<PrimaryServiceKey>(DEFAULT_SERVICE_KEY);
   const hasChosenServiceRef = useRef(false);
 
-  const primaryCards = useMemo(
-    () =>
-      PRIMARY_SERVICE_ORDER.map((key) =>
-        serviceCards.find((card) => card.key === key),
-      ).filter((card): card is PrimaryServiceCardData => Boolean(card)),
-    [serviceCards],
-  );
+  const choices = useMemo(() => {
+    const primaryCards = PRIMARY_SERVICE_ORDER.map((key) =>
+      serviceCards.find((card) => card.key === key),
+    ).filter((card): card is PrimaryServiceCardData => Boolean(card));
 
-  const selectedCard =
-    primaryCards.find((card) => card.key === selectedServiceKey) ??
-    primaryCards[0] ??
+    return serviceOptions.flatMap((option): ServiceChoice[] => {
+      const card = primaryCards.find(
+        (entry) => entry.key === (option.serviceKey ?? option.key),
+      );
+      return card ? [{ card, option }] : [];
+    });
+  }, [serviceCards, serviceOptions]);
+
+  const selectedChoice =
+    choices.find((choice) => choice.card.key === selectedServiceKey) ??
+    choices[0] ??
     null;
-  const selectedOption =
-    serviceOptions.find(
-      (option) => (option.serviceKey ?? option.key) === selectedCard?.key,
-    ) ?? null;
-  const ctaProjectGoal = selectedOption?.label ?? selectedCard?.title ?? "";
 
   useEffect(() => {
-    if (!selectedCard || !hasChosenServiceRef.current) {
+    if (!selectedChoice || !hasChosenServiceRef.current) {
       return;
     }
 
     window.dispatchEvent(
       new CustomEvent(PROJECT_OFFER_CHANGE_EVENT, {
         detail: {
-          offerKey: selectedCard.key,
-          projectGoal: ctaProjectGoal,
+          offerKey: selectedChoice.card.key,
+          projectGoal: selectedChoice.option.label,
         },
       }),
     );
-  }, [ctaProjectGoal, selectedCard]);
+  }, [selectedChoice]);
 
-  const getPrimaryCtaLabel = (cardKey: ContactOfferKey) =>
-    primaryCtaLabels[cardKey] || primaryCtaLabel;
-
-  if (!selectedCard) {
+  if (!selectedChoice) {
     return null;
   }
 
-  const detailHref = serviceDetailHrefs?.[selectedCard.key];
+  const tabId = (key: PrimaryServiceKey) => `${id}-tab-${key}`;
+  const panelId = (key: PrimaryServiceKey) => `${id}-panel-${key}`;
+
+  const selectService = (key: PrimaryServiceKey) => {
+    if (key === selectedChoice.card.key) {
+      return;
+    }
+
+    hasChosenServiceRef.current = true;
+    setSelectedServiceKey(key);
+    // Tabs also switch by arrow key, so the selection is tracked here instead of through click attributes.
+    trackAnalyticsEvent(AnalyticsEventName.OptionSelected, {
+      group: AnalyticsOptionGroup.HomeServices,
+      option: key,
+    });
+  };
 
   return (
     <section className={styles.section} id={id} ref={sectionRef}>
@@ -120,59 +135,37 @@ export function ServicesSection({
         <h2 className={styles.sectionTitle}>{title}</h2>
       </header>
 
-      <div
-        className={styles.servicePicker}
-        aria-label={servicePickerTitle}
-        role="group"
-      >
-        {serviceOptions.map((option) => {
-          const optionServiceKey = option.serviceKey ?? option.key;
-          const isActive = optionServiceKey === selectedCard.key;
+      <div>
+        <TabList
+          activeValue={selectedChoice.card.key}
+          ariaLabel={servicePickerTitle}
+          items={choices.map(({ card, option }) => ({
+            value: card.key,
+            id: tabId(card.key),
+            panelId: panelId(card.key),
+            label: option.label,
+            sublabel: card.title,
+          }))}
+          onSelectAction={selectService}
+          variant={TabListVariant.Prominent}
+        />
 
-          return (
-            <button
-              aria-pressed={isActive}
-              className={`${styles.serviceChip}${
-                isActive ? ` ${styles.serviceChipActive}` : ""
-              }`}
-              key={option.key}
-              onClick={() => {
-                if (isPrimaryServiceKey(optionServiceKey)) {
-                  hasChosenServiceRef.current = true;
-                  setSelectedServiceKey(optionServiceKey);
-                }
-              }}
-              type="button"
-              {...(isActive
-                ? {}
-                : analyticsAttributes(AnalyticsEventName.OptionSelected, {
-                    group: AnalyticsOptionGroup.HomeServices,
-                    option: optionServiceKey,
-                  }))}
-            >
-              <span
-                className={
-                  isActive ? styles.selectedLabel : styles.serviceChipLabel
-                }
-              >
-                {option.label}
-              </span>
-            </button>
-          );
-        })}
+        {choices.map(({ card, option }) => (
+          <ServicePanel
+            card={card}
+            ctaLabel={primaryCtaLabels[card.key] || primaryCtaLabel}
+            ctaProjectGoal={option.label}
+            defaultDeliveryLabel={deliveryLabel}
+            detailHref={serviceDetailHrefs?.[card.key]}
+            detailPageCtaLabel={detailPageCtaLabel}
+            id={panelId(card.key)}
+            isActive={card.key === selectedChoice.card.key}
+            key={card.key}
+            recommendedBadgeLabel={recommendedBadgeLabel}
+            tabId={tabId(card.key)}
+          />
+        ))}
       </div>
-
-      <div aria-hidden="true" className={styles.sectionDivider} />
-
-      <SelectedService
-        ctaLabel={getPrimaryCtaLabel(selectedCard.key)}
-        ctaProjectGoal={ctaProjectGoal}
-        defaultDeliveryLabel={deliveryLabel}
-        detailHref={detailHref}
-        detailPageCtaLabel={detailPageCtaLabel}
-        recommendedBadgeLabel={recommendedBadgeLabel}
-        selectedCard={selectedCard}
-      />
     </section>
   );
 }

@@ -19,6 +19,8 @@ import styles from "./form-field.module.css";
 type BaseFormFieldProps = {
   className?: string;
   controlClassName?: string;
+  /** Use when the control itself conveys that a value is required. */
+  decorativeRequiredMarker?: boolean;
   errorMessage?: string;
   errorMessageId?: string;
   /** Sits inside the input at its start, e.g. a preview of the value; the text moves aside. */
@@ -101,7 +103,11 @@ export function FormField(props: FormFieldProps) {
     : styles.field;
   const labelElement = (
     <label className={styles.label} htmlFor={controlId}>
-      <FormFieldLabel label={label} required={required} />
+      <FormFieldLabel
+        label={label}
+        required={required}
+        decorativeRequiredMarker={props.decorativeRequiredMarker}
+      />
     </label>
   );
 

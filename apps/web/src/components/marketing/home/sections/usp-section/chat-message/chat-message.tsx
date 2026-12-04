@@ -62,10 +62,10 @@ export function ChatMessage({
   return (
     <li className={styles.message} data-author={author} data-reveal-item="true">
       {showsAvatar ? (
-        <span aria-hidden="true" className={styles.avatar}>
+        <span className={styles.avatar}>
           {author === "owner" ? (
             <Image
-              alt=""
+              alt={authorLabel}
               className={styles.avatarImage}
               height={72}
               src="/assets/moritz-hecht.jpeg"
@@ -73,7 +73,7 @@ export function ChatMessage({
             />
           ) : (
             <Image
-              alt=""
+              alt={authorLabel}
               className={`${styles.avatarImage} ${styles.visitorImage}`}
               height={72}
               src={visitorPhoto}
@@ -85,7 +85,9 @@ export function ChatMessage({
         <span aria-hidden="true" className={styles.avatarSpacer} />
       )}
       <div className={styles.bubble}>
-        <span className="sr-only">{`${authorLabel}: `}</span>
+        {showsAvatar ? null : (
+          <span className="sr-only">{`${authorLabel}: `}</span>
+        )}
         <p className={styles.bubbleText}>{emphasizeText(text, highlights)}</p>
       </div>
     </li>

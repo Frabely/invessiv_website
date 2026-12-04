@@ -5,37 +5,37 @@
       "step": "01",
       "title": "Kostenloses Erstgespräch",
       "effort": "Aufwand: ca. 15 Min",
-      "result": "Ergebnis: Klarheit, was du wirklich brauchst"
+      "result": "Ergebnis: Du erzählst mir, was du vorhast. Ich gebe dir eine erste Einschätzung zu Aufwand und Kosten."
     },
     {
       "step": "02",
-      "title": "Prozess & Entscheidung",
+      "title": "Vorschau & Entscheidung",
       "effort": "Aufwand: 60–90 Min",
-      "result": "Ergebnis: Wir entscheiden gemeinsam, ob es passt"
+      "result": "Ergebnis: Ich zeige dir kostenlos, wie der erste Abschnitt deiner Startseite aussehen könnte. Danach entscheiden wir, ob wir zusammenarbeiten."
     },
     {
       "step": "03",
       "title": "Onboarding",
       "effort": "Aufwand: Bilder, Texte & Zugangsdaten übergeben",
-      "result": "Ergebnis: Alles für den Start beisammen"
+      "result": "Ergebnis: Ich habe deine Bilder, Texte und Zugangsdaten beisammen und kann mit deiner Website loslegen."
     },
     {
       "step": "04",
-      "title": "Erster Entwurf",
+      "title": "Erster Website-Entwurf",
       "effort": "Aufwand: Keiner – Ich arbeite",
-      "result": "Ergebnis: Der erste sichtbare Stand deiner Seite"
+      "result": "Ergebnis: Du siehst den ersten vollständigen Entwurf und bekommst einen Eindruck davon, wie die Seiten zusammenspielen."
     },
     {
       "step": "05",
       "title": "Feedbackrunden",
       "effort": "Aufwand: Je nach Umfang deiner Änderungswünsche",
-      "result": "Ergebnis: Der Entwurf wird deine Website"
+      "result": "Ergebnis: Ich arbeite deine Rückmeldungen ein. Gemeinsam bringen wir den Entwurf in die Fassung, die online gehen soll."
     },
     {
       "step": "06",
       "title": "Technik & Launch",
       "effort": "Aufwand: Ein letzter gemeinsamer Check",
-      "result": "Ergebnis: Deine Seite ist live und geprüft"
+      "result": "Ergebnis: Wir schauen gemeinsam ein letztes Mal über die Website. Danach geht sie online und ist für Besucher erreichbar."
     }
   ],
   "processCtaLabel": "Kostenloses Erstgespräch anfragen"

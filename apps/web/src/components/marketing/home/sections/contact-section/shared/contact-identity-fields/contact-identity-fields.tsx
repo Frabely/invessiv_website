@@ -33,6 +33,7 @@ export function ContactIdentityFields<
   return (
     <div className={`${sharedStyles.grid} ${sharedStyles.gridTwo}`}>
       <FormField
+        decorativeRequiredMarker
         errorMessage={
           errors.displayName ? getErrorMessage("displayName") : undefined
         }
@@ -44,6 +45,7 @@ export function ContactIdentityFields<
           "aria-invalid": errors.displayName ? "true" : undefined,
           autoCapitalize: "words",
           autoComplete: "name",
+          required: true,
         }}
         kind={FormFieldKind.Text}
         label={copy.nameLabel}
@@ -51,6 +53,7 @@ export function ContactIdentityFields<
       />
 
       <FormField
+        decorativeRequiredMarker
         errorMessage={errors.email ? getErrorMessage("email") : undefined}
         inputProps={{
           ...register(emailField, {
@@ -63,6 +66,7 @@ export function ContactIdentityFields<
           }),
           "aria-invalid": errors.email ? "true" : undefined,
           autoComplete: "email",
+          required: true,
         }}
         kind={FormFieldKind.Email}
         label={copy.emailLabel}

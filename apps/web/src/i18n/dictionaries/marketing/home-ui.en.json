@@ -108,21 +108,21 @@
     },
     {
       "key": "compact_website",
-      "label": "Build a professional online presence",
+      "label": "Showcase several services",
       "serviceKey": "upgrade"
     },
     {
       "key": "business_website",
-      "label": "Bring an extensive web project to life",
+      "label": "Build a website with custom features",
       "serviceKey": "web"
     }
   ],
   "servicesPrimaryCta": "Request a free consultation",
   "servicesPrimaryCtaLabels": {
-    "landing": "Request a free consultation",
-    "web": "Request a free consultation",
+    "landing": "Discuss your landing page",
+    "web": "Discuss your business website",
     "process": "Request a free consultation",
-    "upgrade": "Request a free consultation",
+    "upgrade": "Discuss your compact website",
     "maintenance": "Request a free consultation"
   },
   "servicesDetailPageCta": "More about landing pages",

@@ -31,17 +31,16 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     imprintPageTitle: "Impressum",
     heading: "Was hast du mit deiner Website vor?",
     detailLinkLabel: "Mehr zu Landingpages",
-    growthChip: "Ein umfangreiches Webprojekt umsetzen",
+    growthChip: "Eine Website mit individuellen Funktionen aufbauen",
     intentChips: [
       "Ein Angebot gezielt verkaufen",
-      "Professionell online auftreten",
-      "Ein umfangreiches Webprojekt umsetzen",
+      "Mehrere Leistungen vorstellen",
+      "Eine Website mit individuellen Funktionen aufbauen",
     ],
     landingChip: "Ein Angebot gezielt verkaufen",
     maintenanceTitle: "Wartung & Support",
     recommendedBadge: "Empfohlen für dich",
-    webAppTeaser:
-      "Ausbaubar Richtung Web-App: Login, Kundenbereich, eigenes Backend",
+    webAppTeaser: "Auf Wunsch ein geschützter Bereich für deine Kunden",
     navAriaLabel: "Hauptnavigation",
     privacyPageTitle: "Datenschutzerklärung",
     privacyHref: "/de/privacy",
@@ -57,17 +56,16 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     imprintPageTitle: "Legal Notice",
     heading: "What are you planning for your website?",
     detailLinkLabel: "More about landing pages",
-    growthChip: "Bring an extensive web project to life",
+    growthChip: "Build a website with custom features",
     intentChips: [
       "Sell one offer with clear focus",
-      "Build a professional online presence",
-      "Bring an extensive web project to life",
+      "Showcase several services",
+      "Build a website with custom features",
     ],
     landingChip: "Sell one offer with clear focus",
     maintenanceTitle: "Maintenance & support",
     recommendedBadge: "Recommended for you",
-    webAppTeaser:
-      "Extendable toward a web app: login, client area, own backend",
+    webAppTeaser: "An optional private area for your clients",
     navAriaLabel: "Primary navigation",
     privacyPageTitle: "Privacy Policy",
     privacyHref: "/en/privacy",
@@ -91,6 +89,47 @@ test("root permanently redirects to /de", async ({ request }) => {
 });
 
 for (const expectations of LOCALE_EXPECTATIONS) {
+  const homeImagePath = `/og/home-${expectations.htmlLang}.png`;
+  const homeImageUrlPattern = new RegExp(
+    `/og/home-${expectations.htmlLang}\\.png$`,
+  );
+
+  test(`service CTA labels fit their buttons for ${expectations.localePath}`, async ({
+    page,
+  }) => {
+    await page.goto(expectations.localePath);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const services = page.locator("#services");
+    for (const width of [320, 360, 390, 768, 1120, 1280]) {
+      await page.setViewportSize({ width, height: 840 });
+      for (const name of expectations.intentChips) {
+        const option = services.getByRole("tab", { name });
+        await option.click();
+        await expect(option).toHaveAttribute("aria-selected", "true");
+        const fits = await services
+          .getByRole("tabpanel")
+          .locator("a[data-project-offer]")
+          .evaluate((link) => {
+            const button = link.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(link);
+            const text = range.getBoundingClientRect();
+            return (
+              (link.getAttribute("data-project-offer") !== "upgrade" ||
+                range.getClientRects().length === 1) &&
+              button.left >= -1 &&
+              button.right <= innerWidth + 1 &&
+              text.left >= button.left - 1 &&
+              text.right <= button.right + 1 &&
+              text.top >= button.top - 1 &&
+              text.bottom <= button.bottom + 1
+            );
+          });
+        expect(fits, `${name} at ${width}px`).toBe(true);
+      }
+    }
+  });
+
   test(`server metadata is correct for ${expectations.localePath}`, async ({
     request,
   }) => {
@@ -102,7 +141,7 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     expect(html).toContain('rel="canonical"');
     expect(html).toContain('property="og:image"');
     expect(html).toContain('name="twitter:image"');
-    expect(html).toContain("/og/landing.png");
+    expect(html).toContain(homeImagePath);
     expect(html).toContain('name="description"');
   });
 
@@ -126,11 +165,11 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      /\/og\/landing\.png$/,
+      homeImageUrlPattern,
     );
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       "content",
-      /\/og\/landing\.png$/,
+      homeImageUrlPattern,
     );
     await expect(
       page.locator(`#footer a[href="${expectations.imprintHref}"]`).first(),
@@ -150,29 +189,31 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     );
     await expect(
       servicesSection.locator('[data-service-card="true"]'),
-    ).toHaveCount(1);
+    ).toHaveCount(expectations.intentChips.length);
+    await expect(servicesSection.getByRole("tabpanel")).toHaveCount(1);
     await expect(
       servicesSection.locator('[data-card-key="landing"]'),
     ).toBeVisible();
     await expect(
       servicesSection.locator('[data-card-key="process"]'),
     ).toHaveCount(0);
-    await expect(
-      servicesSection.getByRole("group").getByRole("button"),
-    ).toHaveText(expectations.intentChips);
+    const tabs = servicesSection.getByRole("tab");
+    await expect(tabs).toHaveCount(expectations.intentChips.length);
+    for (const [index, answer] of expectations.intentChips.entries()) {
+      await expect(
+        tabs.nth(index).getByText(answer, { exact: true }),
+      ).toBeVisible();
+    }
     await expect(
       servicesSection.getByText(expectations.maintenanceTitle, { exact: true }),
     ).toHaveCount(0);
-    await expect(
-      servicesSection.getByRole("button", { name: expectations.growthChip }),
-    ).toBeVisible();
     await servicesSection
-      .getByRole("button", { name: expectations.growthChip })
+      .getByRole("tab", { name: expectations.growthChip })
       .click();
     await expect(
       servicesSection
         .locator('[data-card-key="web"]')
-        .getByText(expectations.webTitle, { exact: true }),
+        .getByRole("heading", { name: expectations.webTitle, exact: true }),
     ).toBeVisible();
     await expect(
       servicesSection
@@ -180,13 +221,15 @@ for (const expectations of LOCALE_EXPECTATIONS) {
         .getByText(expectations.webAppTeaser, { exact: true }),
     ).toBeVisible();
     await servicesSection
-      .getByRole("button", { name: expectations.landingChip })
+      .getByRole("tab", { name: expectations.landingChip })
       .click();
     await expect(
       servicesSection.locator('[data-card-key="landing"]'),
     ).toBeVisible();
     await expect(
-      servicesSection.getByText(expectations.recommendedBadge, { exact: true }),
+      servicesSection
+        .getByRole("tabpanel")
+        .getByText(expectations.recommendedBadge, { exact: true }),
     ).toBeVisible();
 
     const landingCard = servicesSection

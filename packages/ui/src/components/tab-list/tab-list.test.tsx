@@ -1,12 +1,22 @@
 // @vitest-environment jsdom
 
 import "@testing-library/jest-dom/vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { TabListVariant } from "@invessiv/common/constants/ui/tab-list-variants";
 import { TabList } from "@invessiv/ui";
 
 describe("TabList", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
   it("selects and focuses tabs with arrow and boundary keys", () => {
     const onSelectAction = vi.fn();
     render(
@@ -95,6 +105,91 @@ describe("TabList", () => {
     expect(screen.getByRole("tab", { name: "First" })).not.toHaveAttribute(
       "data-invalid",
     );
+  });
+
+  it("names prominent tabs by label and sublabel and follows the current orientation", () => {
+    const mediaQuery = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal("matchMedia", () => mediaQuery);
+    const onSelectAction = vi.fn();
+    render(
+      <TabList
+        activeValue="first"
+        ariaLabel="Goals"
+        items={[
+          {
+            value: "first",
+            id: "a",
+            panelId: "pa",
+            label: "Sell one offer",
+            sublabel: "Landing page",
+          },
+          {
+            value: "second",
+            id: "b",
+            panelId: "pb",
+            label: "Look professional",
+            sublabel: "Compact website",
+          },
+        ]}
+        onSelectAction={onSelectAction}
+        variant={TabListVariant.Prominent}
+      />,
+    );
+
+    expect(screen.getByRole("tablist")).toHaveAttribute(
+      "data-variant",
+      TabListVariant.Prominent,
+    );
+    const first = screen.getByRole("tab", {
+      name: "Sell one offer Landing page",
+    });
+    const second = screen.getByRole("tab", {
+      name: "Look professional Compact website",
+    });
+    const list = screen.getByRole("tablist");
+    expect(list).toHaveAttribute("aria-orientation", "vertical");
+    expect(fireEvent.keyDown(first, { key: "ArrowRight" })).toBe(true);
+    expect(onSelectAction).not.toHaveBeenCalled();
+    fireEvent.keyDown(first, { key: "ArrowDown" });
+    expect(onSelectAction).toHaveBeenLastCalledWith("second");
+    expect(second).toHaveFocus();
+    fireEvent.keyDown(first, { key: "ArrowUp" });
+    expect(onSelectAction).toHaveBeenLastCalledWith("second");
+    act(() => {
+      mediaQuery.matches = false;
+      mediaQuery.dispatchEvent(new Event("change"));
+    });
+    expect(list).toHaveAttribute("aria-orientation", "horizontal");
+    onSelectAction.mockClear();
+    expect(fireEvent.keyDown(first, { key: "ArrowDown" })).toBe(true);
+    expect(fireEvent.keyDown(first, { key: "ArrowUp" })).toBe(true);
+    expect(onSelectAction).not.toHaveBeenCalled();
+    fireEvent.keyDown(first, { key: "ArrowRight" });
+    expect(onSelectAction).toHaveBeenCalledWith("second");
+  });
+
+  it("ignores vertical arrows in the default variant", () => {
+    const onSelectAction = vi.fn();
+    render(
+      <TabList
+        activeValue="first"
+        ariaLabel="Sections"
+        items={[
+          { value: "first", id: "a", panelId: "pa", label: "First" },
+          { value: "second", id: "b", panelId: "pb", label: "Second" },
+        ]}
+        onSelectAction={onSelectAction}
+      />,
+    );
+
+    expect(screen.getByRole("tablist")).toHaveAttribute(
+      "data-variant",
+      TabListVariant.Default,
+    );
+    fireEvent.keyDown(screen.getByRole("tab", { name: "First" }), {
+      key: "ArrowDown",
+    });
+    expect(onSelectAction).not.toHaveBeenCalled();
   });
 
   it("keeps its own styling when a layout class is added", () => {

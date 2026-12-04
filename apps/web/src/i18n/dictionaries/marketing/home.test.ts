@@ -305,7 +305,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
       description:
-        "Ich bin Moritz Hecht und entwickle verkaufspsychologisch durchdachte Websites, die dein Angebot verständlich vermitteln und Interessenten gezielt zur Anfrage führen.",
+        "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Wer auf deine Website kommt, sieht gleich, ob du bei seinem Anliegen helfen kannst und wie er dich erreicht.",
     });
     expect(getHomeUiContent("de")).toMatchObject({
       heroPrimaryCta: "Kostenloses Erstgespräch anfragen",
@@ -326,7 +326,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites that build trust and bring you inquiries.",
       description:
-        "I’m Moritz Hecht, and I create conversion-focused websites that communicate your offer clearly and guide prospects toward an inquiry.",
+        "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Visitors can quickly see whether you can help them and how to get in touch.",
     });
     expect(getHomeUiContent("en")).toMatchObject({
       heroPrimaryCta: "Request a free consultation",
@@ -411,8 +411,8 @@ describe("home dictionary", () => {
   });
 
   it.each([
-    ["de", "Projekt im Detail ansehen"],
-    ["en", "View project details"],
+    ["de", "Webprojekt für {client} ansehen"],
+    ["en", "Explore the website project for {client}"],
   ] as const)(
     "keeps the %s reference entries ordered with detail-link copy",
     (locale, expectedLinkLabel) => {

@@ -126,21 +126,23 @@ for (const theme of THEMES) {
       ).toBe(true);
     }
 
-    const choices = page.locator(
-      '[class*="services-section"][class*="serviceChip"][aria-pressed]',
-    );
+    const choices = page.locator('#services [role="tab"]');
     await expect(choices).toHaveCount(3);
     await page.mouse.move(0, 0);
-    const selectedChoice = page.locator(
-      '[class*="services-section"][aria-pressed="true"]',
-    );
-    await expect(selectedChoice).toHaveCSS(
-      "background-image",
-      /linear-gradient/,
-    );
-    for (const choice of await choices.all()) {
+    const selectedBar = await page
+      .locator('#services [role="tab"][aria-selected="true"]')
+      .evaluate(
+        (element) => getComputedStyle(element, "::after").backgroundImage,
+      );
+    expect(selectedBar).toContain("linear-gradient");
+    for (const choice of await page
+      .locator('#services [role="tab"][aria-selected="false"]')
+      .all()) {
       await choice.hover();
-      await expect(choice).toHaveCSS("background-image", /linear-gradient/);
+      await expect(choice).not.toHaveCSS(
+        "background-color",
+        "rgba(0, 0, 0, 0)",
+      );
     }
 
     await page.goto("/de/references");
@@ -191,8 +193,6 @@ for (const theme of THEMES) {
               .backgroundColor,
             serviceTimeGlyph: css('#services [class*="timeIconImage"]')
               .backgroundColor,
-            serviceDivider: css('#services [class*="sectionDivider"]')
-              .backgroundColor,
             serviceAsideDivider: css("#services aside", "::before")
               .backgroundColor,
             serviceDot: css('#services [class*="titleDot"]').color,
@@ -200,7 +200,7 @@ for (const theme of THEMES) {
               .backgroundColor,
           },
           action: css("#hero a").backgroundImage,
-          selection: css('#services button[aria-pressed="true"]')
+          selection: css('#services [role="tab"][aria-selected="true"]')
             .backgroundColor,
         };
       });
@@ -386,8 +386,12 @@ for (const theme of THEMES) {
             .backgroundColor,
           highlight: css('[data-emphasis="usp"]').color,
           highlightRgb,
-          selected: css('#services button[aria-pressed="true"]')
-            .backgroundImage,
+          selected: getComputedStyle(
+            document.querySelector(
+              '#services [role="tab"][aria-selected="true"]',
+            ) as Element,
+            "::after",
+          ).backgroundImage,
         };
       });
     const readActionColors = async () => {

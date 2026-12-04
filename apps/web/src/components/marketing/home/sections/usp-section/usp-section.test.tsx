@@ -38,9 +38,11 @@ describe("UspSection", () => {
 
     allMessages.forEach((message, index) => {
       expect(items[index].textContent).toContain(message.text);
-      expect(items[index].textContent).toContain(
-        content.authorLabels[message.author],
-      );
+      const author = content.authorLabels[message.author];
+      const item = within(items[index]);
+      const authorImage = item.queryByRole("img", { name: author });
+      const authorText = item.queryByText(`${author}:`);
+      expect([authorImage, authorText].filter(Boolean)).toHaveLength(1);
     });
   });
 
@@ -87,7 +89,7 @@ describe("UspSection", () => {
     ).toEqual({ cta: "home_usp_reply", target: "contact_form" });
   });
 
-  it("keeps the backdrop and avatars out of the accessibility tree", () => {
+  it("exposes speaker avatars and keeps the backdrop decorative", () => {
     render(<UspSection content={content} id="usp" />);
 
     const avatarCount =
@@ -96,11 +98,9 @@ describe("UspSection", () => {
         (message, index) =>
           content.messages[index + 1]?.author !== message.author,
       ).length;
-    const images = Array.from(document.querySelectorAll("img"));
-    expect(images.length).toBe(avatarCount + 1);
-    expect(images.every((image) => image.alt === "")).toBe(true);
+    expect(screen.getAllByRole("img")).toHaveLength(avatarCount);
     expect(
-      images.every((image) => image.closest("[aria-hidden='true']") !== null),
-    ).toBe(true);
+      document.querySelector('#usp [aria-hidden="true"] img[alt=""]'),
+    ).toBeTruthy();
   });
 });

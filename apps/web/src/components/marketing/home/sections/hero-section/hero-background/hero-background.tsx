@@ -1,8 +1,8 @@
 "use client";
 
+import { useMediaQuery } from "@invessiv/ui";
 import heroVisualStyles from "@/components/marketing/hero-visual/hero-visual.module.css";
 import { useTheme } from "@/components/providers/theme-provider";
-import { useMediaQuery } from "@/hooks/marketing/use-media-query";
 import styles from "./hero-background.module.css";
 
 /** Mirrors the breakpoint the hero video is art-directed for. */

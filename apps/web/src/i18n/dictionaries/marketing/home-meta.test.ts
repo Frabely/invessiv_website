@@ -10,7 +10,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
     );
     expect(content.description).toBe(
-      "Webdesign in Chemnitz von Moritz Hecht: Invessiv entwickelt professionelle Websites und Landingpages, die Angebote verständlich vermitteln und Anfragen bringen.",
+      "Webdesign aus Chemnitz für Kanzleien und andere Dienstleister. Potenzielle Mandanten und Kunden sehen, wie du ihnen helfen kannst und wie sie dich erreichen.",
     );
     expect(content.serviceName).toBe("Webdesign und Landingpages aus Chemnitz");
     expect(content.serviceType).toBe(
@@ -27,7 +27,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Web Design from Chemnitz",
     );
     expect(content.description).toBe(
-      "Web design in Chemnitz by Moritz Hecht: Invessiv creates professional websites and landing pages that communicate offers clearly and generate inquiries.",
+      "Web design from Chemnitz for law firms, tax practices and other service providers. Show potential clients how you can help and how to get in touch.",
     );
     expect(content.serviceName).toBe(
       "Web design and landing pages from Chemnitz",

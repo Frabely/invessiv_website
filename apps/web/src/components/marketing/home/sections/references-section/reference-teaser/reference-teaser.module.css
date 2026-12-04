@@ -11,11 +11,12 @@
   grid-area: intro;
 }
 
-.media {
+.teaser .media {
   grid-area: media;
   display: block;
   width: min(100%, 560px);
   justify-self: center;
+  font-size: var(--font-size-body-sm);
 }
 
 .intro,
@@ -114,10 +115,6 @@
   object-position: 50% 8%;
 }
 
-.link {
-  font-size: var(--font-size-body-sm);
-}
-
 :global([data-theme="light"]) .name {
   color: color-mix(in srgb, var(--text) 92%, var(--color-cta) 8%);
 }
@@ -152,11 +149,5 @@
 
   .media {
     align-self: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .link {
-    transition: none;
   }
 }

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { describe, expect, it, vi } from "vitest";
+import { getHomeMetaContent } from "@/i18n/dictionaries/marketing/home-meta";
 import { generateMetadata } from "./page";
 
 vi.mock("next/navigation", () => ({
@@ -23,7 +24,7 @@ describe("LocalePage metadata", () => {
     expect(metadata.title).toEqual({
       absolute: "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
     });
-    expect(metadata.description).toContain("Moritz Hecht");
+    expect(metadata.description).toBe(getHomeMetaContent("de").description);
     expect(metadata.openGraph?.title).toBe(
       "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
     );
@@ -54,6 +55,9 @@ describe("LocalePage metadata", () => {
       params: Promise.resolve({ locale: "en" }),
     });
 
+    expect(metadata.description).toBe(getHomeMetaContent("en").description);
+    expect(metadata.openGraph?.description).toBe(metadata.description);
+    expect(metadata.twitter?.description).toBe(metadata.description);
     expect(metadata.openGraph?.url).toBe("https://www.invessiv.com/en");
     expect(metadata.openGraph?.images).toEqual([
       {
