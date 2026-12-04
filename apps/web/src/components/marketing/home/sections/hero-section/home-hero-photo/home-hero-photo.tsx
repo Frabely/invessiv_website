@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import heroPhoto from "@/assets/home/hero_cutted.jpg";
+import heroPhoto from "@/assets/home/hero-autumn.jpg";
 import styles from "./home-hero-photo.module.css";
 
 type HomeHeroPhotoProps = {
@@ -17,7 +17,7 @@ export function HomeHeroPhoto({ alt }: HomeHeroPhotoProps) {
           fill
           fetchPriority="high"
           priority
-          sizes="100vw"
+          sizes="(max-width: 900px) 100vw, 76vw"
           src={heroPhoto}
         />
       </div>

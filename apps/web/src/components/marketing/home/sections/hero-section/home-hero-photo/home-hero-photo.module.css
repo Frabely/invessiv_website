@@ -11,11 +11,17 @@
 .image {
   display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: 30% 48%;
+  transform: scaleX(-1);
 }
 
-@media (max-width: 900px) {
+@media (min-width: 901px) {
+  .frame {
+    left: auto;
+    width: 76%;
+  }
+
   .image {
-    object-position: 72% center;
+    object-position: left 48%;
   }
 }

@@ -29,10 +29,10 @@ function escapeHtml(value) {
 function imageMarkup(
   content,
   assets,
-  { square = false, references = false } = {},
+  { square = false, references = false, home = false } = {},
 ) {
-  return `<main class="canvas ${square ? "square" : "wide"} ${references ? "references" : "portrait"}">
-    ${references ? "" : `<img class="photo" alt="" src="${assets.home}"/><div class="shade"></div>`}
+  return `<main class="canvas ${square ? "square" : "wide"} ${references ? "references" : "portrait"}${home ? " home" : ""}">
+    ${references ? "" : `<img class="photo" alt="" src="${home ? assets.home : assets.service}"/><div class="shade"></div>`}
     <div class="brand"><img alt="" src="${assets.logo}"/><strong>Invessiv</strong></div>
     <div class="domain">invessiv.com</div>
     <section class="copy">
@@ -76,13 +76,14 @@ await mkdir(outputDirectory, { recursive: true });
 const { logo } = await readJson(
   "../../packages/common/src/constants/brand/brand-assets.json",
 );
-const [home, references, logoImage, css] = await Promise.all([
+const [home, service, references, logoImage, css] = await Promise.all([
+  imageData("assets/home/hero-autumn.jpg", "image/jpeg"),
   imageData("assets/home/hero_cutted.jpg", "image/jpeg"),
   imageData("assets/reference-allmacher.png", "image/png"),
   imageData(`public${logo.src}`, "image/svg+xml"),
   readFile(path.join(scriptDirectory, "og-images.css"), "utf8"),
 ]);
-const assets = { home, references, logo: logoImage };
+const assets = { home, service, references, logo: logoImage };
 const browser = await chromium.launch({ headless: true });
 
 try {
@@ -96,12 +97,12 @@ try {
     document.documentElement.setAttribute("data-theme", "dark"),
   );
   await page.evaluate((logoSrc) => {
-    const lockup = document.querySelector(
+    const wordmark = document.querySelector(
       `header img[src="${logoSrc}"]`,
-    )?.parentElement;
+    )?.nextElementSibling;
     const gradient =
-      lockup &&
-      getComputedStyle(lockup).getPropertyValue("--brand-label-gradient");
+      wordmark &&
+      getComputedStyle(wordmark).getPropertyValue("--brand-label-gradient");
     if (!gradient) throw new Error("Homepage brand gradient not found");
     document.documentElement.style.setProperty(
       "--og-brand-label-gradient",
@@ -113,8 +114,11 @@ try {
     const homeContent = await readJson(
       `src/i18n/dictionaries/marketing/home-meta.${locale}.json`,
     );
-    await renderImage(page, assets, homeContent, `home-${locale}.png`);
+    await renderImage(page, assets, homeContent, `home-${locale}.png`, {
+      home: true,
+    });
     await renderImage(page, assets, homeContent, `home-square-${locale}.png`, {
+      home: true,
       square: true,
     });
     const referencesContent = await readJson(
