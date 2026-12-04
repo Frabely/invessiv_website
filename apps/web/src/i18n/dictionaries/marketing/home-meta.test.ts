@@ -12,6 +12,9 @@ describe("home-meta", () => {
     expect(content.description).toBe(
       "Webdesign aus Chemnitz für Kanzleien und andere Dienstleister. Potenzielle Mandanten und Kunden sehen, wie du ihnen helfen kannst und wie sie dich erreichen.",
     );
+    expect(content.imageSupportingText).toBe(
+      "Persönliches Webdesign für Kanzleien und andere Dienstleister.",
+    );
     expect(content.serviceName).toBe("Webdesign und Landingpages aus Chemnitz");
     expect(content.serviceType).toBe(
       "Webdesign, Landingpages und Website-Betreuung",
@@ -28,6 +31,9 @@ describe("home-meta", () => {
     );
     expect(content.description).toBe(
       "Web design from Chemnitz for law firms, tax practices and other service providers. Show potential clients how you can help and how to get in touch.",
+    );
+    expect(content.imageSupportingText).toBe(
+      "Personal web design for law firms, tax practices and other service providers.",
     );
     expect(content.serviceName).toBe(
       "Web design and landing pages from Chemnitz",

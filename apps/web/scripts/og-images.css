@@ -1,3 +1,7 @@
+:root {
+  --og-brand-label-gradient: currentColor;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -41,6 +45,31 @@ body {
       #191a1c26
     ),
     linear-gradient(180deg, #191a1c75, #191a1c10 48%, #191a1cbb);
+}
+.home .photo {
+  transform: scaleX(-1);
+}
+.home.wide .photo {
+  left: auto;
+  width: 76%;
+  object-position: left 48%;
+}
+.home.wide .shade {
+  background:
+    linear-gradient(
+      270deg,
+      transparent 24%,
+      #191a1c85 37%,
+      #191a1ce6 48%,
+      #191a1c 72%
+    ),
+    linear-gradient(
+      180deg,
+      #191a1cce,
+      transparent 26%,
+      #191a1c10 72%,
+      #191a1ca6
+    );
 }
 .brand {
   position: absolute;

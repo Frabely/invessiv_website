@@ -25,14 +25,14 @@
   aspect-ratio: 3 / 2;
   transform: translateX(-50%);
   opacity: 0.15;
-  filter: grayscale(1) contrast(1.08);
+  filter: grayscale(0.65);
   pointer-events: none;
   -webkit-mask-image: radial-gradient(
-    50% 50% at 50% 50%,
+    48% 50% at 58% 50%,
     #000 0%,
-    transparent 82%
+    transparent 88%
   );
-  mask-image: radial-gradient(50% 50% at 50% 50%, #000 0%, transparent 82%);
+  mask-image: radial-gradient(48% 50% at 58% 50%, #000 0%, transparent 88%);
   overflow: hidden;
 }
 
@@ -164,8 +164,7 @@
 /* Desktop composition */
 
 @media (min-width: 900px) {
-  /* The visible core sits on the laptop rather than the section centre; the
-       falloff still completes inside the element, so no edge meets the border. */
+  /* The right-hand falloff frames the person and softens the photo edge. */
   .ambient {
     inset-block-start: 0;
     inset-block-end: auto;
@@ -175,10 +174,10 @@
     transform: none;
     -webkit-mask-image:
       radial-gradient(30% 34% at 30% 34%, #000 0%, #000 34%, transparent 88%),
-      radial-gradient(25% 34% at 76% 68%, #000 0%, #000 34%, transparent 88%);
+      radial-gradient(17% 44% at 84% 61%, #000 0%, #000 42%, transparent 94%);
     mask-image:
       radial-gradient(30% 34% at 30% 34%, #000 0%, #000 34%, transparent 88%),
-      radial-gradient(25% 34% at 76% 68%, #000 0%, #000 34%, transparent 88%);
+      radial-gradient(17% 44% at 84% 61%, #000 0%, #000 42%, transparent 94%);
   }
 
   .ambientImage {

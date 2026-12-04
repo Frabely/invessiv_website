@@ -36,7 +36,7 @@ describe("LocalePage metadata", () => {
     expect(metadata.openGraph?.url).toBe("https://www.invessiv.com/de");
     expect(metadata.openGraph?.images).toEqual([
       {
-        alt: "Moritz Hecht vor einer Berglandschaft mit der Aussage: Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
+        alt: getHomeMetaContent("de").imageAlt,
         height: 630,
         url: "https://www.invessiv.com/og/home-de.png",
         width: 1200,
@@ -44,7 +44,7 @@ describe("LocalePage metadata", () => {
     ]);
     expect(metadata.twitter?.images).toEqual([
       {
-        alt: "Moritz Hecht vor einer Berglandschaft mit der Aussage: Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
+        alt: getHomeMetaContent("de").imageAlt,
         url: "https://www.invessiv.com/og/home-de.png",
       },
     ]);
@@ -61,7 +61,7 @@ describe("LocalePage metadata", () => {
     expect(metadata.openGraph?.url).toBe("https://www.invessiv.com/en");
     expect(metadata.openGraph?.images).toEqual([
       {
-        alt: "Moritz Hecht in front of a mountain landscape with the statement: Websites that build trust and bring you inquiries.",
+        alt: getHomeMetaContent("en").imageAlt,
         height: 630,
         url: "https://www.invessiv.com/og/home-en.png",
         width: 1200,
@@ -69,7 +69,7 @@ describe("LocalePage metadata", () => {
     ]);
     expect(metadata.twitter?.images).toEqual([
       {
-        alt: "Moritz Hecht in front of a mountain landscape with the statement: Websites that build trust and bring you inquiries.",
+        alt: getHomeMetaContent("en").imageAlt,
         url: "https://www.invessiv.com/og/home-en.png",
       },
     ]);

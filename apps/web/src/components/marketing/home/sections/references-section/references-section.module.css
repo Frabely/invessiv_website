@@ -25,7 +25,7 @@
 
 .list {
   display: grid;
-  gap: clamp(3rem, 6vw, 5.5rem);
+  gap: clamp(3.75rem, 6.8vw, 6.25rem);
 }
 
 @media (max-width: 759px) {
@@ -34,6 +34,6 @@
   }
 
   .list {
-    gap: 4.5rem;
+    gap: 5.25rem;
   }
 }

@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import { useStaggeredSectionReveal } from "@/hooks/marketing/use-staggered-section-reveal";
 import type { ProblemIconKey } from "@/i18n/dictionaries/marketing/home-ui";
-import ambientPhoto from "@/assets/home/unhappy-with-website-2.jpg";
+import ambientPhoto from "@/assets/home/problem-park-background.jpg";
 import centerPhoto from "@/assets/home/unhappy-with-website.jpg";
 import { ProblemIcon } from "./problem-icon/problem-icon";
 import styles from "./problem-section.module.css";
@@ -44,7 +44,7 @@ export function ProblemSection({ content, id }: ProblemSectionProps) {
           alt=""
           className={styles.ambientImage}
           fill
-          sizes="(max-width: 900px) 90vw, 640px"
+          sizes="(width < 900px) min(118vw, 480px), min(80vw, 1260px)"
           src={ambientPhoto}
         />
       </div>
