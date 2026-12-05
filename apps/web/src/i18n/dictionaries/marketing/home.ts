@@ -166,6 +166,7 @@ type QnaSectionCopy = {
   title: string;
   qnaIntro: QnaIntroCopy;
   qnaAvatarAlt: string;
+  qnaVisitorAlt: string;
   qnaItems: QnaItemCopy[];
   qnaDisclosure: QnaDisclosureCopy;
   qnaSecondaryContact: QnaSecondaryContactCopy;
@@ -251,12 +252,12 @@ const HOME_SECTIONS = [
       de: {
         title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
         description:
-          "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Wer auf deine Website kommt, sieht gleich, ob du bei seinem Anliegen helfen kannst und wie er dich erreicht.",
+          "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Mit klaren Texten und einem direkten Kontaktweg kann deine Website Vertrauen schaffen und dir passende Anfragen bringen.",
       },
       en: {
         title: "Websites that build trust and bring you inquiries.",
         description:
-          "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Visitors can quickly see whether you can help them and how to get in touch.",
+          "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Clear copy and a direct way to get in touch help your site build trust and bring you relevant inquiries.",
       },
     },
   },
@@ -465,6 +466,7 @@ const HOME_SECTIONS = [
           secondary: "Hier sind Fragen, die mir häufig gestellt werden.",
         },
         qnaAvatarAlt: "Moritz Hecht, Webentwickler aus Chemnitz",
+        qnaVisitorAlt: "Ein Mann blickt nachdenklich auf seinen Laptop.",
         qnaDisclosure: {
           moreLabel: "Weitere Fragen anzeigen",
           lessLabel: "Weniger anzeigen",
@@ -539,6 +541,7 @@ const HOME_SECTIONS = [
           secondary: "Here are the questions I get asked most often.",
         },
         qnaAvatarAlt: "Moritz Hecht, web developer from Chemnitz",
+        qnaVisitorAlt: "A man looks thoughtfully at his laptop.",
         qnaDisclosure: {
           moreLabel: "Show more questions",
           lessLabel: "Show fewer",

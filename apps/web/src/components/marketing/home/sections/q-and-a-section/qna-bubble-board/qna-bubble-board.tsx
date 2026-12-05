@@ -18,6 +18,7 @@ import styles from "./qna-bubble-board.module.css";
 
 type QnaBubbleBoardProps = {
   avatarAlt: string;
+  visitorAlt: string;
   disclosure: QnaDisclosureCopy;
   id: string;
   intro: QnaIntroCopy;
@@ -32,6 +33,7 @@ const MOBILE_VISIBLE_COUNT = 4;
 
 export function QnaBubbleBoard({
   avatarAlt,
+  visitorAlt,
   disclosure,
   id,
   intro,
@@ -89,7 +91,7 @@ export function QnaBubbleBoard({
 
       <div className={styles.portrait}>
         <div className={styles.avatarSlot}>
-          <QnaAvatar alt={avatarAlt} />
+          <QnaAvatar ownerAlt={avatarAlt} visitorAlt={visitorAlt} />
         </div>
 
         <div className={styles.introSlot}>

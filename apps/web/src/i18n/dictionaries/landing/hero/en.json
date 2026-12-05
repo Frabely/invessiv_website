@@ -4,6 +4,7 @@
   "preview": {
     "ariaLabel": "Demo preview of a positioning coaching landing page",
     "brand": "Standpunkt Coaching",
+    "imageAlt": "A coach talks with a client.",
     "browserLabel": "standpunkt-coaching.de",
     "cta": "Request an intro call",
     "demoLabel": "Demo",

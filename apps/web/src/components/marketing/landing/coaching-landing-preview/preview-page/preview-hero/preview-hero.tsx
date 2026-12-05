@@ -32,7 +32,7 @@ export function PreviewHero({ content }: PreviewHeroProps) {
 
       <div className={styles.imageWrap}>
         <Image
-          alt=""
+          alt={content.imageAlt}
           className={styles.image}
           fill
           sizes="(max-width: 900px) 88vw, (max-width: 1400px) 34vw, 480px"

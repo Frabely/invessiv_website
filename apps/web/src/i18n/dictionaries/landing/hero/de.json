@@ -4,6 +4,7 @@
   "preview": {
     "ariaLabel": "Demo-Vorschau einer Landingpage für ein Positionierungscoaching",
     "brand": "Standpunkt Coaching",
+    "imageAlt": "Eine Coachin führt ein Gespräch mit einem Klienten.",
     "browserLabel": "standpunkt-coaching.de",
     "cta": "Kennenlerngespräch anfragen",
     "demoLabel": "Demo",

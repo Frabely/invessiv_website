@@ -16,6 +16,7 @@ import styles from "./q-and-a-section.module.css";
 
 type QAndASectionProps = {
   avatarAlt: string;
+  visitorAlt: string;
   disclosure: QnaDisclosureCopy;
   id: string;
   intro: QnaIntroCopy;
@@ -26,6 +27,7 @@ type QAndASectionProps = {
 
 export function QAndASection({
   avatarAlt,
+  visitorAlt,
   disclosure,
   id,
   intro,
@@ -51,6 +53,7 @@ export function QAndASection({
 
         <QnaBubbleBoard
           avatarAlt={avatarAlt}
+          visitorAlt={visitorAlt}
           disclosure={disclosure}
           id={id}
           intro={intro}

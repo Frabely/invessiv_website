@@ -193,6 +193,7 @@ export function HomePage() {
               return (
                 <QAndASection
                   avatarAlt={section.qnaAvatarAlt}
+                  visitorAlt={section.qnaVisitorAlt}
                   disclosure={section.qnaDisclosure}
                   id={section.id}
                   intro={section.qnaIntro}

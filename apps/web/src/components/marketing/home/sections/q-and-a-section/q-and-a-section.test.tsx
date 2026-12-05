@@ -48,6 +48,7 @@ function renderSection(sectionItems = items) {
         label: "Schreib mir direkt per Mail.",
       }}
       title="Q&A"
+      visitorAlt="Ein Mann blickt nachdenklich auf seinen Laptop."
     />,
   );
 }
@@ -62,6 +63,9 @@ describe("QAndASection", () => {
 
     expect(container.querySelector("section")?.dataset.qnaPhase).toBe("board");
     expect(screen.getByText("Hast du noch Fragen?")).toBeTruthy();
+    expect(
+      screen.getByAltText("Ein Mann blickt nachdenklich auf seinen Laptop."),
+    ).toBeTruthy();
     expect(
       screen.getByText("Hier sind Fragen, die mir häufig gestellt werden."),
     ).toBeTruthy();
