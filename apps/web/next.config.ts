@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    qualities: [75, 90],
+    qualities: [50, 65, 75, 90],
   },
   serverExternalPackages: ["@resvg/resvg-js"],
   transpilePackages: ["@invessiv/common", "@invessiv/db", "@invessiv/ui"],

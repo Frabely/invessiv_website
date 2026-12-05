@@ -10,6 +10,7 @@ export const COMPANY = {
     street: "Frankenberger Straße 235",
     postalCode: "09131",
     city: "Chemnitz",
+    countryCode: "DE",
     country: {
       de: "Deutschland",
       en: "Germany",
