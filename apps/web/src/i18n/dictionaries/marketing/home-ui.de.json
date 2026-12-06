@@ -1,6 +1,7 @@
 {
   "heroPrimaryCta": "Kostenloses Erstgespräch anfragen",
   "heroSecondaryCta": "Leistungen ansehen",
+  "heroDescription": "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Gemeinsam entwickeln wir einen Auftritt, der zu deiner Arbeit passt und die Menschen anspricht, die du erreichen möchtest.",
   "heroTag": "WEBDESIGN AUS CHEMNITZ UND UMGEBUNG",
   "heroTrustChips": [
     {
@@ -108,15 +109,40 @@
     },
     {
       "key": "compact_website",
-      "label": "Mehrere Leistungen vorstellen",
+      "label": "Zeigen, was wir anbieten und wer wir sind",
       "serviceKey": "upgrade"
     },
     {
       "key": "business_website",
-      "label": "Eine Website mit individuellen Funktionen aufbauen",
+      "label": "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
       "serviceKey": "web"
     }
   ],
+  "servicesLandingPageCard": {
+    "description": "Eine einzelne Seite für ein Angebot oder eine Kampagne. Besucher finden dort die wichtigsten Infos und können direkt anfragen oder buchen.",
+    "included": [
+      "Die Vorteile deines Angebots auf einen Blick",
+      "Kundenstimmen oder Antworten auf häufige Fragen",
+      "Ein Button zur Anfrage oder Buchung"
+    ]
+  },
+  "servicesCompactWebsiteCard": {
+    "description": "Für Kanzleien und Dienstleister mit mehreren Leistungen. Auf der Startseite und passenden Unterseiten zeigst du, was du anbietest, wer dahintersteht und wie man dich erreicht.",
+    "included": [
+      "Infos zu deinen Leistungen und Schwerpunkten",
+      "Einblicke in dein Unternehmen und dein Team",
+      "Kontaktformular oder Infos zur Anfahrt"
+    ]
+  },
+  "servicesBusinessWebsiteCard": {
+    "description": "Für einen größeren Auftritt mit vielen Leistungen, mehreren Standorten oder eigenen Funktionen. Die Website hilft Besuchern, das passende Angebot zu finden und direkt anzufragen.",
+    "included": [
+      "Bilder und Angebote an einer Stelle aktualisieren",
+      "Ein Preisrechner oder eine KI-Hilfe für Fragen zum Angebot",
+      "Projektbeispiele und Kundenstimmen, die Vertrauen schaffen",
+      "Ein geschützter Bereich für Kunden"
+    ]
+  },
   "servicesPrimaryCta": "Kostenloses Erstgespräch anfragen",
   "servicesPrimaryCtaLabels": {
     "landing": "Landingpage besprechen",

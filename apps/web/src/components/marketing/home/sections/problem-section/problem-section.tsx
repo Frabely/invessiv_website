@@ -46,7 +46,7 @@ export function ProblemSection({ content, id }: ProblemSectionProps) {
           fetchPriority="low"
           fill
           quality={50}
-          sizes="(width < 900px) min(100vw, 480px), min(80vw, 1260px)"
+          sizes="(width < 900px) min(118vw, 480px), min(80vw, 1260px)"
           src={ambientPhoto}
         />
       </div>

@@ -163,7 +163,7 @@ describe("home dictionary", () => {
   );
 
   it.each(["de", "en"] as const)(
-    "keeps every %s service card supported by a short description",
+    "keeps the %s service summaries in the descriptions",
     (locale) => {
       const servicesSection = getHomeSections(locale).find(
         (section) => section.id === "services",
@@ -184,6 +184,11 @@ describe("home dictionary", () => {
           expect.stringMatching(/\S/),
         ]),
       );
+      expect(
+        servicesSection.serviceCards
+          .filter((card) => card.key !== "maintenance")
+          .map((card) => card.fit),
+      ).toEqual([undefined, undefined, undefined]);
     },
   );
 
@@ -305,7 +310,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
       description:
-        "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Mit klaren Texten und einem direkten Kontaktweg kann deine Website Vertrauen schaffen und dir passende Anfragen bringen.",
+        "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Gemeinsam entwickeln wir einen Auftritt, der zu deiner Arbeit passt und die Menschen anspricht, die du erreichen möchtest.",
     });
     expect(getHomeUiContent("de")).toMatchObject({
       heroPrimaryCta: "Kostenloses Erstgespräch anfragen",
@@ -326,7 +331,7 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites that build trust and bring you inquiries.",
       description:
-        "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Clear copy and a direct way to get in touch help your site build trust and bring you relevant inquiries.",
+        "I’m Moritz Hecht. I design websites for law firms, tax advisers, notaries and other service businesses. Together, we’ll build a site that reflects your work and speaks to the people you want to reach.",
     });
     expect(getHomeUiContent("en")).toMatchObject({
       heroPrimaryCta: "Request a free consultation",

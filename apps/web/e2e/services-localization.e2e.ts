@@ -11,11 +11,16 @@ type LocaleExpectation = {
   growthChip: string;
   intentChips: string[];
   landingChip: string;
+  landingDescription: string;
+  landingExamples: string[];
+  compactDescription: string;
+  compactExamples: string[];
   maintenanceTitle: string;
   navAriaLabel: string;
   privacyPageTitle: string;
   privacyHref: "/de/privacy" | "/en/privacy";
-  webAppTeaser: string;
+  webExtensions: string[];
+  webDescription: string;
   webTitle: string;
   recommendedBadge: string;
   skipLinkLabel: string;
@@ -31,16 +36,38 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     imprintPageTitle: "Impressum",
     heading: "Was hast du mit deiner Website vor?",
     detailLinkLabel: "Mehr zu Landingpages",
-    growthChip: "Eine Website mit individuellen Funktionen aufbauen",
+    growthChip:
+      "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
     intentChips: [
       "Ein Angebot gezielt verkaufen",
-      "Mehrere Leistungen vorstellen",
-      "Eine Website mit individuellen Funktionen aufbauen",
+      "Zeigen, was wir anbieten und wer wir sind",
+      "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
     ],
     landingChip: "Ein Angebot gezielt verkaufen",
+    landingDescription:
+      "Eine einzelne Seite für ein Angebot oder eine Kampagne. Besucher finden dort die wichtigsten Infos und können direkt anfragen oder buchen.",
+    landingExamples: [
+      "Die Vorteile deines Angebots auf einen Blick",
+      "Kundenstimmen oder Antworten auf häufige Fragen",
+      "Ein Button zur Anfrage oder Buchung",
+    ],
+    compactDescription:
+      "Für Kanzleien und Dienstleister mit mehreren Leistungen. Auf der Startseite und passenden Unterseiten zeigst du, was du anbietest, wer dahintersteht und wie man dich erreicht.",
+    compactExamples: [
+      "Infos zu deinen Leistungen und Schwerpunkten",
+      "Einblicke in dein Unternehmen und dein Team",
+      "Kontaktformular oder Infos zur Anfahrt",
+    ],
     maintenanceTitle: "Wartung & Support",
     recommendedBadge: "Empfohlen für dich",
-    webAppTeaser: "Auf Wunsch ein geschützter Bereich für deine Kunden",
+    webExtensions: [
+      "Bilder und Angebote an einer Stelle aktualisieren",
+      "Ein Preisrechner oder eine KI-Hilfe für Fragen zum Angebot",
+      "Projektbeispiele und Kundenstimmen, die Vertrauen schaffen",
+      "Ein geschützter Bereich für Kunden",
+    ],
+    webDescription:
+      "Für einen größeren Auftritt mit vielen Leistungen, mehreren Standorten oder eigenen Funktionen. Die Website hilft Besuchern, das passende Angebot zu finden und direkt anzufragen.",
     navAriaLabel: "Hauptnavigation",
     privacyPageTitle: "Datenschutzerklärung",
     privacyHref: "/de/privacy",
@@ -56,16 +83,37 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     imprintPageTitle: "Legal Notice",
     heading: "What are you planning for your website?",
     detailLinkLabel: "More about landing pages",
-    growthChip: "Build a website with custom features",
+    growthChip: "Bring our offer to life with custom features",
     intentChips: [
       "Sell one offer with clear focus",
-      "Showcase several services",
-      "Build a website with custom features",
+      "Show what we offer and who we are",
+      "Bring our offer to life with custom features",
     ],
     landingChip: "Sell one offer with clear focus",
+    landingDescription:
+      "A single page for one offer or campaign. Visitors get the essentials and can ask for more information or book directly.",
+    landingExamples: [
+      "The benefits of your offer at a glance",
+      "Client testimonials or answers to common questions",
+      "A button to get in touch or book",
+    ],
+    compactDescription:
+      "For practices and businesses that provide several services. Your homepage and supporting pages show what you offer, who’s behind the business and how visitors can reach you.",
+    compactExamples: [
+      "Details about your services and specialties",
+      "An introduction to your business and team",
+      "A contact form or directions",
+    ],
     maintenanceTitle: "Maintenance & support",
     recommendedBadge: "Recommended for you",
-    webAppTeaser: "An optional private area for your clients",
+    webExtensions: [
+      "Update images and offers in one place",
+      "A price calculator or AI help with questions about your offer",
+      "Project examples and client testimonials that build trust",
+      "A private area for clients",
+    ],
+    webDescription:
+      "For a larger site with many services, multiple locations or custom features. Visitors can find the right offer and get in touch directly.",
     navAriaLabel: "Primary navigation",
     privacyPageTitle: "Privacy Policy",
     privacyHref: "/en/privacy",
@@ -191,14 +239,19 @@ for (const expectations of LOCALE_EXPECTATIONS) {
       servicesSection.locator('[data-service-card="true"]'),
     ).toHaveCount(expectations.intentChips.length);
     await expect(servicesSection.getByRole("tabpanel")).toHaveCount(1);
+    const compactPanel = servicesSection.locator('[data-card-key="upgrade"]');
     await expect(
-      servicesSection.locator('[data-card-key="landing"]'),
+      compactPanel.getByText(expectations.compactDescription, { exact: true }),
     ).toBeVisible();
+    await expect(compactPanel.getByRole("listitem")).toHaveText(
+      expectations.compactExamples,
+    );
     await expect(
       servicesSection.locator('[data-card-key="process"]'),
     ).toHaveCount(0);
     const tabs = servicesSection.getByRole("tab");
     await expect(tabs).toHaveCount(expectations.intentChips.length);
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
     for (const [index, answer] of expectations.intentChips.entries()) {
       await expect(
         tabs.nth(index).getByText(answer, { exact: true }),
@@ -210,16 +263,19 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     await servicesSection
       .getByRole("tab", { name: expectations.growthChip })
       .click();
+    const businessPanel = servicesSection.locator('[data-card-key="web"]');
     await expect(
-      servicesSection
-        .locator('[data-card-key="web"]')
-        .getByRole("heading", { name: expectations.webTitle, exact: true }),
+      businessPanel.getByRole("heading", {
+        name: expectations.webTitle,
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(
-      servicesSection
-        .locator('[data-card-key="web"]')
-        .getByText(expectations.webAppTeaser, { exact: true }),
+      businessPanel.getByText(expectations.webDescription, { exact: true }),
     ).toBeVisible();
+    await expect(businessPanel.getByRole("listitem")).toHaveText(
+      expectations.webExtensions,
+    );
     await servicesSection
       .getByRole("tab", { name: expectations.landingChip })
       .click();
@@ -235,6 +291,12 @@ for (const expectations of LOCALE_EXPECTATIONS) {
     const landingCard = servicesSection
       .locator('[data-card-key="landing"]')
       .first();
+    await expect(
+      landingCard.getByText(expectations.landingDescription, { exact: true }),
+    ).toBeVisible();
+    await expect(landingCard.getByRole("listitem")).toHaveText(
+      expectations.landingExamples,
+    );
     await expect(
       landingCard.getByRole("link", { name: expectations.detailLinkLabel }),
     ).toHaveAttribute("href", expectations.landingServiceHref);
