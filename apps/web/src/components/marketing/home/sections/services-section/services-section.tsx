@@ -28,7 +28,7 @@ const PRIMARY_SERVICE_ORDER = [
   CONTACT_OFFER_KEY.Upgrade,
   CONTACT_OFFER_KEY.Web,
 ] as const;
-const DEFAULT_SERVICE_KEY = CONTACT_OFFER_KEY.Landing;
+const DEFAULT_SERVICE_KEY = CONTACT_OFFER_KEY.Upgrade;
 
 type ServicesSectionProps = {
   deliveryLabel: string;

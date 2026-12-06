@@ -17,6 +17,7 @@ export function HomeHeroPhoto({ alt }: HomeHeroPhotoProps) {
           fill
           fetchPriority="high"
           priority
+          quality={65}
           sizes="(max-width: 900px) 100vw, 76vw"
           src={heroPhoto}
         />

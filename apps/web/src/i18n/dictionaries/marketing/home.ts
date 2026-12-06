@@ -22,6 +22,8 @@ import {
 } from "@invessiv/common/constants/contact/contact-project-scopes";
 import processDe from "./home-process.de.json";
 import processEn from "./home-process.en.json";
+import homeUiDe from "./home-ui.de.json";
+import homeUiEn from "./home-ui.en.json";
 import { getReferencesPageContent } from "./references";
 import { getSiteHeaderUiContent } from "./site-header-ui";
 
@@ -166,6 +168,7 @@ type QnaSectionCopy = {
   title: string;
   qnaIntro: QnaIntroCopy;
   qnaAvatarAlt: string;
+  qnaVisitorAlt: string;
   qnaItems: QnaItemCopy[];
   qnaDisclosure: QnaDisclosureCopy;
   qnaSecondaryContact: QnaSecondaryContactCopy;
@@ -250,13 +253,11 @@ const HOME_SECTIONS = [
     copy: {
       de: {
         title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
-        description:
-          "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Wer auf deine Website kommt, sieht gleich, ob du bei seinem Anliegen helfen kannst und wie er dich erreicht.",
+        description: homeUiDe.heroDescription,
       },
       en: {
         title: "Websites that build trust and bring you inquiries.",
-        description:
-          "I’m Moritz Hecht. I design websites for law firms, tax practices and other service providers. Visitors can quickly see whether you can help them and how to get in touch.",
+        description: homeUiEn.heroDescription,
       },
     },
   },
@@ -288,54 +289,32 @@ const HOME_SECTIONS = [
             iconSrc: "/services/landing-page.svg",
             iconAlt: "Landingpage Icon",
             title: "Landingpage",
-            description:
-              "Eine fokussierte Seite für ein konkretes Angebot, eine Kampagne oder ein klares Ziel.",
-            fit: "Stelle ein einzelnes Angebot vor und führe Interessenten direkt zur Anfrage.",
+            ...homeUiDe.servicesLandingPageCard,
             isRecommended: true,
             highlight: "ein klarer Auftritt mit einem eindeutigen Ziel",
             pricingHint: "Individuelles Angebot nach Ziel und Umfang",
             delivery: "1–2 Wochen",
-            included: [
-              "Konzept für ein klares Seitenziel",
-              "Individuelles Design passend zu deinem Angebot",
-              "Technische Umsetzung für alle Geräte",
-            ],
           },
           {
             key: "upgrade",
             iconSrc: "/services/compact-site.svg",
             iconAlt: "Kompakte Website Icon",
             title: "Kompakte Website",
-            description:
-              "Eine übersichtliche Website für mehrere Leistungen und die wichtigsten Infos zu deinem Unternehmen.",
-            fit: "Zeige auf wenigen Seiten, was du anbietest, wer dahintersteht und wie man dich erreicht.",
+            ...homeUiDe.servicesCompactWebsiteCard,
             highlight: "alle wichtigen Inhalte in einem stimmigen Webauftritt",
             pricingHint: "Individuelles Angebot nach Aufbau und Umfang",
             delivery: "2–4 Wochen",
-            included: [
-              "Klare Struktur für deine zentralen Themen",
-              "Individuelle Gestaltung statt starrer Vorlage",
-              "Flexible Umsetzung passend zu deinem Bedarf",
-            ],
           },
           {
             key: "web",
             iconSrc: "/services/business-website.svg",
             iconAlt: "Business Website Icon",
             title: "Business Website",
-            description:
-              "Ich plane mit dir, wie das auf deiner Website funktioniert und was du später ergänzen möchtest.",
-            fit: "Du brauchst einen Kundenbereich oder möchtest ein Programm anbinden, mit dem du schon arbeitest?",
+            ...homeUiDe.servicesBusinessWebsiteCard,
             highlight:
               "eine starke digitale Basis, die mit dem Unternehmen wachsen kann",
             pricingHint: "Individuelles Angebot nach Anforderungen und Tiefe",
             delivery: "ab 4 Wochen",
-            included: [
-              "Eigene Seiten für deine Leistungen",
-              "Wenn du Texte selbst ändern möchtest, richte ich dir das ein.",
-              "Eigenständiges Design passend zu deinem Unternehmen",
-              "Auf Wunsch ein geschützter Bereich für deine Kunden",
-            ],
           },
           {
             key: "maintenance",
@@ -371,54 +350,32 @@ const HOME_SECTIONS = [
             iconSrc: "/services/landing-page.svg",
             iconAlt: "Landing page icon",
             title: "Landing page",
-            description:
-              "A focused page for one specific offer, campaign, or clearly defined goal.",
-            fit: "Introduce one offer and give visitors a direct way to inquire about it.",
+            ...homeUiEn.servicesLandingPageCard,
             isRecommended: true,
             highlight: "a focused presence built around one clear goal",
             pricingHint: "Individual quote based on goal and scope",
             delivery: "1–2 weeks",
-            included: [
-              "A concept built around one clear page goal",
-              "Custom design tailored to your offer",
-              "Technical implementation for every device",
-            ],
           },
           {
             key: "upgrade",
             iconSrc: "/services/compact-site.svg",
             iconAlt: "Compact website icon",
             title: "Compact Website",
-            description:
-              "A clear website for several services and the essentials about your business.",
-            fit: "Use a few pages to explain what you do, introduce yourself and share your contact details.",
+            ...homeUiEn.servicesCompactWebsiteCard,
             highlight: "all essential content in one coherent web presence",
             pricingHint: "Individual quote based on structure and scope",
             delivery: "2–4 weeks",
-            included: [
-              "A clear structure for your core topics",
-              "Custom design instead of a rigid template",
-              "Flexible implementation shaped around your needs",
-            ],
           },
           {
             key: "web",
             iconSrc: "/services/business-website.svg",
             iconAlt: "Business website icon",
             title: "Business Website",
-            description:
-              "Together we’ll work out how that should work on your site and what you might want to add later.",
-            fit: "Do you need a client portal or want to connect your website to software you already use?",
+            ...homeUiEn.servicesBusinessWebsiteCard,
             highlight:
               "a strong digital foundation that can grow with your business",
             pricingHint: "Individual quote based on requirements and depth",
             delivery: "from 4 weeks",
-            included: [
-              "Dedicated pages for your services",
-              "If you want to edit the text yourself, I’ll set that up for you.",
-              "A distinctive design tailored to your business",
-              "An optional private area for your clients",
-            ],
           },
           {
             key: "maintenance",
@@ -465,6 +422,7 @@ const HOME_SECTIONS = [
           secondary: "Hier sind Fragen, die mir häufig gestellt werden.",
         },
         qnaAvatarAlt: "Moritz Hecht, Webentwickler aus Chemnitz",
+        qnaVisitorAlt: "Ein Mann blickt nachdenklich auf seinen Laptop.",
         qnaDisclosure: {
           moreLabel: "Weitere Fragen anzeigen",
           lessLabel: "Weniger anzeigen",
@@ -539,6 +497,7 @@ const HOME_SECTIONS = [
           secondary: "Here are the questions I get asked most often.",
         },
         qnaAvatarAlt: "Moritz Hecht, web developer from Chemnitz",
+        qnaVisitorAlt: "A man looks thoughtfully at his laptop.",
         qnaDisclosure: {
           moreLabel: "Show more questions",
           lessLabel: "Show fewer",

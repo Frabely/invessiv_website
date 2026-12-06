@@ -85,12 +85,12 @@ const serviceOptions = [
   },
   {
     key: "compact_website",
-    label: "Mehrere Leistungen vorstellen",
+    label: "Zeigen, was wir anbieten und wer wir sind",
     serviceKey: "upgrade",
   },
   {
     key: "business_website",
-    label: "Eine Website mit individuellen Funktionen aufbauen",
+    label: "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
     serviceKey: "web",
   },
 ];
@@ -137,7 +137,7 @@ describe("ServicesSection", () => {
     vi.mocked(trackAnalyticsEvent).mockClear();
   });
 
-  it("answers the question with tabs and shows the landing page by default", () => {
+  it("answers the question with tabs and shows the compact website by default", () => {
     renderSection();
 
     expect(
@@ -151,37 +151,40 @@ describe("ServicesSection", () => {
     ).getAllByRole("tab");
     expect(tabs.map((tab) => tab.textContent)).toEqual([
       tabName("Ein Angebot gezielt verkaufen", "Landingpage"),
-      tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
+      tabName("Zeigen, was wir anbieten und wer wir sind", "Kompakte Website"),
       tabName(
-        "Eine Website mit individuellen Funktionen aufbauen",
+        "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
         "Business Website",
       ),
     ]);
     expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual([
-      "true",
       "false",
+      "true",
       "false",
     ]);
 
     const panel = screen.getByRole("tabpanel");
-    expect(panel.getAttribute("data-card-key")).toBe("landing");
-    expect(panel.getAttribute("aria-labelledby")).toBe(tabs[0]?.id);
-    expect(tabs[0]?.getAttribute("aria-controls")).toBe(panel.id);
+    expect(panel.getAttribute("data-card-key")).toBe("upgrade");
+    expect(panel.getAttribute("aria-labelledby")).toBe(tabs[1]?.id);
+    expect(tabs[1]?.getAttribute("aria-controls")).toBe(panel.id);
     expect(within(panel).getByText("Empfohlen für dich")).toBeTruthy();
-    expect(
-      within(panel).getByText("Angebotsseiten mit klarem Conversion-Ziel."),
-    ).toBeTruthy();
+    expect(within(panel).getByText("Für Seiten mit Potenzial.")).toBeTruthy();
     expect(
       within(panel)
         .getByRole("link", { name: ctaLabel })
         .getAttribute("data-project-offer"),
-    ).toBe("landing");
+    ).toBe("upgrade");
+    expect(within(panel).queryByText(/→/)).toBeNull();
+    expect(trackAnalyticsEvent).not.toHaveBeenCalled();
+
+    fireEvent.click(
+      screen.getByRole("tab", { name: /Ein Angebot gezielt verkaufen/ }),
+    );
     expect(
-      within(panel)
+      within(screen.getByRole("tabpanel"))
         .getByRole("link", { name: "Ablauf & Kosten ansehen" })
         .getAttribute("href"),
     ).toBe("/de/services/landing-page");
-    expect(within(panel).queryByText(/→/)).toBeNull();
   });
 
   it("keeps every web design package in the markup, visible or not", () => {
@@ -195,7 +198,7 @@ describe("ServicesSection", () => {
       "upgrade",
       "web",
     ]);
-    expect(panels.map((panel) => panel.hidden)).toEqual([false, true, true]);
+    expect(panels.map((panel) => panel.hidden)).toEqual([true, false, true]);
     expect(
       screen
         .getAllByRole("heading", { level: 3, hidden: true })
@@ -218,7 +221,10 @@ describe("ServicesSection", () => {
     expect(offerChanges).toHaveLength(0);
 
     const tab = screen.getByRole("tab", {
-      name: tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
+      name: tabName(
+        "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
+        "Business Website",
+      ),
     });
     fireEvent.click(tab);
     fireEvent.click(tab);
@@ -226,18 +232,22 @@ describe("ServicesSection", () => {
 
     expect(tab.getAttribute("aria-selected")).toBe("true");
     const panel = screen.getByRole("tabpanel");
-    expect(panel.getAttribute("data-card-key")).toBe("upgrade");
+    expect(panel.getAttribute("data-card-key")).toBe("web");
     expect(
       within(panel).getByRole("link", { name: ctaLabel }).dataset.projectGoal,
-    ).toBe("Mehrere Leistungen vorstellen");
+    ).toBe("Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen");
     expect(within(panel).queryByText("Ablauf & Kosten ansehen")).toBeNull();
     expect(trackAnalyticsEvent).toHaveBeenCalledTimes(1);
     expect(trackAnalyticsEvent).toHaveBeenCalledWith(
       AnalyticsEventName.OptionSelected,
-      { group: AnalyticsOptionGroup.HomeServices, option: "upgrade" },
+      { group: AnalyticsOptionGroup.HomeServices, option: "web" },
     );
     expect(offerChanges.map((event) => event.detail)).toEqual([
-      { offerKey: "upgrade", projectGoal: "Mehrere Leistungen vorstellen" },
+      {
+        offerKey: "web",
+        projectGoal:
+          "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
+      },
     ]);
   });
 
@@ -250,11 +260,14 @@ describe("ServicesSection", () => {
 
     const selected = screen.getByRole("tab", { selected: true });
     expect(selected.textContent).toBe(
-      tabName("Mehrere Leistungen vorstellen", "Kompakte Website"),
+      tabName(
+        "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
+        "Business Website",
+      ),
     );
     expect(document.activeElement).toBe(selected);
     expect(screen.getByRole("tabpanel").getAttribute("data-card-key")).toBe(
-      "upgrade",
+      "web",
     );
   });
 

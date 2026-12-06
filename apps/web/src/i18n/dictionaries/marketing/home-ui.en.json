@@ -1,6 +1,7 @@
 {
   "heroPrimaryCta": "Request a free consultation",
   "heroSecondaryCta": "Explore services",
+  "heroDescription": "I’m Moritz Hecht. I design websites for law firms, tax advisers, notaries and other service businesses. Together, we’ll build a site that reflects your work and speaks to the people you want to reach.",
   "heroTag": "WEB DESIGN · CHEMNITZ & REGION",
   "heroTrustChips": [
     {
@@ -108,15 +109,40 @@
     },
     {
       "key": "compact_website",
-      "label": "Showcase several services",
+      "label": "Show what we offer and who we are",
       "serviceKey": "upgrade"
     },
     {
       "key": "business_website",
-      "label": "Build a website with custom features",
+      "label": "Bring our offer to life with custom features",
       "serviceKey": "web"
     }
   ],
+  "servicesLandingPageCard": {
+    "description": "A single page for one offer or campaign. Visitors get the essentials and can ask for more information or book directly.",
+    "included": [
+      "The benefits of your offer at a glance",
+      "Client testimonials or answers to common questions",
+      "A button to get in touch or book"
+    ]
+  },
+  "servicesCompactWebsiteCard": {
+    "description": "For practices and businesses that provide several services. Your homepage and supporting pages show what you offer, who’s behind the business and how visitors can reach you.",
+    "included": [
+      "Details about your services and specialties",
+      "An introduction to your business and team",
+      "A contact form or directions"
+    ]
+  },
+  "servicesBusinessWebsiteCard": {
+    "description": "For a larger site with many services, multiple locations or custom features. Visitors can find the right offer and get in touch directly.",
+    "included": [
+      "Update images and offers in one place",
+      "A price calculator or AI help with questions about your offer",
+      "Project examples and client testimonials that build trust",
+      "A private area for clients"
+    ]
+  },
   "servicesPrimaryCta": "Request a free consultation",
   "servicesPrimaryCtaLabels": {
     "landing": "Discuss your landing page",

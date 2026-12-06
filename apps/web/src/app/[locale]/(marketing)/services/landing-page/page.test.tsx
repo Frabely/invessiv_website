@@ -58,12 +58,11 @@ describe("LandingRoute", () => {
     expect(metadata.title).toEqual({
       absolute: "Landingpage erstellen lassen | in 5–10 Tagen | Invessiv",
     });
-    expect(metadata.description).toBe(
-      "Schnelle, klare Landingpages für Dienstleister und KMU – online in 5–10 Tagen. Struktur, Design und Technik aus einer Hand. Kostenlose Ersteinschätzung anfragen.",
-    );
+    const description =
+      "Landingpages für Dienstleister und KMU, in 5–10 Tagen online. Design und Umsetzung aus einer Hand. Kostenlose Ersteinschätzung anfragen.";
+    expect(metadata.description).toBe(description);
     expect(metadata.openGraph).toMatchObject({
-      description:
-        "Schnelle, klare Landingpages für Dienstleister und KMU – online in 5–10 Tagen. Struktur, Design und Technik aus einer Hand. Kostenlose Ersteinschätzung anfragen.",
+      description,
       locale: "de_DE",
       siteName: "Invessiv",
       title: "Landingpage erstellen lassen | in 5–10 Tagen | Invessiv",
@@ -80,8 +79,7 @@ describe("LandingRoute", () => {
     ]);
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
-      description:
-        "Schnelle, klare Landingpages für Dienstleister und KMU – online in 5–10 Tagen. Struktur, Design und Technik aus einer Hand. Kostenlose Ersteinschätzung anfragen.",
+      description,
       images: [
         {
           alt: "Invessiv Landingpage-Angebot für Selbstständige und kleine Unternehmen",

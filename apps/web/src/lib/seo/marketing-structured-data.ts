@@ -61,6 +61,13 @@ export function createMarketingStructuredData(
         legalName: COMPANY.legalName,
         url: SITE_URL,
         logo: SITE_LOGO_URL,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: COMPANY.address.street,
+          postalCode: COMPANY.address.postalCode,
+          addressLocality: COMPANY.address.city,
+          addressCountry: COMPANY.address.countryCode,
+        },
         email: COMPANY.contact.email,
         telephone: phoneDisplay,
         sameAs: [

@@ -43,7 +43,9 @@ export function ProblemSection({ content, id }: ProblemSectionProps) {
         <Image
           alt=""
           className={styles.ambientImage}
+          fetchPriority="low"
           fill
+          quality={50}
           sizes="(width < 900px) min(118vw, 480px), min(80vw, 1260px)"
           src={ambientPhoto}
         />

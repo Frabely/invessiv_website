@@ -10,7 +10,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
     );
     expect(content.description).toBe(
-      "Webdesign aus Chemnitz für Kanzleien und andere Dienstleister. Potenzielle Mandanten und Kunden sehen, wie du ihnen helfen kannst und wie sie dich erreichen.",
+      "Webdesign aus Chemnitz für Kanzleien und andere Dienstleister. Moritz Hecht gestaltet Websites, die Vertrauen schaffen und Anfragen erleichtern.",
     );
     expect(content.imageSupportingText).toBe(
       "Persönliches Webdesign für Kanzleien und andere Dienstleister.",
@@ -30,7 +30,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Web Design from Chemnitz",
     );
     expect(content.description).toBe(
-      "Web design from Chemnitz for law firms, tax practices and other service providers. Show potential clients how you can help and how to get in touch.",
+      "Web design from Chemnitz for law firms, tax practices and other service providers. Get a website that builds trust and makes it easy to get in touch.",
     );
     expect(content.imageSupportingText).toBe(
       "Personal web design for law firms, tax practices and other service providers.",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { COMPANY } from "@/config/company";
 import { FAQ_SECTION_ID } from "@/config/navigation/home";
 import { getHomeSections } from "@/i18n/dictionaries/marketing/home";
 import { createMarketingStructuredData } from "./marketing-structured-data";
@@ -87,6 +88,35 @@ describe("marketing-structured-data", () => {
       description: "Invessiv entwickelt Websites und Landingpages.",
     });
   });
+
+  it.each(["de", "en"] as const)(
+    "publishes the company address on the %s homepage",
+    (locale) => {
+      const { "@graph": graph } = createMarketingStructuredData(
+        locale,
+        {
+          description: "Webdesign",
+          serviceName: "Webdesign",
+          serviceType: "Webdesign",
+        },
+        [],
+      );
+
+      const organization = graph.find(
+        (entry) => entry["@type"] === "Organization",
+      );
+
+      expect(organization).toMatchObject({
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: COMPANY.address.street,
+          postalCode: COMPANY.address.postalCode,
+          addressLocality: COMPANY.address.city,
+          addressCountry: "DE",
+        },
+      });
+    },
+  );
 
   it.each(["de", "en"] as const)(
     "links the %s homepage to its square preview without changing the brand logo",
