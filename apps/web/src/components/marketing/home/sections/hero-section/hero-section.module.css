@@ -158,7 +158,7 @@
 
 @media (max-width: 900px) {
   .root {
-    min-height: var(--mobile-viewport-height);
+    min-height: 100svh;
     padding: clamp(4.85rem, 10vw, 5.75rem) var(--layout-rail-inline-gutter)
       clamp(1.75rem, 5vw, 2.25rem);
   }
@@ -235,7 +235,7 @@
   }
 
   .compactMobile {
-    min-height: var(--mobile-viewport-height);
+    min-height: 100svh;
     padding-bottom: clamp(1.7rem, 6vw, 2.35rem);
   }
 
@@ -263,11 +263,8 @@
   }
 
   .visualBleed {
-    --hero-visual-bleed-slice: 0.16;
-
     min-height: calc(
-      100dvh + (100vw - var(--layout-rail-inline-gutter) * 2) *
-        var(--hero-visual-bleed-slice)
+      100svh + (100vw - var(--layout-rail-inline-gutter) * 2) * 0.16
     );
     padding-top: 4.25rem;
     padding-bottom: 0;

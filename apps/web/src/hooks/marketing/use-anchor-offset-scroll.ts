@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import {
   getAnchorScrollTop,
   getHashHref,
+  getHashTarget,
 } from "@/lib/navigation/anchor-scroll";
 
 function parsePixelValue(value: string) {
@@ -66,13 +67,7 @@ function getAnchorOffset(targetElement: HTMLElement) {
   return Math.max(0, Math.round(headerBottom));
 }
 
-function scrollToHashTarget(hash: string, behavior: ScrollBehavior) {
-  const targetId = decodeURIComponent(hash.slice(1));
-  const targetElement = document.getElementById(targetId);
-  if (!targetElement) {
-    return false;
-  }
-
+function scrollToTarget(targetElement: HTMLElement, behavior: ScrollBehavior) {
   const targetTop = getAnchorScrollTop(
     targetElement.getBoundingClientRect().top,
     window.scrollY,
@@ -83,8 +78,6 @@ function scrollToHashTarget(hash: string, behavior: ScrollBehavior) {
     top: targetTop,
     behavior,
   });
-
-  return true;
 }
 
 function prefersReducedMotion() {
@@ -124,11 +117,8 @@ export function useAnchorOffsetScroll() {
         return;
       }
 
-      const didScroll = scrollToHashTarget(
-        hash,
-        prefersReducedMotion() ? "auto" : "smooth",
-      );
-      if (!didScroll) {
+      const anchorTarget = getHashTarget(hash);
+      if (!anchorTarget) {
         return;
       }
 
@@ -141,6 +131,7 @@ export function useAnchorOffsetScroll() {
       ) {
         window.history.pushState(null, "", hash);
       }
+      scrollToTarget(anchorTarget, prefersReducedMotion() ? "auto" : "smooth");
     };
 
     const alignInitialHash = () => {
@@ -150,7 +141,8 @@ export function useAnchorOffsetScroll() {
       }
 
       window.requestAnimationFrame(() => {
-        scrollToHashTarget(hash, "auto");
+        const target = getHashTarget(hash);
+        if (target) scrollToTarget(target, "auto");
       });
     };
 

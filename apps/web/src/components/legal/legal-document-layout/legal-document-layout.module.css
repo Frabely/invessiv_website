@@ -24,6 +24,7 @@
 .intro {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin-bottom: 18px;
   max-width: min(100%, var(--measure-panel));
@@ -42,6 +43,8 @@
   line-height: 1.08;
   letter-spacing: -0.04em;
   text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .lead {

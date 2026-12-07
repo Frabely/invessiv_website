@@ -10,6 +10,7 @@ import {
   matchesLocaleScrollRestoreState,
   parseLocaleScrollRestoreState,
 } from "@/lib/navigation/locale-scroll-restoration";
+import { getHashTarget } from "@/lib/navigation/anchor-scroll";
 import { DEFAULT_LOCALE } from "@/lib/site-metadata";
 
 type LanguageContextValue = {
@@ -63,6 +64,11 @@ export function LanguageProvider({
     window.sessionStorage.removeItem(LOCALE_SCROLL_RESTORE_STORAGE_KEY);
 
     const restoreScrollPosition = () => {
+      const target = getHashTarget(window.location.hash);
+      if (target) {
+        target.scrollIntoView?.({ block: "start" });
+        return;
+      }
       window.scrollTo(restoreState.x, restoreState.y);
     };
 

@@ -3,6 +3,10 @@
 import type { ComponentProps } from "react";
 import { useEffect, useId, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import {
+  registerContactDraft,
+  takeContactDraft,
+} from "@/client/contact/locale-contact-draft";
 import { ContactConsentField } from "@/components/shared/form/contact-consent-field/contact-consent-field";
 import sharedStyles from "@/components/marketing/home/sections/contact-section/shared/contact-form-primitives.module.css";
 import { ContactIdentityFields } from "@/components/marketing/home/sections/contact-section/shared/contact-identity-fields/contact-identity-fields";
@@ -111,6 +115,7 @@ export function ContactForm({
   });
   const {
     control,
+    getValues,
     handleSubmit,
     register,
     reset,
@@ -124,6 +129,12 @@ export function ContactForm({
     mode: "onBlur",
     reValidateMode: "onBlur",
   });
+
+  useEffect(() => {
+    const draft = takeContactDraft(analyticsPlacement);
+    if (draft) reset(draft);
+    return registerContactDraft(analyticsPlacement, getValues);
+  }, [analyticsPlacement, getValues, reset]);
 
   const selectedScope = useWatch({
     control,

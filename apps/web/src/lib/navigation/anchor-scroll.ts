@@ -6,6 +6,14 @@ export function getHashHref(href: string | null) {
   return href;
 }
 
+export function getHashTarget(hash: string) {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
+
 export function getAnchorScrollTop(
   anchorTop: number,
   currentScrollY: number,

@@ -1,7 +1,8 @@
 import "../globals.css";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { BROWSER_THEME_COLOR } from "@/common/constants/theme/browser-theme-color";
 import type { ReactNode } from "react";
 import { Insights } from "@/app/insights";
 import { AppProviders } from "@/components/providers/app-providers";
@@ -62,6 +63,18 @@ type LocaleLayoutProps = {
   params: Promise<{ locale: string }>;
 };
 
+async function getInitialTheme() {
+  const cookieStore = await cookies();
+  return (
+    resolveStoredTheme(cookieStore.get(THEME_STORAGE_KEY)?.value) ??
+    DEFAULT_THEME
+  );
+}
+
+export async function generateViewport(): Promise<Viewport> {
+  return { themeColor: BROWSER_THEME_COLOR[await getInitialTheme()] };
+}
+
 export default async function LocaleLayout({
   children,
   params,
@@ -71,11 +84,8 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const cookieStore = await cookies();
   const activeLocale = locale as Locale;
-  const initialTheme =
-    resolveStoredTheme(cookieStore.get(THEME_STORAGE_KEY)?.value) ??
-    DEFAULT_THEME;
+  const initialTheme = await getInitialTheme();
   const ui = getSiteHeaderUiContent(activeLocale);
 
   return (

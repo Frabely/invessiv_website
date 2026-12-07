@@ -35,7 +35,7 @@
   margin: 0 auto;
   min-height: 76px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
   align-items: center;
   padding: 0;
   gap: 20px;
@@ -231,7 +231,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .header,
   .headerScrolled {
     backdrop-filter: none;
@@ -260,7 +260,7 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1001px) {
   .navCta:hover {
     transform: translateY(-1px);
   }

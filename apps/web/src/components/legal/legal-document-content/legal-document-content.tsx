@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import styles from "./legal-document-content.module.css";
 
@@ -330,12 +330,12 @@ export function LegalDocumentContent({
   const handleTocClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
       event.preventDefault();
-      smoothScrollToSection(sectionId, true);
       const mobileDetails = event.currentTarget.closest("details");
       if (mobileDetails) {
         mobileDetails.removeAttribute("open");
         setIsMobileTocOpen(false);
       }
+      smoothScrollToSection(sectionId, true);
     },
     [smoothScrollToSection],
   );

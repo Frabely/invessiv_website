@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { BROWSER_THEME_COLOR } from "@/common/constants/theme/browser-theme-color";
 import { createContext, useContext, useEffect } from "react";
 import {
   ThemeProvider as NextThemesProvider,
@@ -64,6 +65,9 @@ export function useTheme(): ThemeContextValue {
       : (documentTheme ?? initialTheme ?? DEFAULT_THEME);
 
   useEffect(() => {
+    document
+      .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute("content", BROWSER_THEME_COLOR[theme]);
     document.cookie = `${THEME_STORAGE_KEY}=${theme}; Path=/; Max-Age=${THEME_COOKIE_MAX_AGE_SECONDS}; SameSite=Lax`;
   }, [theme]);
 

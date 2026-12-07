@@ -70,6 +70,17 @@ export function GeneratorSection({
   const [usageLimit, setUsageLimit] = useState<GeneratorUsageLimit | undefined>(
     undefined,
   );
+  const pendingInvalidField = useRef<string | null>(null);
+  useEffect(() => {
+    const firstInvalidFieldId = pendingInvalidField.current;
+    if (!firstInvalidFieldId) return;
+    pendingInvalidField.current = null;
+
+    const field = document.getElementById(firstInvalidFieldId);
+    field?.scrollIntoView?.({ block: "center" });
+    field?.focus({ preventScroll: true });
+  }, [errors]);
+
   const formSlotRef = useRef<HTMLDivElement | null>(null);
   const previewRef = useRef<HTMLDivElement | null>(null);
 
@@ -254,6 +265,9 @@ export function GeneratorSection({
 
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
+      pendingInvalidField.current = validationErrors.topic
+        ? fieldIds.topic
+        : fieldIds.expertise;
       setErrors(validationErrors);
       emitAnalytics(AnalyticsGeneratorStep.Error, {
         reason: GeneratorErrorReason.Validation,
