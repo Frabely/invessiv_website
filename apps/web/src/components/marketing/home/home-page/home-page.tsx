@@ -21,7 +21,7 @@ import { UspSection } from "@/components/marketing/home/sections/usp-section/usp
 import { AnchorOffsetScroll } from "@/components/marketing/shared/anchor-offset-scroll/anchor-offset-scroll";
 import { LayoutShell } from "@/components/marketing/shared/layout-shell/layout-shell";
 import { SiteHeader } from "@/components/marketing/site-header/site-header";
-import { useLanguage } from "@/components/providers/language-provider";
+import { useLanguage } from "@invessiv/ui";
 import {
   CONTACT_SECTION_ID,
   FAQ_SECTION_ID,

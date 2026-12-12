@@ -18,8 +18,8 @@ import {
   FormStatus,
   PrimaryCtaButton,
   SecondaryCtaButton,
+  useLanguage,
 } from "@invessiv/ui";
-import { useLanguage } from "@/components/providers/language-provider";
 import {
   createCalendlyPrefillHref,
   submitDiscoveryCall,

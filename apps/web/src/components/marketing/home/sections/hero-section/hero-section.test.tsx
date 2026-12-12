@@ -11,7 +11,8 @@ vi.mock("@/components/marketing/hero-visual/hero-visual", () => ({
   ),
 }));
 
-vi.mock("@/components/providers/theme-provider", () => ({
+vi.mock("@invessiv/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@invessiv/ui")>()),
   useTheme: () => ({ theme: "dark", setTheme: vi.fn(), toggleTheme: vi.fn() }),
 }));
 

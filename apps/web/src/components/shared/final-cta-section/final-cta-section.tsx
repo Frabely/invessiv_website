@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import type { AnalyticsFormPlacement } from "@/common/constants/analytics/analytics-form";
 import { ContactForm } from "@/components/marketing/home/sections/contact-section/contact-form/contact-form";
-import { LanguageProvider } from "@/components/providers/language-provider";
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import { COMPANY_CALENDLY } from "@/config/company";
 import type { Locale } from "@/config/i18n";
@@ -100,19 +99,17 @@ export function FinalCtaSection({
         <p className={styles.body}>{body}</p>
       </div>
       <div className={styles.stage} data-reveal-item="true">
-        <LanguageProvider initialLocale={locale}>
-          <ContactForm
-            analyticsPlacement={analyticsPlacement}
-            calendlyHref={COMPANY_CALENDLY}
-            formCopy={formCopy}
-            origin={origin}
-            portrait={portrait}
-            privacyHref={form.privacyHref}
-            projectScope={projectScope}
-            projectScopeLabel={projectScopeLabel}
-            showProjectScope={false}
-          />
-        </LanguageProvider>
+        <ContactForm
+          analyticsPlacement={analyticsPlacement}
+          calendlyHref={COMPANY_CALENDLY}
+          formCopy={formCopy}
+          origin={origin}
+          portrait={portrait}
+          privacyHref={form.privacyHref}
+          projectScope={projectScope}
+          projectScopeLabel={projectScopeLabel}
+          showProjectScope={false}
+        />
       </div>
       <p className={styles.trustLine} data-reveal-item="true">
         {trustLine}

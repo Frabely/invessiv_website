@@ -10,7 +10,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SiteHeader } from "./site-header";
-import { LOCALE_SCROLL_RESTORE_STORAGE_KEY } from "@/lib/navigation/locale-scroll-restoration";
+import { LOCALE_SCROLL_RESTORE_STORAGE_KEY } from "@/common/constants/navigation/locale-scroll-restore-storage-key";
 
 const mockUseLanguage = vi.fn();
 const mockUseTheme = vi.fn();
@@ -29,11 +29,9 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
-vi.mock("@/components/providers/language-provider", () => ({
+vi.mock("@invessiv/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@invessiv/ui")>()),
   useLanguage: () => mockUseLanguage(),
-}));
-
-vi.mock("@/components/providers/theme-provider", () => ({
   useTheme: () => mockUseTheme(),
 }));
 

@@ -28,6 +28,20 @@ test("switches language from the mobile menu without losing the contact draft or
     "Message entered before switching language",
   );
   await expect(page.locator("#contact")).toBeInViewport();
+
+  const contact = page.locator("#contact");
+  const anchorOffset = await contact.evaluate((element) =>
+    Number.parseFloat(getComputedStyle(element).scrollMarginTop),
+  );
+  await expect
+    .poll(async () =>
+      Math.abs(
+        (await contact.evaluate(
+          (element) => element.getBoundingClientRect().top,
+        )) - anchorOffset,
+      ),
+    )
+    .toBeLessThanOrEqual(2);
 });
 
 test("restores the original scroll position when going back from mobile anchors", async ({

@@ -6,7 +6,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { HomePage } from "./home-page";
 
-vi.mock("@/components/providers/language-provider", () => ({
+vi.mock("@invessiv/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@invessiv/ui")>()),
   useLanguage: () => ({
     locale: "de",
   }),

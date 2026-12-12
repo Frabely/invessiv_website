@@ -13,9 +13,9 @@ import {
   DialogSize,
   LocaleSwitch,
   ThemeSwitch,
+  useLanguage,
+  useTheme,
 } from "@invessiv/ui";
-import { useLanguage } from "@/components/providers/language-provider";
-import { useTheme } from "@/components/providers/theme-provider";
 import type { PortalShellDictionary } from "@/i18n/dictionaries/portal";
 import { createLocalePathname } from "@/lib/navigation/locale-pathname";
 import styles from "./portal-shell.module.css";

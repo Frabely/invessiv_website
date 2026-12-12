@@ -9,10 +9,10 @@ import { isSupportedLocale, type Locale } from "@/config/i18n";
 import { getWorkspacePageContent } from "@/i18n/dictionaries/workspace";
 import { SITE_NAME, WORKSPACE_URL } from "@/lib/site-metadata";
 import {
-  DEFAULT_THEME,
-  resolveStoredTheme,
-  THEME_STORAGE_KEY,
-} from "@/lib/theme/theme";
+  COLOR_THEME_STORAGE_KEY,
+  DEFAULT_COLOR_THEME,
+} from "@invessiv/common/constants/ui/color-theme-storage";
+import { resolveStoredColorTheme } from "@invessiv/common/patterns/ui/color-theme";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -72,8 +72,8 @@ export default async function LocaleLayout({
   const activeLocale = locale as Locale;
   const cookieStore = await cookies();
   const initialTheme =
-    resolveStoredTheme(cookieStore.get(THEME_STORAGE_KEY)?.value) ??
-    DEFAULT_THEME;
+    resolveStoredColorTheme(cookieStore.get(COLOR_THEME_STORAGE_KEY)?.value) ??
+    DEFAULT_COLOR_THEME;
   const content = getWorkspacePageContent(activeLocale);
 
   return (

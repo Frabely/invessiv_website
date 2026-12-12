@@ -1,4 +1,4 @@
-import { BROWSER_THEME_COLOR } from "@/common/constants/theme/browser-theme-color";
+import { BROWSER_THEME_COLOR } from "@invessiv/common/constants/ui/browser-theme-colors";
 import type { MetadataRoute } from "next";
 import { SITE_BRAND_NAME, SITE_NAME } from "@/lib/site-metadata";
 

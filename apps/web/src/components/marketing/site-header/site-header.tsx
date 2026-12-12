@@ -11,13 +11,13 @@ import { getNavigationItem } from "@/lib/analytics/get-navigation-item";
 import { type MouseEvent, useRef } from "react";
 import { captureContactDrafts } from "@/client/contact/locale-contact-draft";
 import { usePathname, useRouter } from "next/navigation";
-import { useLanguage } from "@/components/providers/language-provider";
-import { useTheme } from "@/components/providers/theme-provider";
 import {
   BrandLockup,
   LocaleSwitch,
   PrimaryCtaLink,
   ThemeSwitch,
+  useLanguage,
+  useTheme,
 } from "@invessiv/ui";
 import { ReadingProgress } from "@/components/marketing/shared/reading-progress/reading-progress";
 import type { NavigationItem } from "@/config/navigation/home";
@@ -27,19 +27,18 @@ import {
   type SiteHeaderUiContent,
 } from "@/i18n/dictionaries/marketing/site-header-ui";
 import { useMobileViewportHeight } from "@/hooks/marketing/use-mobile-viewport-height";
+import { useLocaleScrollRestoration } from "@/hooks/marketing/use-locale-scroll-restoration";
 import { useScrolledHeader } from "@/hooks/marketing/use-scrolled-header";
 import type { Locale } from "@/config/i18n";
-import {
-  createLocaleScrollRestoreState,
-  LOCALE_SCROLL_RESTORE_STORAGE_KEY,
-} from "@/lib/navigation/locale-scroll-restoration";
+import { LOCALE_SCROLL_RESTORE_STORAGE_KEY } from "@/common/constants/navigation/locale-scroll-restore-storage-key";
+import { createLocaleScrollRestoreState } from "@/common/patterns/navigation/locale-scroll-restoration";
 import { getHashTarget } from "@/lib/navigation/anchor-scroll";
 import { createLocalePathname } from "@/lib/navigation/locale-pathname";
 import {
   trackSiteHeaderLanguageSwitch,
   trackSiteHeaderThemeSwitch,
 } from "@/lib/analytics/events/site-header-events";
-import { getNextTheme } from "@/lib/theme/theme";
+import { getNextColorTheme } from "@invessiv/common/patterns/ui/color-theme";
 import styles from "./site-header.module.css";
 
 type SiteHeaderContent = Omit<
@@ -71,10 +70,11 @@ export function SiteHeader({
   const { locale, setLocale } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
+  useLocaleScrollRestoration(pathname);
   const router = useRouter();
   const isScrolled = useScrolledHeader(14);
-  useMobileViewportHeight();
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  useMobileViewportHeight();
   const closeMobileMenu = () => mobileMenuRef.current?.removeAttribute("open");
   const ui = uiContent ?? getSiteHeaderUiContent(locale);
   const themeSwitchCopy = ui.themeSwitch
@@ -98,16 +98,12 @@ export function SiteHeader({
     }
 
     const nextPathname = createLocalePathname(pathname, nextLocale);
-    const search = typeof window !== "undefined" ? window.location.search : "";
-    const nextUrl = `${nextPathname}${search}`;
+    const nextUrl = `${nextPathname}${window.location.search}`;
     captureContactDrafts(nextPathname);
-
-    if (typeof window !== "undefined") {
-      window.sessionStorage.setItem(
-        LOCALE_SCROLL_RESTORE_STORAGE_KEY,
-        createLocaleScrollRestoreState(nextUrl, window.scrollX, window.scrollY),
-      );
-    }
+    window.sessionStorage.setItem(
+      LOCALE_SCROLL_RESTORE_STORAGE_KEY,
+      createLocaleScrollRestoreState(nextUrl, window.scrollX, window.scrollY),
+    );
 
     trackSiteHeaderLanguageSwitch(nextLocale);
     setLocale(nextLocale);
@@ -118,7 +114,7 @@ export function SiteHeader({
     localeMenu?.removeAttribute("open");
   };
   const handleThemeToggle = () => {
-    const nextTheme = getNextTheme(theme);
+    const nextTheme = getNextColorTheme(theme);
     trackSiteHeaderThemeSwitch(nextTheme);
     toggleTheme();
   };

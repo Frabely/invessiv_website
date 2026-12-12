@@ -12,7 +12,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContactSubmissionOrigin } from "@invessiv/common/constants/contact/contact-submission-origin";
 import { ContactForm } from "./contact-form";
 
-vi.mock("@/components/providers/language-provider", () => ({
+vi.mock("@invessiv/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@invessiv/ui")>()),
   useLanguage: () => ({ locale: "de" }),
 }));
 

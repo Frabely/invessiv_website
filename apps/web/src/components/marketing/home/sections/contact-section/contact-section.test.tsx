@@ -10,7 +10,8 @@ import type {
 } from "@/i18n/dictionaries/marketing/home";
 import { ContactSection } from "./contact-section";
 
-vi.mock("@/components/providers/language-provider", () => ({
+vi.mock("@invessiv/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@invessiv/ui")>()),
   useLanguage: () => ({
     locale: "de",
   }),

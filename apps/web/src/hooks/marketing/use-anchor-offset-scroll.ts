@@ -3,82 +3,10 @@
 import { useEffect } from "react";
 
 import {
-  getAnchorScrollTop,
   getHashHref,
   getHashTarget,
+  scrollToAnchorTarget,
 } from "@/lib/navigation/anchor-scroll";
-
-function parsePixelValue(value: string) {
-  const parsedValue = Number.parseFloat(value);
-
-  return Number.isFinite(parsedValue) ? parsedValue : 0;
-}
-
-function resolveRootLengthPx(expression: string) {
-  const probe = document.createElement("div");
-  probe.setAttribute("aria-hidden", "true");
-  probe.style.position = "absolute";
-  probe.style.visibility = "hidden";
-  probe.style.pointerEvents = "none";
-  probe.style.inset = "0 auto auto 0";
-  probe.style.blockSize = "0";
-  probe.style.paddingTop = expression;
-
-  document.body.append(probe);
-  const resolvedPixels = parsePixelValue(
-    window.getComputedStyle(probe).paddingTop,
-  );
-  probe.remove();
-
-  return resolvedPixels;
-}
-
-function getTargetScrollMarginTop(targetElement: HTMLElement) {
-  const scrollMarginTop = parsePixelValue(
-    window.getComputedStyle(targetElement).scrollMarginTop,
-  );
-
-  return scrollMarginTop > 0 ? Math.round(scrollMarginTop) : 0;
-}
-
-function getAnchorOffset(targetElement: HTMLElement) {
-  const targetScrollMarginTop = getTargetScrollMarginTop(targetElement);
-  if (targetScrollMarginTop > 0) {
-    return targetScrollMarginTop;
-  }
-
-  const rootStyles = window.getComputedStyle(document.documentElement);
-  const rawAnchorOffset = rootStyles
-    .getPropertyValue("--anchor-scroll-offset")
-    .trim();
-  const resolvedAnchorOffset =
-    resolveRootLengthPx("var(--anchor-scroll-offset)") ||
-    (rawAnchorOffset ? resolveRootLengthPx(rawAnchorOffset) : 0) ||
-    parsePixelValue(rawAnchorOffset);
-
-  if (resolvedAnchorOffset > 0) {
-    return Math.round(resolvedAnchorOffset);
-  }
-
-  const headerBottom =
-    document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect()
-      .bottom ?? 0;
-
-  return Math.max(0, Math.round(headerBottom));
-}
-
-function scrollToTarget(targetElement: HTMLElement, behavior: ScrollBehavior) {
-  const targetTop = getAnchorScrollTop(
-    targetElement.getBoundingClientRect().top,
-    window.scrollY,
-    getAnchorOffset(targetElement),
-  );
-
-  window.scrollTo({
-    top: targetTop,
-    behavior,
-  });
-}
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,7 +59,10 @@ export function useAnchorOffsetScroll() {
       ) {
         window.history.pushState(null, "", hash);
       }
-      scrollToTarget(anchorTarget, prefersReducedMotion() ? "auto" : "smooth");
+      scrollToAnchorTarget(
+        anchorTarget,
+        prefersReducedMotion() ? "auto" : "smooth",
+      );
     };
 
     const alignInitialHash = () => {
@@ -142,7 +73,7 @@ export function useAnchorOffsetScroll() {
 
       window.requestAnimationFrame(() => {
         const target = getHashTarget(hash);
-        if (target) scrollToTarget(target, "auto");
+        if (target) scrollToAnchorTarget(target, "auto");
       });
     };
 
