@@ -1,11 +1,4 @@
-export const LOCALE_SCROLL_RESTORE_STORAGE_KEY =
-  "invessiv-locale-scroll-restore";
-
-export type LocaleScrollRestoreState = {
-  url: string;
-  x: number;
-  y: number;
-};
+import type { LocaleScrollRestoreState } from "@/common/contracts/navigation/locale-scroll-restore-state";
 
 export function getLocationUrl(pathname: string, search = "") {
   return `${pathname}${search}`;

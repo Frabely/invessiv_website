@@ -8,15 +8,17 @@ import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event
 import { AnalyticsTarget } from "@/common/constants/analytics/analytics-target";
 import { analyticsAttributes } from "@/common/patterns/analytics/analytics-properties";
 import { getNavigationItem } from "@/lib/analytics/get-navigation-item";
-import type { MouseEvent } from "react";
+import { type MouseEvent, useRef } from "react";
+import { localeContactDraftService } from "@/client/contact/services/locale-contact-draft-service";
 import { usePathname, useRouter } from "next/navigation";
-import { useLanguage } from "@/components/providers/language-provider";
-import { useTheme } from "@/components/providers/theme-provider";
 import {
   BrandLockup,
   LocaleSwitch,
   PrimaryCtaLink,
   ThemeSwitch,
+  useDismissibleDetails,
+  useLanguage,
+  useTheme,
 } from "@invessiv/ui";
 import { ReadingProgress } from "@/components/marketing/shared/reading-progress/reading-progress";
 import type { NavigationItem } from "@/config/navigation/home";
@@ -25,19 +27,21 @@ import {
   getSiteHeaderUiContent,
   type SiteHeaderUiContent,
 } from "@/i18n/dictionaries/marketing/site-header-ui";
-import { useMobileViewportHeight } from "@/hooks/marketing/use-mobile-viewport-height";
+import { useLocaleScrollRestoration } from "@/hooks/marketing/use-locale-scroll-restoration";
 import { useScrolledHeader } from "@/hooks/marketing/use-scrolled-header";
 import type { Locale } from "@/config/i18n";
+import { LOCALE_SCROLL_RESTORE_STORAGE_KEY } from "@/common/constants/navigation/locale-scroll-restore-storage-key";
+import { createLocaleScrollRestoreState } from "@/common/patterns/navigation/locale-scroll-restoration";
 import {
-  createLocaleScrollRestoreState,
-  LOCALE_SCROLL_RESTORE_STORAGE_KEY,
-} from "@/lib/navigation/locale-scroll-restoration";
+  getHashTarget,
+  isAnchorTargetCurrent,
+} from "@/lib/navigation/anchor-scroll";
 import { createLocalePathname } from "@/lib/navigation/locale-pathname";
 import {
   trackSiteHeaderLanguageSwitch,
   trackSiteHeaderThemeSwitch,
 } from "@/lib/analytics/events/site-header-events";
-import { getNextTheme } from "@/lib/theme/theme";
+import { getNextColorTheme } from "@invessiv/common/patterns/ui/color-theme";
 import styles from "./site-header.module.css";
 
 type SiteHeaderContent = Omit<
@@ -69,9 +73,12 @@ export function SiteHeader({
   const { locale, setLocale } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
+  useLocaleScrollRestoration(pathname);
   const router = useRouter();
   const isScrolled = useScrolledHeader(14);
-  useMobileViewportHeight();
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  useDismissibleDetails(mobileMenuRef);
+  const closeMobileMenu = () => mobileMenuRef.current?.removeAttribute("open");
   const ui = uiContent ?? getSiteHeaderUiContent(locale);
   const themeSwitchCopy = ui.themeSwitch
     ? theme === "dark"
@@ -94,30 +101,27 @@ export function SiteHeader({
     }
 
     const nextPathname = createLocalePathname(pathname, nextLocale);
-    const search = typeof window !== "undefined" ? window.location.search : "";
-    const nextUrl = `${nextPathname}${search}`;
-
-    if (typeof window !== "undefined") {
-      window.sessionStorage.setItem(
-        LOCALE_SCROLL_RESTORE_STORAGE_KEY,
-        createLocaleScrollRestoreState(nextUrl, window.scrollX, window.scrollY),
-      );
-    }
+    const nextUrl = `${nextPathname}${window.location.search}`;
+    localeContactDraftService.capture(nextPathname);
+    window.sessionStorage.setItem(
+      LOCALE_SCROLL_RESTORE_STORAGE_KEY,
+      createLocaleScrollRestoreState(nextUrl, window.scrollX, window.scrollY),
+    );
 
     trackSiteHeaderLanguageSwitch(nextLocale);
     setLocale(nextLocale);
-    router.replace(nextUrl, { scroll: false });
+    const hash = window.location.hash;
+    const hashTarget = getHashTarget(hash);
+    const keepsHash = hashTarget !== null && isAnchorTargetCurrent(hashTarget);
+    router.replace(keepsHash ? `${nextUrl}${hash}` : nextUrl, {
+      scroll: false,
+    });
     localeMenu?.removeAttribute("open");
   };
   const handleThemeToggle = () => {
-    const nextTheme = getNextTheme(theme);
+    const nextTheme = getNextColorTheme(theme);
     trackSiteHeaderThemeSwitch(nextTheme);
     toggleTheme();
-  };
-  const handleMobileMenuLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.currentTarget
-      .closest<HTMLElement>(".site-header__mobile-menu")
-      ?.removeAttribute("open");
   };
 
   const getLabelKey = (href: string) => {
@@ -209,6 +213,7 @@ export function SiteHeader({
             localeMenuLabel={ui.localeMenuLabel}
             localeSwitchLabel={ui.localeSwitchLabel}
             onSelectAction={handleLocaleSelect}
+            detailsGroup="site-header-mobile"
             variant="mobile"
           />
           {isMinimalHeader ? null : (
@@ -217,6 +222,7 @@ export function SiteHeader({
                 aria-label={ui.ctaLabel}
                 className={`${styles.navCta} ${styles.mobileCta}`}
                 href={ctaHref}
+                onClick={closeMobileMenu}
                 title={ui.ctaLabel}
                 {...ctaAnalyticsAttributes}
               >
@@ -229,6 +235,8 @@ export function SiteHeader({
               </PrimaryCtaLink>
               <details
                 className={`${styles.mobileMenu} site-header__mobile-menu`}
+                name="site-header-mobile"
+                ref={mobileMenuRef}
               >
                 <summary
                   aria-label={ui.mobileMenuLabel}
@@ -257,7 +265,7 @@ export function SiteHeader({
                       <a
                         className={styles.mobileMenuLink}
                         href={item.href}
-                        onClick={handleMobileMenuLinkClick}
+                        onClick={closeMobileMenu}
                         {...getNavAnalyticsAttributes(
                           item.href,
                           AnalyticsArea.HeaderMobile,
@@ -271,7 +279,7 @@ export function SiteHeader({
                     <PrimaryCtaLink
                       className={styles.mobileMenuCta}
                       href={ctaHref}
-                      onClick={handleMobileMenuLinkClick}
+                      onClick={closeMobileMenu}
                       {...ctaAnalyticsAttributes}
                     >
                       {ui.ctaLabel}

@@ -23,7 +23,7 @@ import {
   workspaceAreaPathFor,
 } from "@/lib/auth/routes";
 import { WorkspaceArea } from "@/common/constants/auth/workspace-areas";
-import { THEME_STORAGE_KEY } from "@/lib/theme/theme";
+import { COLOR_THEME_STORAGE_KEY } from "@invessiv/common/constants/ui/color-theme-storage";
 import de from "@/i18n/dictionaries/workspace/crm/service-requests/de.json";
 import en from "@/i18n/dictionaries/workspace/crm/service-requests/en.json";
 import {
@@ -95,7 +95,7 @@ test("offers, declines with a conflict, and assigns a request in the customer co
       });
       await page.addInitScript(
         ({ key, theme }) => localStorage.setItem(key, theme),
-        { key: THEME_STORAGE_KEY, theme: variant.theme },
+        { key: COLOR_THEME_STORAGE_KEY, theme: variant.theme },
       );
       await page.goto(crmServiceRequestsPathFor(variant.locale));
       const inboxLink = page.getByRole("link", {

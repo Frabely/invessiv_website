@@ -3,7 +3,7 @@
 import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event-name";
 import { AnalyticsPreferenceType } from "@/common/constants/analytics/analytics-preference-type";
 import type { Locale } from "@/config/i18n";
-import type { Theme } from "@/lib/theme/theme";
+import type { ColorTheme } from "@invessiv/common/constants/ui/color-themes";
 import { trackAnalyticsEvent } from "@/lib/analytics/track-analytics-event";
 
 export function trackSiteHeaderLanguageSwitch(nextLocale: Locale) {
@@ -13,7 +13,7 @@ export function trackSiteHeaderLanguageSwitch(nextLocale: Locale) {
   });
 }
 
-export function trackSiteHeaderThemeSwitch(nextTheme: Theme) {
+export function trackSiteHeaderThemeSwitch(nextTheme: ColorTheme) {
   trackAnalyticsEvent(AnalyticsEventName.PreferenceChanged, {
     type: AnalyticsPreferenceType.Theme,
     value: nextTheme,

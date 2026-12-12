@@ -10,7 +10,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SiteHeader } from "./site-header";
-import { LOCALE_SCROLL_RESTORE_STORAGE_KEY } from "@/lib/navigation/locale-scroll-restoration";
+import { LOCALE_SCROLL_RESTORE_STORAGE_KEY } from "@/common/constants/navigation/locale-scroll-restore-storage-key";
 
 const mockUseLanguage = vi.fn();
 const mockUseTheme = vi.fn();
@@ -29,11 +29,9 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
-vi.mock("@/components/providers/language-provider", () => ({
+vi.mock("@invessiv/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@invessiv/ui")>()),
   useLanguage: () => mockUseLanguage(),
-}));
-
-vi.mock("@/components/providers/theme-provider", () => ({
   useTheme: () => mockUseTheme(),
 }));
 
@@ -232,6 +230,134 @@ describe("SiteHeader", () => {
     expect(mobileMenu.hasAttribute("open")).toBe(false);
   });
 
+  it("carries a valid section hash into the locale switch", () => {
+    mockUseLanguage.mockReturnValue({
+      locale: "de",
+      setLocale: vi.fn(),
+    });
+    mockUseTheme.mockReturnValue({
+      isMounted: true,
+      theme: "dark",
+      toggleTheme: vi.fn(),
+    });
+    window.history.replaceState({}, "", "/de/imprint?ref=nav#services");
+
+    render(
+      <>
+        <SiteHeader navigation={[{ href: "#usp" }, { href: "#services" }]} />
+        <section id="services" />
+      </>,
+    );
+    const services = document.getElementById("services");
+    if (!services) {
+      throw new Error("Expected the services section to be rendered");
+    }
+    services.getBoundingClientRect = () =>
+      ({ top: 72, bottom: 900 }) as DOMRect;
+
+    fireEvent.click(screen.getAllByRole("button", { name: "EN" })[0]);
+
+    expect(mockRouterReplace).toHaveBeenCalledWith(
+      "/en/imprint?ref=nav#services",
+      { scroll: false },
+    );
+  });
+
+  it("drops a section hash whose section was scrolled away before the locale switch", () => {
+    mockUseLanguage.mockReturnValue({
+      locale: "de",
+      setLocale: vi.fn(),
+    });
+    mockUseTheme.mockReturnValue({
+      isMounted: true,
+      theme: "dark",
+      toggleTheme: vi.fn(),
+    });
+    window.history.replaceState({}, "", "/de/imprint?ref=nav#services");
+
+    render(
+      <>
+        <SiteHeader navigation={[{ href: "#usp" }, { href: "#services" }]} />
+        <section id="services" />
+      </>,
+    );
+    const services = document.getElementById("services");
+    if (!services) {
+      throw new Error("Expected the services section to be rendered");
+    }
+    services.getBoundingClientRect = () =>
+      ({ top: -2128, bottom: -100 }) as DOMRect;
+
+    fireEvent.click(screen.getAllByRole("button", { name: "EN" })[0]);
+
+    expect(mockRouterReplace).toHaveBeenCalledWith("/en/imprint?ref=nav", {
+      scroll: false,
+    });
+  });
+
+  describe("mobile menu", () => {
+    const ctaLabel = "Kostenloses Erstgespräch anfragen";
+
+    const renderWithOpenMobileMenu = () => {
+      mockUseLanguage.mockReturnValue({
+        locale: "de",
+        setLocale: vi.fn(),
+      });
+      mockUseTheme.mockReturnValue({
+        isMounted: true,
+        theme: "dark",
+        toggleTheme: vi.fn(),
+      });
+
+      const { container } = render(
+        <SiteHeader navigation={[{ href: "#usp" }, { href: "#services" }]} />,
+      );
+
+      const mobileMenu = container.querySelector(".site-header__mobile-menu");
+      if (!(mobileMenu instanceof HTMLDetailsElement)) {
+        throw new Error("Expected mobile menu to be rendered");
+      }
+      mobileMenu.setAttribute("open", "");
+
+      return mobileMenu;
+    };
+
+    it.each(["icon", "menu"] as const)(
+      "closes the mobile menu when the %s cta is clicked",
+      (cta) => {
+        const mobileMenu = renderWithOpenMobileMenu();
+
+        fireEvent.click(
+          cta === "icon"
+            ? screen.getAllByTitle(ctaLabel)[0]
+            : within(mobileMenu).getByRole("link", { name: ctaLabel }),
+        );
+
+        expect(mobileMenu.hasAttribute("open")).toBe(false);
+      },
+    );
+
+    it("closes the mobile menu on Escape and returns focus to its summary", () => {
+      const mobileMenu = renderWithOpenMobileMenu();
+      const menuLink = within(mobileMenu).getByRole("link", {
+        name: "Warum mit mir",
+      });
+      menuLink.focus();
+
+      fireEvent.keyDown(menuLink, { key: "Escape" });
+
+      expect(mobileMenu.open).toBe(false);
+      expect(document.activeElement).toBe(mobileMenu.querySelector("summary"));
+    });
+
+    it("closes the mobile menu on an outside pointer interaction", () => {
+      const mobileMenu = renderWithOpenMobileMenu();
+
+      fireEvent.pointerDown(document.body);
+
+      expect(mobileMenu.open).toBe(false);
+    });
+  });
   it("keeps non-cta contact links visible in the mobile menu", () => {
     mockUseLanguage.mockReturnValue({
       locale: "de",

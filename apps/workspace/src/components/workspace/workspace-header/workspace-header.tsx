@@ -1,11 +1,15 @@
 "use client";
 
 import { UserButton } from "@clerk/nextjs";
-import { BrandLockup, LocaleSwitch, ThemeSwitch } from "@invessiv/ui";
+import {
+  BrandLockup,
+  LocaleSwitch,
+  ThemeSwitch,
+  useLanguage,
+  useTheme,
+} from "@invessiv/ui";
 import type { MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useLanguage } from "@/components/providers/language-provider";
-import { useTheme } from "@/components/providers/theme-provider";
 import { WorkspaceSearch } from "@/components/workspace/workspace-search/workspace-search";
 import type { Locale } from "@/config/i18n";
 import { SITE_ROUTES } from "@/config/routes";

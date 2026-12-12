@@ -132,7 +132,6 @@
   --section-space: clamp(5.5rem, 9.6vw, 9.5rem);
   --anchor-scroll-gap: clamp(0.5rem, 0.8vw, 0.75rem);
   --anchor-scroll-offset: calc(64px + var(--anchor-scroll-gap));
-  --mobile-viewport-height: 100dvh;
   --mobile-safe-top: env(safe-area-inset-top, 0px);
   --mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
   --shadow-action: 0 3px 8px rgba(0, 0, 0, 0.16);

@@ -24,11 +24,9 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn() }),
 }));
 
-vi.mock("@/components/providers/language-provider", () => ({
+vi.mock("@invessiv/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@invessiv/ui")>()),
   useLanguage: () => mockUseLanguage(),
-}));
-
-vi.mock("@/components/providers/theme-provider", () => ({
   useTheme: () => mockUseTheme(),
 }));
 

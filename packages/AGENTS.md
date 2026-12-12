@@ -62,6 +62,8 @@ Komponenten in `packages/ui` müssen:
 - als Client Component markiert werden, wenn sie Hooks, Events oder Browser-State nutzen
 - Hooks, die nur UI-Komponenten des Pakets tragen (z. B. `use-thread-autoscroll`, `use-message-draft`), liegen
   unter `packages/ui/src/hooks/`; Storage-Keys übergibt die konsumierende App, das Paket kennt keine App-Präfixe
+- App-weite Provider (`LanguageProvider`, `ThemeProvider`) liegen als Komponenten unter `packages/ui/src/components/`;
+  frameworkgebundene Werte wie der aktuelle Pfad kommen als Prop aus der App
 
 App-spezifische Varianten, Labels, Option-Icons oder Fachlogik bleiben beim konsumierenden App-Code und werden über
 Props

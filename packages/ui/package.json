@@ -6,11 +6,12 @@
     "./*": "./src/*"
   },
   "dependencies": {
-    "@invessiv/common": "workspace:*",
     "@floating-ui/react": "^0.27.20",
     "@fortawesome/fontawesome-svg-core": "^7.2.0",
     "@fortawesome/free-solid-svg-icons": "^7.2.0",
-    "@fortawesome/react-fontawesome": "^3.2.0"
+    "@fortawesome/react-fontawesome": "^3.2.0",
+    "@invessiv/common": "workspace:*",
+    "next-themes": "^0.4.6"
   },
   "peerDependencies": {
     "react": "19.2.3",

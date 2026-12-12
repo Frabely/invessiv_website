@@ -16,6 +16,7 @@ import styles from "./locale-switch.module.css";
 
 export type LocaleSwitchProps = {
   className?: string;
+  detailsGroup?: string;
   locale: Locale;
   localeMenuLabel: string;
   localeSwitchLabel: string;
@@ -29,6 +30,7 @@ export type LocaleSwitchProps = {
 
 export function LocaleSwitch({
   className,
+  detailsGroup,
   locale,
   localeMenuLabel,
   localeSwitchLabel,
@@ -43,7 +45,7 @@ export function LocaleSwitch({
     : `${styles.root} ${styles[variant]}`;
 
   return (
-    <details className={rootClassName} ref={detailsRef}>
+    <details className={rootClassName} name={detailsGroup} ref={detailsRef}>
       <summary aria-label={localeMenuLabel} className={styles.summary}>
         <span aria-hidden="true" className={styles.icon}>
           <ActionIcon icon={faGlobe} />

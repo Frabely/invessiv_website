@@ -64,3 +64,35 @@ describe("LocaleSwitch dismissal", () => {
     expect(document.activeElement).toBe(outside);
   });
 });
+
+describe("LocaleSwitch details group", () => {
+  it("groups the details element via detailsGroup", () => {
+    render(
+      <>
+        <LocaleSwitch
+          detailsGroup="site-header-mobile"
+          locale="de"
+          localeMenuLabel="Grouped language"
+          localeSwitchLabel="Languages"
+          onSelectAction={vi.fn()}
+        />
+        <LocaleSwitch
+          locale="de"
+          localeMenuLabel="Ungrouped language"
+          localeSwitchLabel="Languages"
+          onSelectAction={vi.fn()}
+        />
+      </>,
+    );
+
+    const grouped = screen
+      .getByLabelText("Grouped language")
+      .closest("details");
+    const ungrouped = screen
+      .getByLabelText("Ungrouped language")
+      .closest("details");
+
+    expect(grouped?.getAttribute("name")).toBe("site-header-mobile");
+    expect(ungrouped?.hasAttribute("name")).toBe(false);
+  });
+});

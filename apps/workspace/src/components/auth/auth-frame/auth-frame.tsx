@@ -2,9 +2,13 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import type { MouseEvent, ReactNode } from "react";
-import { useLanguage } from "@/components/providers/language-provider";
-import { useTheme } from "@/components/providers/theme-provider";
-import { BrandLockup, LocaleSwitch, ThemeSwitch } from "@invessiv/ui";
+import {
+  BrandLockup,
+  LocaleSwitch,
+  ThemeSwitch,
+  useLanguage,
+  useTheme,
+} from "@invessiv/ui";
 import type { Locale } from "@/config/i18n";
 import type { AuthContent } from "@/i18n/dictionaries/auth";
 import { REDIRECT_URL_QUERY_PARAM, SITE_ROUTES } from "@/config/routes";

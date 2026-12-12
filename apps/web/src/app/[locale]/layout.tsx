@@ -1,7 +1,8 @@
 import "../globals.css";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { BROWSER_THEME_COLOR } from "@invessiv/common/constants/ui/browser-theme-colors";
 import type { ReactNode } from "react";
 import { Insights } from "@/app/insights";
 import { AppProviders } from "@/components/providers/app-providers";
@@ -11,10 +12,10 @@ import { isSupportedLocale, type Locale } from "@/config/i18n";
 import { getSiteHeaderUiContent } from "@/i18n/dictionaries/marketing/site-header-ui";
 import { SITE_NAME, SITE_URL } from "@/lib/site-metadata";
 import {
-  DEFAULT_THEME,
-  resolveStoredTheme,
-  THEME_STORAGE_KEY,
-} from "@/lib/theme/theme";
+  COLOR_THEME_STORAGE_KEY,
+  DEFAULT_COLOR_THEME,
+} from "@invessiv/common/constants/ui/color-theme-storage";
+import { resolveStoredColorTheme } from "@invessiv/common/patterns/ui/color-theme";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -62,6 +63,18 @@ type LocaleLayoutProps = {
   params: Promise<{ locale: string }>;
 };
 
+async function getInitialTheme() {
+  const cookieStore = await cookies();
+  return (
+    resolveStoredColorTheme(cookieStore.get(COLOR_THEME_STORAGE_KEY)?.value) ??
+    DEFAULT_COLOR_THEME
+  );
+}
+
+export async function generateViewport(): Promise<Viewport> {
+  return { themeColor: BROWSER_THEME_COLOR[await getInitialTheme()] };
+}
+
 export default async function LocaleLayout({
   children,
   params,
@@ -71,11 +84,8 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const cookieStore = await cookies();
   const activeLocale = locale as Locale;
-  const initialTheme =
-    resolveStoredTheme(cookieStore.get(THEME_STORAGE_KEY)?.value) ??
-    DEFAULT_THEME;
+  const initialTheme = await getInitialTheme();
   const ui = getSiteHeaderUiContent(activeLocale);
 
   return (

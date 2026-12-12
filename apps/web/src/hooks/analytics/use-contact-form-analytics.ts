@@ -34,7 +34,13 @@ export function useContactFormStartTracking(placement: AnalyticsFormPlacement) {
     hasStartedRef.current = false;
   }, []);
 
-  return { resetStarted, trackStarted };
+  const isStarted = useCallback(() => hasStartedRef.current, []);
+
+  const markStarted = useCallback(() => {
+    hasStartedRef.current = true;
+  }, []);
+
+  return { isStarted, markStarted, resetStarted, trackStarted };
 }
 
 export function useContactFormAnalytics({

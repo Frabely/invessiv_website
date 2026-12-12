@@ -57,6 +57,7 @@ describe("LegalDocumentContent", () => {
     dispatchEvent: vi.fn(),
   }));
   const scrollIntoViewMock = vi.fn();
+  const scrollToMock = vi.fn();
   let mockScrollY = 0;
   let requestAnimationFrameMock: ReturnType<typeof vi.spyOn> | null = null;
   let cancelAnimationFrameMock: ReturnType<typeof vi.spyOn> | null = null;
@@ -70,6 +71,10 @@ describe("LegalDocumentContent", () => {
     Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
       configurable: true,
       value: scrollIntoViewMock,
+    });
+    Object.defineProperty(window, "scrollTo", {
+      configurable: true,
+      value: scrollToMock,
     });
     Object.defineProperty(window, "innerWidth", {
       configurable: true,
@@ -96,6 +101,7 @@ describe("LegalDocumentContent", () => {
     replaceStateSpy.mockReset();
     matchMediaMock.mockClear();
     scrollIntoViewMock.mockClear();
+    scrollToMock.mockClear();
     window.history.replaceState(null, "", "/de/terms");
   });
 
@@ -139,11 +145,54 @@ describe("LegalDocumentContent", () => {
     const targetSection = document.getElementById("scope");
     expect(targetSection).toBeTruthy();
     expect(targetSection?.matches(":focus")).toBe(true);
-    expect(scrollIntoViewMock).toHaveBeenCalledWith({
+    expect(scrollIntoViewMock).not.toHaveBeenCalled();
+    expect(scrollToMock).toHaveBeenCalledWith({
+      top: expect.any(Number),
       behavior: "smooth",
-      block: "start",
     });
     expect(replaceStateSpy).toHaveBeenCalledWith(null, "", "#scope");
+  });
+
+  it("closes the mobile toc before it scrolls to the section", () => {
+    render(<LegalDocumentContent sections={sectionData} tocLabel="Inhalt" />);
+
+    const mobileNav = screen.getAllByRole("navigation", { name: "Inhalt" })[0];
+    const mobileDetails = mobileNav.closest("details");
+    if (!(mobileDetails instanceof HTMLDetailsElement)) {
+      throw new Error("Expected the mobile toc to be rendered");
+    }
+    mobileDetails.setAttribute("open", "");
+    let openWhenScrolled: boolean | null = null;
+    scrollToMock.mockImplementationOnce(() => {
+      openWhenScrolled = mobileDetails.hasAttribute("open");
+    });
+
+    fireEvent.click(
+      within(mobileNav).getByRole("link", { name: "2. Geltungsbereich" }),
+    );
+
+    expect(openWhenScrolled).toBe(false);
+    expect(mobileDetails.hasAttribute("open")).toBe(false);
+  });
+
+  it("aligns the section with its own scroll margin like an anchor click", () => {
+    mockScrollY = 1000;
+    render(<LegalDocumentContent sections={sectionData} tocLabel="Inhalt" />);
+    const targetSection = document.getElementById("scope");
+    if (!targetSection) {
+      throw new Error("Expected the scope section to be rendered");
+    }
+    targetSection.style.scrollMarginTop = "138px";
+    targetSection.getBoundingClientRect = () => ({ top: 500 }) as DOMRect;
+
+    fireEvent.click(
+      screen.getAllByRole("link", { name: "2. Geltungsbereich" })[0],
+    );
+
+    expect(scrollToMock).toHaveBeenCalledWith({
+      top: 1362,
+      behavior: "smooth",
+    });
   });
 
   it("uses non-animated scroll when reduced motion is enabled", () => {
@@ -162,9 +211,9 @@ describe("LegalDocumentContent", () => {
 
     fireEvent.click(screen.getAllByRole("link", { name: "3. Leistungen" })[0]);
 
-    expect(scrollIntoViewMock).toHaveBeenCalledWith({
+    expect(scrollToMock).toHaveBeenCalledWith({
+      top: expect.any(Number),
       behavior: "auto",
-      block: "start",
     });
   });
 
