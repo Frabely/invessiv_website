@@ -14,6 +14,13 @@ export function getHashTarget(hash: string) {
   }
 }
 
+export function isAnchorTargetCurrent(targetElement: HTMLElement) {
+  const { top, bottom } = targetElement.getBoundingClientRect();
+  const readingLine = window.innerHeight / 3;
+
+  return top <= readingLine && bottom > readingLine;
+}
+
 export function getAnchorScrollTop(
   anchorTop: number,
   currentScrollY: number,

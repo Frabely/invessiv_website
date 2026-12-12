@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties, MouseEvent, ReactNode } from "react";
+import { scrollToAnchorTarget } from "@/lib/navigation/anchor-scroll";
 import styles from "./legal-document-content.module.css";
 
 type LegalDocumentSection = {
@@ -315,10 +316,7 @@ export function LegalDocumentContent({
         "(prefers-reduced-motion: reduce)",
       ).matches;
       target.focus({ preventScroll: true });
-      target.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start",
-      });
+      scrollToAnchorTarget(target, prefersReducedMotion ? "auto" : "smooth");
 
       if (updateHash) {
         window.history.replaceState(null, "", `#${sectionId}`);
@@ -328,7 +326,7 @@ export function LegalDocumentContent({
   );
 
   const handleTocClick = useCallback(
-    (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
       event.preventDefault();
       const mobileDetails = event.currentTarget.closest("details");
       if (mobileDetails) {
@@ -347,7 +345,15 @@ export function LegalDocumentContent({
   return (
     <div className={styles.layout}>
       <aside className={styles.tocColumn} ref={tocColumnRef}>
-        <div aria-hidden="true" ref={mobileTocAnchorRef} />
+        <div
+          aria-hidden="true"
+          className={
+            mobileTocMode === "fixed"
+              ? styles.mobileTocAnchorReserved
+              : undefined
+          }
+          ref={mobileTocAnchorRef}
+        />
         <details
           className={mobileTocClassName}
           onToggle={(event) => setIsMobileTocOpen(event.currentTarget.open)}

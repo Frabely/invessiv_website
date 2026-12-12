@@ -10,6 +10,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContactSubmissionOrigin } from "@invessiv/common/constants/contact/contact-submission-origin";
+import { localeContactDraftService } from "@/client/contact/services/locale-contact-draft-service";
 import { ContactForm } from "./contact-form";
 
 vi.mock("@invessiv/ui", async (importOriginal) => ({
@@ -490,6 +491,61 @@ describe("ContactForm", () => {
         { submitPath: undefined },
       ),
     );
+  });
+
+  describe("locale switch", () => {
+    const renderHomeContactForm = () =>
+      render(
+        <ContactForm
+          analyticsPlacement="home_contact"
+          calendlyHref="https://calendly.com/invessiv/30min"
+          formCopy={copy}
+          privacyHref="/privacy"
+        />,
+      );
+    const getFormStartedCalls = () =>
+      trackAnalyticsEvent.mock.calls.filter(
+        ([name]) => name === "form_started",
+      );
+
+    afterEach(() => {
+      window.history.replaceState({}, "", "/");
+    });
+
+    it("does not report form_started again after a started draft survives the locale switch", () => {
+      window.history.replaceState({}, "", "/de");
+      const { unmount } = renderHomeContactForm();
+      fireEvent.input(screen.getByRole("textbox", { name: /^Name/ }), {
+        target: { value: "Mara Kern" },
+      });
+      localeContactDraftService.capture("/en");
+      unmount();
+
+      window.history.replaceState({}, "", "/en");
+      renderHomeContactForm();
+      const nameInput = screen.getByRole<HTMLInputElement>("textbox", {
+        name: /^Name/,
+      });
+      expect(nameInput.value).toBe("Mara Kern");
+      fireEvent.input(nameInput, { target: { value: "Mara Kerner" } });
+
+      expect(getFormStartedCalls()).toHaveLength(1);
+    });
+
+    it("reports form_started once when an untouched form crosses the locale switch", () => {
+      window.history.replaceState({}, "", "/de");
+      const { unmount } = renderHomeContactForm();
+      localeContactDraftService.capture("/en");
+      unmount();
+
+      window.history.replaceState({}, "", "/en");
+      renderHomeContactForm();
+      fireEvent.input(screen.getByRole("textbox", { name: /^Name/ }), {
+        target: { value: "Mara Kern" },
+      });
+
+      expect(getFormStartedCalls()).toHaveLength(1);
+    });
   });
 });
 it("falls back from a booking tab closed while the request was pending", async () => {

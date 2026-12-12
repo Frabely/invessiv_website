@@ -6,6 +6,7 @@ import {
   getAnchorScrollTop,
   getHashHref,
   getHashTarget,
+  isAnchorTargetCurrent,
 } from "./anchor-scroll";
 
 describe("anchor-scroll", () => {
@@ -39,4 +40,26 @@ describe("anchor-scroll", () => {
     expect(getHashTarget("#%E0%A4%A")).toBeNull();
     expect(getHashTarget("#")).toBeNull();
   });
+});
+it("treats a section as current while it covers the upper third line of the viewport", () => {
+  const section = document.createElement("section");
+  document.body.append(section);
+  const place = (top: number, bottom: number) => {
+    section.getBoundingClientRect = () => ({ top, bottom }) as DOMRect;
+  };
+  Object.defineProperty(window, "innerHeight", {
+    configurable: true,
+    value: 900,
+  });
+
+  place(72, 1000);
+  expect(isAnchorTargetCurrent(section)).toBe(true);
+  place(300, 1000);
+  expect(isAnchorTargetCurrent(section)).toBe(true);
+  place(-328, 958);
+  expect(isAnchorTargetCurrent(section)).toBe(true);
+  place(301, 1000);
+  expect(isAnchorTargetCurrent(section)).toBe(false);
+  place(-2128, 300);
+  expect(isAnchorTargetCurrent(section)).toBe(false);
 });

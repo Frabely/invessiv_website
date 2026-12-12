@@ -3,10 +3,7 @@
 import type { ComponentProps } from "react";
 import { useEffect, useId, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import {
-  registerContactDraft,
-  takeContactDraft,
-} from "@/client/contact/locale-contact-draft";
+import { localeContactDraftService } from "@/client/contact/services/locale-contact-draft-service";
 import { ContactConsentField } from "@/components/shared/form/contact-consent-field/contact-consent-field";
 import sharedStyles from "@/components/marketing/home/sections/contact-section/shared/contact-form-primitives.module.css";
 import { ContactIdentityFields } from "@/components/marketing/home/sections/contact-section/shared/contact-identity-fields/contact-identity-fields";
@@ -103,7 +100,7 @@ export function ContactForm({
   const [pendingAction, setPendingAction] = useState<ContactFormAction | null>(
     null,
   );
-  const { resetStarted, trackStarted } =
+  const { isStarted, markStarted, resetStarted, trackStarted } =
     useContactFormStartTracking(analyticsPlacement);
   const callAnalytics = useContactFormAnalytics({
     form: AnalyticsFormId.DiscoveryCall,
@@ -131,10 +128,17 @@ export function ContactForm({
   });
 
   useEffect(() => {
-    const draft = takeContactDraft(analyticsPlacement);
-    if (draft) reset(draft);
-    return registerContactDraft(analyticsPlacement, getValues);
-  }, [analyticsPlacement, getValues, reset]);
+    const draft = localeContactDraftService.take(analyticsPlacement);
+    if (draft) {
+      reset(draft.values);
+      if (draft.started) markStarted();
+    }
+    return localeContactDraftService.register(
+      analyticsPlacement,
+      getValues,
+      isStarted,
+    );
+  }, [analyticsPlacement, getValues, isStarted, markStarted, reset]);
 
   const selectedScope = useWatch({
     control,

@@ -175,9 +175,7 @@
   left: var(--page-inline-gutter);
   right: var(--page-inline-gutter);
   width: auto;
-  max-height: calc(
-    var(--mobile-viewport-height) - var(--mobile-safe-top) - 100px
-  );
+  max-height: calc(100dvh - var(--mobile-safe-top) - 100px);
   overflow-y: auto;
   margin: 0;
   padding: 12px 12px calc(12px + var(--mobile-safe-bottom));

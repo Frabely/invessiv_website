@@ -1,4 +1,5 @@
 .layout {
+  --legal-toc-summary-height: 46px;
   display: grid;
   gap: 20px;
 }
@@ -43,7 +44,7 @@
 
 .mobileToc summary {
   cursor: pointer;
-  min-height: var(--legal-toc-summary-height, 46px);
+  min-height: var(--legal-toc-summary-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -88,16 +89,15 @@
 }
 
 @media (max-width: 900px) {
-  .tocColumn {
-    --legal-toc-summary-height: 46px;
-  }
-
-  .tocColumn:has(.mobileTocFixed) > [aria-hidden] {
+  .mobileTocAnchorReserved {
     min-height: calc(var(--legal-toc-summary-height) + 16px);
   }
 
+  /* The fixed TOC starts 18px below the header and has a 1px border; anchors must land below it. */
   .articleSection[id] {
-    scroll-margin-top: calc(var(--anchor-scroll-offset) + 14px);
+    scroll-margin-top: calc(
+      var(--anchor-scroll-offset) + var(--legal-toc-summary-height) + 20px
+    );
   }
 }
 

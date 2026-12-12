@@ -71,6 +71,9 @@ export function GeneratorSection({
     undefined,
   );
   const pendingInvalidField = useRef<string | null>(null);
+  const formSlotRef = useRef<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     const firstInvalidFieldId = pendingInvalidField.current;
     if (!firstInvalidFieldId) return;
@@ -80,9 +83,6 @@ export function GeneratorSection({
     field?.scrollIntoView?.({ block: "center" });
     field?.focus({ preventScroll: true });
   }, [errors]);
-
-  const formSlotRef = useRef<HTMLDivElement | null>(null);
-  const previewRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return () => window.clearTimeout(copyResetTimerRef.current);
