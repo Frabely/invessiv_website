@@ -28,7 +28,9 @@ Jeder Schritt erhält einen klar abgegrenzten Branch bzw. PR. Keine gemeinsame �
 - [ ] Aktuelle installierte Versionen und relevante Advisories prüfen; unterstützte, korrigierte Zielversion anhand offizieller Quellen bestimmen. Versionsangaben des Reviews nicht ungeprüft übernehmen.
 - [ ] Next.js in beiden Apps und gegebenenfalls zentralen Vorgaben konsistent aktualisieren; Lockfile und zugehörige Framework-Abhängigkeiten berücksichtigen.
 - [ ] Anmeldung, geschützte Navigation, Rendering und Bildoptimierung in beiden Apps prüfen; vollständige Qualitäts-Gates ausführen und Audit wiederholen.
-- **Akzeptanz:** Beide Apps bauen und ihre Kernabläufe funktionieren; relevante verbleibende Auditmeldungen sind nachvollziehbar bewertet.
+- [ ] Hydration-Abweichung bei `useId` mitbeheben (F01 aus dem [Mobile-Web-Review vom 10.12.2026](../apps/workspace/deleteable/review-2026-12-10-mobile-web-review.md)): Next 16.1.6 bringt React `19.3.0-canary-f93b9fd4-20251217` mit. Spielt React eine nachgeladene Client-Komponente beim Hydrieren erneut ab (Replay), verwirft `resetWorkInProgress` das Flag `Forked`; alle `useId`-IDs darunter weichen dann zwischen Server und Client ab. Behoben mit React PR #35518 (16.01.2026), enthalten ab Next 16.2. Geprüft: Next 16.5.1 bringt React `19.3.0-canary-89d7b2b4-20261123` mit, dort lautet die Maske in `resetWorkInProgress` `1206910978` statt `132120578` und behält das Flag.
+- [ ] `apps/web/e2e/mobile-navigation.e2e.ts` um eine Prüfung der Konsolenfehler ergänzen, die bei Meldungen mit „hydrat“ fehlschlägt.
+- **Akzeptanz:** Beide Apps bauen und ihre Kernabläufe funktionieren; relevante verbleibende Auditmeldungen sind nachvollziehbar bewertet. `mobile-navigation.e2e.ts` läuft mit der Konsolenprüfung grün.
 - **Rückfall:** Abgegrenzten Update-Commit zurücknehmen, falls erforderlich. Eine Rückkehr zu einer verwundbaren Version ist nur eine zeitlich begrenzte Betriebsmaßnahme und erfordert eine dokumentierte Schutzmaßnahme.
 
 ### F02 · Weitere Dependencies · Regressionsrisiko mittel
