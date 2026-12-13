@@ -434,9 +434,9 @@ const HOME_SECTIONS = [
         },
         qnaItems: [
           {
-            question: "Wem gehört die Website danach?",
+            question: "Was ist mit dem kostenlosen Startseitenentwurf gemeint?",
             answer:
-              "Dir. Domain, Hosting-Zugänge, Inhalte und der fertige Code laufen über Accounts auf deinen Namen und werden sauber übergeben. Du behältst die volle Kontrolle über deine Website.",
+              "Ich gestalte vorab den ersten Bereich deiner Website, also das, was Besucher ohne zu scrollen sehen. Er zeigt auf einen Blick, wer du bist, was du anbietest, wie du deinen Besuchern hilfst und wie sie dich erreichen. So siehst du, wie deine Website wirken kann, bevor du dich für eine Zusammenarbeit entscheidest.",
           },
           {
             question: "Was kostet es, eine Website erstellen zu lassen?",
@@ -444,19 +444,14 @@ const HOME_SECTIONS = [
               "Der Preis hängt vom Umfang ab, deshalb nenne ich dir keinen Preis ins Blaue hinein. Wir sprechen vorher über dein Ziel und den nötigen Aufwand, danach bekommst du ein schriftliches Festpreisangebot ohne versteckte Posten. Alles, was später dazukommt, stimme ich vorher mit dir ab.",
           },
           {
-            question: "Wie läuft der Projektstart ab?",
+            question: "Was ist, wenn mir der Entwurf nicht gefällt?",
             answer:
-              "Der Projektstart ist bei mir das Onboarding: Wir schauen uns vorhandene Assets an, sprechen Ideen noch einmal im Detail durch und klären, wie die Seite am Ende aussehen soll. Dafür brauche ich die Zugänge, Fotos, Videos und weitere Materialien, die wir für die Website brauchen, damit ich sauber loslegen kann.",
+              "Dann sagst du es mir einfach. Der Entwurf ist kostenlos und verpflichtet dich zu nichts. Du entscheidest danach frei, ob wir zusammenarbeiten.",
           },
           {
-            question: "Wie viele Korrekturen sind enthalten?",
+            question: "Wem gehört die Website danach?",
             answer:
-              "Wie viele Korrekturen enthalten sind, klären wir individuell und halten es in deinem Angebot fest. Alles darüber hinaus stimmen wir vorab mit dir ab.",
-          },
-          {
-            question: "Was ist im Angebot typischerweise nicht enthalten?",
-            answer:
-              "Typisch nicht enthalten sind Hosting, Domain, externe Tool- oder Lizenzkosten sowie Integrationen außerhalb des vereinbarten Umfangs. Texte schreibe ich normalerweise selbst, außer du möchtest es ausdrücklich anders. Bilder und Videos kommen idealerweise von dir; wenn noch nichts da ist, arbeite ich nach Absprache vorerst mit KI- oder Stockmaterial.",
+              "Dir. Domain, Hosting-Zugänge, Inhalte und der fertige Code laufen über Accounts auf deinen Namen und werden sauber übergeben. Du behältst die volle Kontrolle über deine Website.",
           },
           {
             question: "Was passiert nach dem Launch?",
@@ -464,9 +459,25 @@ const HOME_SECTIONS = [
               "Nach dem Go-live bist du nicht von mir abhängig. Üblicherweise geht das in eine laufende Wartung oder Betreuung über, wenn du das möchtest. Mir ist wichtig, Kunden auch nach dem Launch verlässlich und professionell weiter zu begleiten. Theoretisch kannst du die Website aber auch einfach übernehmen und ohne weitere Zusammenarbeit weiterlaufen lassen. Wir entscheiden dann gemeinsam, was für dich sinnvoll ist.",
           },
           {
+            question: "Welche Tools setzt du ein?",
+            answer:
+              "Deine Website entsteht nicht in einem Baukasten wie WordPress, Wix oder Jimdo, sondern wird individuell programmiert, in der Regel mit Next.js. So bist du an keine Vorlage und keine Plattform gebunden, und die Seite lädt schnell. KI nutze ich als Werkzeug, um schneller umzusetzen. Konzept, Gestaltung und Qualitätskontrolle bleiben bei mir.",
+          },
+          {
             question: "Kann ich Inhalte später selbst ändern?",
             answer:
               "Ja. Meistens übernehme ich Änderungen für dich: Du schreibst mir kurz, was angepasst werden soll, und ich kümmere mich darum. Für viele ist das der schnellere Weg. Wenn du Inhalte selbst pflegen willst, bauen wir ein CMS ein und sprechen das vor dem Start ab.",
+          },
+          {
+            question: "Was ist im Angebot typischerweise nicht enthalten?",
+            answer:
+              "Typisch nicht enthalten sind Hosting, Domain, externe Tool- oder Lizenzkosten sowie Integrationen außerhalb des vereinbarten Umfangs. Texte schreibe ich normalerweise selbst, außer du möchtest es ausdrücklich anders. Bilder und Videos kommen idealerweise von dir; wenn noch nichts da ist, arbeite ich nach Absprache vorerst mit KI- oder Stockmaterial.",
+          },
+          {
+            question:
+              "Kümmerst du dich um Impressum, Datenschutz und Cookie-Hinweis?",
+            answer:
+              "Ich baue Impressum und Datenschutzerklärung als eigene Seiten ein und verlinke sie überall, wo sie hingehören. Einen Cookie-Hinweis braucht deine Website nur, wenn sie Cookies oder Tracking nutzt; das klären wir vorher. Die rechtlichen Texte selbst lieferst du, zum Beispiel aus einem Generator, denn eine Rechtsberatung ersetze ich nicht.",
           },
           {
             question: "Was brauche ich von dir für einen sauberen Start?",
@@ -477,16 +488,6 @@ const HOME_SECTIONS = [
             question: "Wie gehst du mit Zusatzwünschen um?",
             answer:
               "Zusatzwünsche außerhalb des vereinbarten Rahmens setze ich nicht einfach stillschweigend um. Ich sage dir vorher, was sie für Aufwand, Timing und Preis bedeuten, und starte erst nach kurzer Freigabe per E-Mail.",
-          },
-          {
-            question: "Welche Tools setzt du ein?",
-            answer:
-              "Ich arbeite mit Next.js, Tailwind, Vercel und Resend. Der Stack bleibt bewusst schlank: schnelle Ladezeiten, wenig Wartung, keine unnötigen Abhängigkeiten. Die technische Verantwortung für Architektur, Review und QA bleibt bei mir.",
-          },
-          {
-            question: "Wann gilt ein Projekt als abgeschlossen?",
-            answer:
-              "Abgeschlossen ist ein Projekt, wenn der vereinbarte Umfang geliefert und die Seite live bzw. übergeben ist. Was danach dazukommt, behandeln wir als eigenen Folgeauftrag, wenn es nicht vom vereinbarten Rahmen abweicht.",
           },
         ],
       },
@@ -509,9 +510,9 @@ const HOME_SECTIONS = [
         },
         qnaItems: [
           {
-            question: "Who owns the website afterwards?",
+            question: "What exactly is the free homepage draft?",
             answer:
-              "You do. Domain, hosting access, content, and the finished code run through accounts registered in your name and are handed over to you. You keep full control of your website.",
+              "Before you commit, I design the first section of your website, the part visitors see without scrolling. At a glance, it shows who you are, what you offer, how you help your visitors, and how they can get in touch. That way you see how your website could come across before you decide to work with me.",
           },
           {
             question: "How much does a custom website cost?",
@@ -519,19 +520,14 @@ const HOME_SECTIONS = [
               "The price depends on the project range, so I never pull a number out of thin air. We talk about your goal and the actual effort first, then you receive a written fixed-price offer with no hidden items. Anything that comes up later is agreed with you in advance.",
           },
           {
-            question: "How does project kickoff work?",
+            question: "What if I don't like the draft?",
             answer:
-              "Project kickoff means onboarding with me: we look through the available assets, go through the ideas in detail once more, and define how the site should look in the end. I also need the access, photos, videos, and any other material required to build the website so I can start cleanly.",
+              "Then just tell me. The draft is free and comes with no obligation. You decide afterwards whether we work together.",
           },
           {
-            question: "How many revision rounds are included?",
+            question: "Who owns the website afterwards?",
             answer:
-              "How many are included exactly depends on the project. We decide that individually and spell it out in your offer. Anything beyond that is agreed in advance.",
-          },
-          {
-            question: "What is typically not included in the offer?",
-            answer:
-              "What is usually not included: hosting, domain, external tool or license costs, and integrations outside the agreed project range. I normally write the texts myself unless you explicitly want it differently. Images and videos are ideally provided by you; if nothing is available yet, I can use AI or stock material for the time being.",
+              "You do. Domain, hosting access, content, and the finished code run through accounts registered in your name and are handed over to you. You keep full control of your website.",
           },
           {
             question: "What happens after launch?",
@@ -539,9 +535,25 @@ const HOME_SECTIONS = [
               "I do not disappear after go-live. Usually that moves into ongoing maintenance or support if you want it. It matters to me to keep supporting clients reliably and professionally after launch. In theory, though, you can also take over the website and keep it running without any further collaboration. What comes next depends on what makes sense for you.",
           },
           {
+            question: "Which tools do you use?",
+            answer:
+              "Your website isn't built with a site builder like WordPress, Wix, or Squarespace; it is custom-coded, usually with Next.js. That way you aren't tied to a template or a platform, and the site loads fast. I use AI as a tool to build faster. Concept, design, and quality control stay with me.",
+          },
+          {
             question: "Can I edit the content myself later?",
             answer:
               "Yes. As a rule I handle changes for you: you send me a short message about what needs updating and I take care of it. For most clients that is the faster route. If you would rather maintain content yourself, we build in a CMS and discuss that before the project starts.",
+          },
+          {
+            question: "What is typically not included in the offer?",
+            answer:
+              "What is usually not included: hosting, domain, external tool or license costs, and integrations outside the agreed project range. I normally write the texts myself unless you explicitly want it differently. Images and videos are ideally provided by you; if nothing is available yet, I can use AI or stock material for the time being.",
+          },
+          {
+            question:
+              "Do you take care of the legal notice, privacy policy, and cookie notice?",
+            answer:
+              "I build the legal notice and privacy policy as separate pages and link them wherever they belong. Your website only needs a cookie notice if it uses cookies or tracking; we clarify that beforehand. The legal texts themselves come from you, for example from a generator, because I can't replace legal advice.",
           },
           {
             question: "What do I need from you for a clean start?",
@@ -552,16 +564,6 @@ const HOME_SECTIONS = [
             question: "How are additional requests handled?",
             answer:
               "Requests outside the agreed frame are not implemented silently. I first share the impact on effort, timeline, and price, and proceed only after short written confirmation by email.",
-          },
-          {
-            question: "Which tools do you use?",
-            answer:
-              "I work with Next.js, Tailwind, Vercel, and Resend. The stack stays deliberately lean: fast load times, little maintenance, no unnecessary dependencies. Technical responsibility for architecture, review, and QA stays with me.",
-          },
-          {
-            question: "When is a project considered completed?",
-            answer:
-              "A project is complete once the agreed scope has been delivered and the site is live or handed over. Anything after that is treated as its own follow-up assignment if it goes beyond the agreed frame.",
           },
         ],
       },

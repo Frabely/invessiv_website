@@ -42,14 +42,14 @@ describe("home dictionary", () => {
 
       const expectedQuestionsByLocale = {
         de: [
-          "Wem gehört die Website danach?",
+          "Was ist mit dem kostenlosen Startseitenentwurf gemeint?",
           "Was kostet es, eine Website erstellen zu lassen?",
-          "Wie läuft der Projektstart ab?",
+          "Was ist, wenn mir der Entwurf nicht gefällt?",
         ],
         en: [
-          "Who owns the website afterwards?",
+          "What exactly is the free homepage draft?",
           "How much does a custom website cost?",
-          "How does project kickoff work?",
+          "What if I don't like the draft?",
         ],
       } as const;
 
