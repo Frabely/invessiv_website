@@ -1,5 +1,11 @@
+/*
+ * The page shell already ends with its own bottom padding, so the footer only adds a short
+ * gap instead of a full section space.
+ */
 .footer {
-  margin-top: var(--section-space);
+  --footer-space: clamp(1.5rem, 3vw, 2.5rem);
+
+  margin-top: var(--footer-space);
   padding: 22px 0 24px;
   border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
   background: transparent;
@@ -135,7 +141,6 @@
 
 @media (max-width: 900px) {
   .footer {
-    margin-top: var(--section-space);
     padding-top: 16px;
   }
 

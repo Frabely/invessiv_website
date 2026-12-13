@@ -44,6 +44,26 @@
     min-height: var(--qna-section-height);
   }
 
+  /*
+   * The full-height stage centres its content and so brings its own air: at a 900px tall
+   * viewport roughly 11rem above the intro bubble (including the process CTA overhang) and
+   * 10rem below the last question; each grows by about half of any extra viewport height.
+   * That air is taken off the regular section spacing, so the visible gaps match the others.
+   * The margins never let the neighbours overlap the stage.
+   */
+  .section.section[data-qna-animated="true"] {
+    --qna-stage-extra-air: calc((100svh - 900px) / 2);
+
+    margin-top: max(
+      0px,
+      calc(var(--section-space) - 11rem - var(--qna-stage-extra-air))
+    );
+    margin-bottom: max(
+      calc(var(--section-space) * -1),
+      calc(-10rem - var(--qna-stage-extra-air))
+    );
+  }
+
   .section[data-qna-animated="true"] .stage {
     position: sticky;
     top: 0;

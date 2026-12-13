@@ -12,6 +12,11 @@
   overflow: clip;
 }
 
+/* First section after the hero: the shell's top padding already adds to the gap below the hero photo. */
+.section.section {
+  margin-top: calc(var(--section-space) - var(--section-shell-pad-top));
+}
+
 /* Ambient photo: decorative, dissolves into the background */
 
 /* Mobile: sits behind the last problem, fading out on every side */

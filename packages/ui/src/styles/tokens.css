@@ -129,7 +129,7 @@
     var(--color-surface-1) 88%,
     var(--color-surface-2) 12%
   );
-  --section-space: clamp(5.5rem, 9.6vw, 9.5rem);
+  --section-space: clamp(8rem, 14vw, 14rem);
   --anchor-scroll-gap: clamp(0.5rem, 0.8vw, 0.75rem);
   --anchor-scroll-offset: calc(64px + var(--anchor-scroll-gap));
   --mobile-safe-top: env(safe-area-inset-top, 0px);
@@ -214,7 +214,7 @@
 
 @media (max-width: 900px) {
   :root {
-    --section-space: clamp(4.5rem, 11.6vw, 7rem);
+    --section-space: clamp(6.5rem, 16vw, 10rem);
     --anchor-scroll-offset: calc(
       64px + var(--mobile-safe-top) + var(--anchor-scroll-gap)
     );
@@ -225,7 +225,7 @@
   :root {
     --max-content-width: 1500px;
     --page-inline-gutter: clamp(136px, 7vw, 172px);
-    --section-space: clamp(6rem, 6vw, 8.5rem);
+    --section-space: clamp(10rem, 11vw, 15rem);
   }
 }
 
@@ -251,6 +251,6 @@
 @media (max-width: 640px) {
   :root {
     --page-inline-gutter: 14px;
-    --section-space: clamp(4rem, 12vw, 6rem);
+    --section-space: clamp(5.75rem, 17vw, 8rem);
   }
 }

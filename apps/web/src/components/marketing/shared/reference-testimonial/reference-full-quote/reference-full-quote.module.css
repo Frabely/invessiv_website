@@ -15,7 +15,8 @@
 .quote {
   margin: 0;
   padding-left: clamp(1rem, 1.6vw, 1.35rem);
-  border-left: 2px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  border-left: 2px solid
+    color-mix(in srgb, var(--color-highlight) 55%, transparent);
 }
 
 .text {

@@ -1,11 +1,17 @@
 .section {
   --reveal-delay: 0ms;
-  --section-block-space: clamp(6.5rem, 11vw, 9.5rem);
+  /* The chat padding replaces the outer section spacing on both sides (see .section.section and process-section). */
+  --section-block-space: var(--section-space);
 
   position: relative;
   display: grid;
   align-content: center;
   min-height: 100svh;
+}
+
+/* The inner block padding already separates the chat from the section above. */
+.section.section {
+  margin-top: 0;
 }
 
 /* No bottom fade: the process photo fades in on top of this one (see process-section). */
@@ -75,10 +81,6 @@
 }
 
 @media (max-width: 47.99rem) {
-  .section {
-    --section-block-space: 6rem;
-  }
-
   .introThread > * {
     width: min(90%, 42rem);
   }
