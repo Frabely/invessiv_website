@@ -43,12 +43,12 @@ describe("home dictionary", () => {
       const expectedQuestionsByLocale = {
         de: [
           "Wem gehört die Website danach?",
-          "Was kostet ein Projekt?",
+          "Was kostet es, eine Website erstellen zu lassen?",
           "Wie läuft der Projektstart ab?",
         ],
         en: [
           "Who owns the website afterwards?",
-          "What does a project cost?",
+          "How much does a custom website cost?",
           "How does project kickoff work?",
         ],
       } as const;
@@ -268,9 +268,8 @@ describe("home dictionary", () => {
       "de",
       [
         "Webdesign mit echter Softwareentwicklung",
-        "technisch sauber umgesetzt",
         "Individuelles Design statt Baukasten",
-        "schnelle Ladezeiten",
+        "Kurze Ladezeiten",
         "mit deinem Unternehmen wachsen",
         "direkt mit mir",
         "24 Stunden",
@@ -281,9 +280,8 @@ describe("home dictionary", () => {
       "en",
       [
         "web design with real software development",
-        "under the hood",
         "Custom design instead of a site builder",
-        "fast load times",
+        "Fast load times",
         "grow with your business",
         "directly with me",
         "24 hours",
@@ -308,14 +306,14 @@ describe("home dictionary", () => {
 
     expect(deHero).toEqual({
       id: "hero",
-      title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
+      title: "Websites, die Vertrauen schaffen und dir Anfragen bringen.",
       description:
-        "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Gemeinsam entwickeln wir einen Auftritt, der zu deiner Arbeit passt und die Menschen anspricht, die du erreichen möchtest.",
+        "Ich bin Moritz Hecht. Ich gestalte Websites für Anwälte, Steuerberater, Notare und kleine Dienstleister, die für Unternehmen arbeiten.",
     });
     expect(getHomeUiContent("de")).toMatchObject({
       heroPrimaryCta: "Kostenloses Erstgespräch anfragen",
       heroSecondaryCta: "Leistungen ansehen",
-      heroTag: "WEBDESIGN AUS CHEMNITZ UND UMGEBUNG",
+      heroTag: "WEBDESIGN AUS CHEMNITZ",
       heroTrustChips: [
         { iconKey: "directContact", label: "Direkter Ansprechpartner" },
         {
@@ -331,12 +329,12 @@ describe("home dictionary", () => {
       id: "hero",
       title: "Websites that build trust and bring you inquiries.",
       description:
-        "I’m Moritz Hecht. I design websites for law firms, tax advisers, notaries and other service businesses. Together, we’ll build a site that reflects your work and speaks to the people you want to reach.",
+        "I’m Moritz Hecht. I design websites for lawyers, tax advisers, notaries and small businesses that provide services to other businesses.",
     });
     expect(getHomeUiContent("en")).toMatchObject({
       heroPrimaryCta: "Request a free consultation",
       heroSecondaryCta: "Explore services",
-      heroTag: "WEB DESIGN · CHEMNITZ & REGION",
+      heroTag: "WEB DESIGN FROM CHEMNITZ",
       heroTrustChips: [
         { iconKey: "directContact", label: "Direct point of contact" },
         {

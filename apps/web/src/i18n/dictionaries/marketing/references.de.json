@@ -32,7 +32,7 @@
       "title": "Allmacher Coaching: Webseite für ein Verhandlungsseminar",
       "problem": "Das Seminar überzeugt im Raum, online war aber nicht schnell klar, warum es sich für Führungskräfte lohnt.",
       "solution": "Eine Seite, die Inhalte, Trainer und das Seminarangebot in klarer Reihenfolge zeigt und direkt zur Anfrage führt.",
-      "result": "Das Seminar ist auf einen Blick greifbar, und Dr. Allmacher steht als Trainer im Mittelpunkt.",
+      "result": "Die Landingpage stellt Seminar, Trainingsmethode und Dr. Christoph Allmacher als Trainer vor und führt zur Seminaranfrage.",
       "shots": [
         {
           "shotKey": "allmacher-overview",
@@ -68,7 +68,7 @@
       "title": "Finanzmakler-Webseite mit klarer Positionierung",
       "problem": "Finanzthemen wirken schnell kompliziert, und Interessenten brauchen Vertrauen, bevor sie anfragen.",
       "solution": "Ein ruhiger Auftritt, der typische Sorgen aufgreift, Leistungen verständlich ordnet und zum Erstgespräch führt.",
-      "result": "Die Seite wirkt seriös, gibt schnell Orientierung und macht die Anfrage zum naheliegenden Schritt.",
+      "result": "Die Landingpage greift typische Fragen zur Finanzberatung auf, stellt die Beratungsfelder vor und führt zum Erstgespräch.",
       "shots": [
         {
           "shotKey": "kolja-overview",
@@ -79,8 +79,8 @@
         {
           "shotKey": "kolja-problem-solution",
           "label": "Sorgen",
-          "caption": "Typische Sorgen von Interessenten werden offen angesprochen.",
-          "alt": "Abschnitt „Das höre ich am häufigsten“ mit drei Kundenzitaten"
+          "caption": "Drei Beispiele stellen typische Sorgen den Zielen der Beratung gegenüber.",
+          "alt": "Abschnitt „Was danach anders ist.“ mit drei Beispielen zu Verträgen, Finanzplanung und Entscheidungen ohne Druck"
         },
         {
           "shotKey": "kolja-services",

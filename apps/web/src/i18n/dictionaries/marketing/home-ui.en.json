@@ -1,8 +1,8 @@
 {
   "heroPrimaryCta": "Request a free consultation",
   "heroSecondaryCta": "Explore services",
-  "heroDescription": "I’m Moritz Hecht. I design websites for law firms, tax advisers, notaries and other service businesses. Together, we’ll build a site that reflects your work and speaks to the people you want to reach.",
-  "heroTag": "WEB DESIGN · CHEMNITZ & REGION",
+  "heroDescription": "I’m Moritz Hecht. I design websites for lawyers, tax advisers, notaries and small businesses that provide services to other businesses.",
+  "heroTag": "WEB DESIGN FROM CHEMNITZ",
   "heroTrustChips": [
     {
       "iconKey": "directContact",
@@ -27,7 +27,7 @@
     "problems": [
       {
         "iconKey": "outdated",
-        "label": "Your last relaunch was years ago."
+        "label": "Your website no longer reflects what you offer today."
       },
       {
         "iconKey": "mobile",
@@ -78,7 +78,7 @@
       {
         "author": "owner",
         "highlights": ["Custom design instead of a site builder"],
-        "text": "Custom design instead of a site builder. Plus fast load times and a website that is built cleanly and can grow with your business."
+        "text": "Custom design instead of a site builder. Project examples build trust. Clear service pages help bring you relevant inquiries. Fast load times and room to grow with your business are part of the design."
       },
       {
         "author": "visitor",
@@ -131,18 +131,18 @@
     ]
   },
   "servicesCompactWebsiteCard": {
-    "description": "For practices and businesses that provide several services. Your homepage and supporting pages show what you offer, who’s behind the business and how visitors can reach you.",
+    "description": "I design websites for professional practices and small B2B service firms, with dedicated pages for services, team and contact details. We’ll talk about whether you need your first website or a fresh start for an existing one.",
     "included": [
-      "Details about your services and specialties",
+      "Dedicated pages for your services, such as legal practice areas, tax advice or notarial services",
       "An introduction to your business and team",
       "A contact form or directions"
     ]
   },
   "servicesBusinessWebsiteCard": {
-    "description": "For a larger site with many services, multiple locations or custom features. Visitors can find the right offer and get in touch directly.",
+    "description": "For businesses with many services, several locations or a need for custom features. Visitors can find the right service and get in touch directly.",
     "included": [
       "Update images and offers in one place",
-      "A price calculator or AI help with questions about your offer",
+      "A price calculator, an integration or other features as needed",
       "Project examples and client testimonials that build trust",
       "A private area for clients"
     ]

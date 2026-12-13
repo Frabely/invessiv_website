@@ -32,7 +32,7 @@
       "title": "Allmacher Coaching: website for a negotiation seminar",
       "problem": "The seminar works in the room, but online it was hard to see why leaders should book it.",
       "solution": "A site that shows content, trainer, and the seminar offer in a clear order and leads straight to the inquiry.",
-      "result": "The seminar is easy to grasp at a glance, with Dr. Allmacher front and centre as the trainer.",
+      "result": "The landing page introduces the seminar, training method and Dr. Christoph Allmacher, with a direct link to the inquiry form.",
       "shots": [
         {
           "shotKey": "allmacher-overview",
@@ -68,7 +68,7 @@
       "title": "Financial broker website with clear positioning",
       "problem": "Finance quickly feels complicated, and prospects need trust before they reach out.",
       "solution": "A calm presence that addresses common worries, orders the services clearly, and leads to a first call.",
-      "result": "The site feels trustworthy, gives quick orientation, and makes the inquiry the obvious next step.",
+      "result": "The landing page answers common questions about financial advice, introduces the services and leads visitors to a first consultation.",
       "shots": [
         {
           "shotKey": "kolja-overview",
@@ -79,8 +79,8 @@
         {
           "shotKey": "kolja-problem-solution",
           "label": "Worries",
-          "caption": "Common worries of prospects are addressed openly.",
-          "alt": "Section “Das höre ich am häufigsten” with three client quotes"
+          "caption": "Three examples show how the adviser addresses common concerns.",
+          "alt": "Section “Was danach anders ist.” with three examples on contracts, financial planning and decisions without pressure"
         },
         {
           "shotKey": "kolja-services",

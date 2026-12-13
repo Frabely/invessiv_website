@@ -1,8 +1,8 @@
 {
   "heroPrimaryCta": "Kostenloses Erstgespräch anfragen",
   "heroSecondaryCta": "Leistungen ansehen",
-  "heroDescription": "Ich bin Moritz Hecht und gestalte Websites für Kanzleien und andere Dienstleister. Gemeinsam entwickeln wir einen Auftritt, der zu deiner Arbeit passt und die Menschen anspricht, die du erreichen möchtest.",
-  "heroTag": "WEBDESIGN AUS CHEMNITZ UND UMGEBUNG",
+  "heroDescription": "Ich bin Moritz Hecht. Ich gestalte Websites für Anwälte, Steuerberater, Notare und kleine Dienstleister, die für Unternehmen arbeiten.",
+  "heroTag": "WEBDESIGN AUS CHEMNITZ",
   "heroTrustChips": [
     {
       "iconKey": "directContact",
@@ -27,7 +27,7 @@
     "problems": [
       {
         "iconKey": "outdated",
-        "label": "Der letzte Relaunch ist Jahre her."
+        "label": "Deine Website zeigt längst nicht mehr, was du heute anbietest."
       },
       {
         "iconKey": "mobile",
@@ -78,7 +78,7 @@
       {
         "author": "owner",
         "highlights": ["Individuelles Design statt Baukasten"],
-        "text": "Individuelles Design statt Baukasten. Dazu schnelle Ladezeiten und eine Website, die technisch sauber aufgebaut ist und mit deinem Unternehmen wachsen kann."
+        "text": "Individuelles Design statt Baukasten. Fotos aus deinem Alltag und Beispiele aus echten Projekten schaffen Vertrauen. Kurze Ladezeiten helfen dir, Besucher von der Suche bis zur Anfrage zu bringen. Die Website kann mit deinem Unternehmen wachsen."
       },
       {
         "author": "visitor",
@@ -131,18 +131,18 @@
     ]
   },
   "servicesCompactWebsiteCard": {
-    "description": "Für Kanzleien und Dienstleister mit mehreren Leistungen. Auf der Startseite und passenden Unterseiten zeigst du, was du anbietest, wer dahintersteht und wie man dich erreicht.",
+    "description": "Ich gestalte Websites für Kanzleien und kleine B2B-Dienstleister. Eigene Seiten für Leistungen, Team und Kontakt machen es Besuchern leicht, Anfragen zu stellen. Beim Gespräch klären wir, ob wir deine erste Website bauen oder eine bestehende erneuern.",
     "included": [
-      "Infos zu deinen Leistungen und Schwerpunkten",
+      "Eigene Seiten für deine Leistungen, etwa für Rechtsgebiete, steuerliche Beratung oder notarielle Anliegen",
       "Einblicke in dein Unternehmen und dein Team",
       "Kontaktformular oder Infos zur Anfahrt"
     ]
   },
   "servicesBusinessWebsiteCard": {
-    "description": "Für einen größeren Auftritt mit vielen Leistungen, mehreren Standorten oder eigenen Funktionen. Die Website hilft Besuchern, das passende Angebot zu finden und direkt anzufragen.",
+    "description": "Für viele Leistungen, mehrere Standorte oder Funktionen, die zu deinem Betrieb passen. Besucher finden das passende Angebot und können direkt anfragen.",
     "included": [
       "Bilder und Angebote an einer Stelle aktualisieren",
-      "Ein Preisrechner oder eine KI-Hilfe für Fragen zum Angebot",
+      "Ein Preisrechner, eine Schnittstelle oder andere Funktionen nach Bedarf",
       "Projektbeispiele und Kundenstimmen, die Vertrauen schaffen",
       "Ein geschützter Bereich für Kunden"
     ]

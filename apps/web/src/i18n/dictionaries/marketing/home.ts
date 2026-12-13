@@ -252,7 +252,7 @@ const HOME_SECTIONS = [
     id: "hero",
     copy: {
       de: {
-        title: "Websites, die Vertrauen schaffen und Dir Anfragen bringen.",
+        title: "Websites, die Vertrauen schaffen und dir Anfragen bringen.",
         description: homeUiDe.heroDescription,
       },
       en: {
@@ -439,7 +439,7 @@ const HOME_SECTIONS = [
               "Dir. Domain, Hosting-Zugänge, Inhalte und der fertige Code laufen über Accounts auf deinen Namen und werden sauber übergeben. Du behältst die volle Kontrolle über deine Website.",
           },
           {
-            question: "Was kostet ein Projekt?",
+            question: "Was kostet es, eine Website erstellen zu lassen?",
             answer:
               "Der Preis hängt vom Umfang ab, deshalb nenne ich dir keinen Preis ins Blaue hinein. Wir sprechen vorher über dein Ziel und den nötigen Aufwand, danach bekommst du ein schriftliches Festpreisangebot ohne versteckte Posten. Alles, was später dazukommt, stimme ich vorher mit dir ab.",
           },
@@ -514,7 +514,7 @@ const HOME_SECTIONS = [
               "You do. Domain, hosting access, content, and the finished code run through accounts registered in your name and are handed over to you. You keep full control of your website.",
           },
           {
-            question: "What does a project cost?",
+            question: "How much does a custom website cost?",
             answer:
               "The price depends on the project range, so I never pull a number out of thin air. We talk about your goal and the actual effort first, then you receive a written fixed-price offer with no hidden items. Anything that comes up later is agreed with you in advance.",
           },
@@ -668,12 +668,12 @@ const HOME_SECTIONS = [
     copy: {
       de: {
         description:
-          "Verkaufspsychologisch durchdachte Websites, die dein Angebot verständlich vermitteln und Interessenten zur Anfrage führen.",
+          "Ich gestalte Websites für Dienstleister und kleine Unternehmen. Deine Besucher verstehen dein Angebot und finden einen direkten Weg für ihre Anfragen.",
         navColumn: { title: "Menü", links: [] },
       },
       en: {
         description:
-          "Conversion-focused websites that communicate your offer clearly and guide prospects toward an inquiry.",
+          "I design websites for service providers and small businesses. Clear service pages help visitors find what they need and bring you more relevant inquiries.",
         navColumn: { title: "Menu", links: [] },
       },
     },

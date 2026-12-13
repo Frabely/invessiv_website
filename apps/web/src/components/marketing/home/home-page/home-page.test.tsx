@@ -8,6 +8,11 @@ import { type Locale, SUPPORTED_LOCALES } from "@/config/i18n";
 
 import { HomePage } from "./home-page";
 
+vi.mock(
+  "@/components/marketing/home/sections/hero-section/hero-background/hero-background",
+  () => ({ HeroBackground: () => null }),
+);
+
 function renderHome(locale: Locale = "de") {
   return render(
     <LanguageProvider initialLocale={locale} pathname={null}>
@@ -15,13 +20,6 @@ function renderHome(locale: Locale = "de") {
     </LanguageProvider>,
   );
 }
-
-vi.mock(
-  "@/components/marketing/home/sections/hero-section/hero-section",
-  () => ({
-    HeroSection: () => <section data-testid="home-hero" />,
-  }),
-);
 
 vi.mock("@/components/marketing/site-header/site-header", () => ({
   SiteHeader: () => <header data-testid="site-header" />,
@@ -51,6 +49,25 @@ afterEach(() => {
 });
 
 describe("HomePage", () => {
+  it.each(SUPPORTED_LOCALES)(
+    "uses the heading's words in visible main content in %s",
+    (locale) => {
+      renderHome(locale);
+
+      const main = within(screen.getByRole("main"));
+      const heading = main.getByRole("heading", { level: 1 });
+      const words = (value: string) =>
+        value.toLocaleLowerCase(locale).match(/\p{L}+/gu) ?? [];
+      const prose = main
+        .getAllByRole("paragraph")
+        .map((paragraph) => paragraph.textContent ?? "")
+        .join(" ");
+
+      expect(words(prose)).toEqual(
+        expect.arrayContaining(words(heading.textContent ?? "")),
+      );
+    },
+  );
   it.each(SUPPORTED_LOCALES)(
     "provides alt text for all section images in %s",
     (locale) => {
@@ -95,7 +112,7 @@ describe("HomePage", () => {
   it("renders the hero and all enabled content sections in their configured order", () => {
     renderHome();
 
-    const hero = screen.getByTestId("home-hero");
+    const hero = screen.getByRole("heading", { level: 1 });
     const problemHeading = screen.getByRole("heading", {
       name: "Hast du mindestens eines dieser Probleme?",
     });

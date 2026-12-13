@@ -240,6 +240,14 @@ h1 {
   right: 72px;
   font-size: 22px;
 }
+.home .domain {
+  top: auto;
+  bottom: 43px;
+  color: #f4f3ef;
+}
+.home.square .domain {
+  bottom: 52px;
+}
 .square .copy {
   top: 206px;
   left: 72px;
