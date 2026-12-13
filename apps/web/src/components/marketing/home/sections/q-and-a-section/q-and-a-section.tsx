@@ -16,6 +16,7 @@ import styles from "./q-and-a-section.module.css";
 
 type QAndASectionProps = {
   avatarAlt: string;
+  brandMarkAlt: string;
   visitorAlt: string;
   disclosure: QnaDisclosureCopy;
   id: string;
@@ -27,6 +28,7 @@ type QAndASectionProps = {
 
 export function QAndASection({
   avatarAlt,
+  brandMarkAlt,
   visitorAlt,
   disclosure,
   id,
@@ -48,7 +50,10 @@ export function QAndASection({
     >
       <div className={styles.stage}>
         <span className={styles.brandMark}>
-          <BrandMarkBackdrop sizes="(max-width: 959px) 90vw, 44rem" />
+          <BrandMarkBackdrop
+            alt={brandMarkAlt}
+            sizes="(max-width: 959px) 90vw, 44rem"
+          />
         </span>
 
         <QnaBubbleBoard

@@ -76,7 +76,10 @@ export function ReferenceTeaser({
             {reference.testimonial.avatarKey ? (
               <div aria-hidden="true" className={styles.portraitBackdrop}>
                 <Image
-                  alt=""
+                  alt={
+                    reference.testimonial.avatarAlt ??
+                    reference.testimonial.authorName
+                  }
                   className={styles.portraitImage}
                   data-avatar={reference.testimonial.avatarKey}
                   fill

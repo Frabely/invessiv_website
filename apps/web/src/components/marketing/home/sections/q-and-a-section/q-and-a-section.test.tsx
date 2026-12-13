@@ -34,6 +34,7 @@ const disclosure = {
 function renderSection(sectionItems = items) {
   return render(
     <QAndASection
+      brandMarkAlt="Invessiv-Logo als Wasserzeichen"
       avatarAlt="Moritz Hecht, Webentwickler aus Chemnitz"
       disclosure={disclosure}
       id={FAQ_SECTION_ID}

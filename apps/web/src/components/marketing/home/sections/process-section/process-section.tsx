@@ -23,6 +23,7 @@ type ProcessCta = ProcessCtaCopy;
 type ProcessField = { label: string | null; value: string };
 
 type ProcessSectionProps = {
+  backdropAlt: string;
   id: string;
   kicker?: string;
   processCta?: ProcessCta;
@@ -58,6 +59,7 @@ function parseProcessField(field: string | undefined): ProcessField | null {
 }
 
 export function ProcessSection({
+  backdropAlt,
   id,
   kicker,
   processCta,
@@ -95,7 +97,7 @@ export function ProcessSection({
           <span className={styles.backdropTrack}>
             <span className={styles.backdropViewport}>
               <Image
-                alt=""
+                alt={backdropAlt}
                 className={styles.backdropImage}
                 fill
                 sizes="100vw"

@@ -99,8 +99,6 @@ describe("UspSection", () => {
           content.messages[index + 1]?.author !== message.author,
       ).length;
     expect(screen.getAllByRole("img")).toHaveLength(avatarCount);
-    expect(
-      document.querySelector('#usp [aria-hidden="true"] img[alt=""]'),
-    ).toBeTruthy();
+    expect(screen.getByAltText(content.backdropAlt)).toBeTruthy();
   });
 });

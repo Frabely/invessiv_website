@@ -20,6 +20,7 @@ type ProblemItem = {
 };
 
 type ProblemContent = {
+  backdropAlt: string;
   conclusion: string;
   kicker: string;
   listAriaLabel: string;
@@ -41,6 +42,7 @@ type UspChatMessage = {
 
 type UspContent = {
   authorLabels: Record<UspChatAuthor, string>;
+  backdropAlt: string;
   chatAriaLabel: string;
   introMessage: UspChatMessage;
   messages: UspChatMessage[];
@@ -49,12 +51,14 @@ type UspContent = {
 };
 
 export type HomeUiContent = {
+  brandMarkAlt: string;
   heroPrimaryCta: string;
   heroSecondaryCta: string;
   heroTag: string;
   heroTrustChips: TrustPoint[];
   heroVisualAriaLabel: string;
   mappingWarning: string;
+  processBackdropAlt: string;
   processKicker: string;
   problemContent: ProblemContent;
   uspContent: UspContent;

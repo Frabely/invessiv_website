@@ -14,6 +14,7 @@ import styles from "./problem-section.module.css";
 const LEFT_COLUMN_COUNT = 3;
 
 type ProblemSectionContent = {
+  backdropAlt: string;
   conclusion: string;
   kicker: string;
   listAriaLabel: string;
@@ -41,7 +42,7 @@ export function ProblemSection({ content, id }: ProblemSectionProps) {
     >
       <div aria-hidden="true" className={styles.ambient}>
         <Image
-          alt=""
+          alt={content.backdropAlt}
           className={styles.ambientImage}
           fetchPriority="low"
           fill

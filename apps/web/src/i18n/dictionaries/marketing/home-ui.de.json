@@ -15,8 +15,11 @@
   ],
   "heroVisualAriaLabel": "Moritz Hecht, persönlicher Ansprechpartner für Webdesign aus Chemnitz",
   "mappingWarning": "Navigation/Section Mapping ist unvollständig.",
+  "brandMarkAlt": "Invessiv-Logo als Wasserzeichen",
+  "processBackdropAlt": "Zwei Männer schauen sich im Freien gemeinsam ein Smartphone an.",
   "processKicker": "PROZESS",
   "problemContent": {
+    "backdropAlt": "Ein Mann telefoniert an einem Bach im herbstlichen Park.",
     "kicker": "KOMMT DIR DAS BEKANNT VOR?",
     "title": "Hast du mindestens eines dieser Probleme?",
     "listAriaLabel": "Häufige Probleme mit der eigenen Webseite",
@@ -51,6 +54,7 @@
     "resolution": "Das kann ich für dich lösen!"
   },
   "uspContent": {
+    "backdropAlt": "Ein Mann sitzt auf einem Felsen und blickt über das Tal.",
     "title": "Warum sollte ich ausgerechnet mit dir arbeiten?",
     "chatAriaLabel": "Chatverlauf zwischen einem Kunden und Moritz",
     "authorLabels": {

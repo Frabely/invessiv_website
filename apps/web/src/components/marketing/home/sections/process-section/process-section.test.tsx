@@ -30,6 +30,7 @@ describe("ProcessSection", () => {
 
     const { container } = render(
       <ProcessSection
+        backdropAlt={getHomeUiContent("de").processBackdropAlt}
         id="process"
         kicker={getHomeUiContent("de").processKicker}
         processCta={processSection.processCta}
@@ -42,6 +43,7 @@ describe("ProcessSection", () => {
       screen.getByRole("heading", { name: processSection.title }),
     ).toBeTruthy();
     expect(screen.getByText("PROZESS")).toBeTruthy();
+    expect(screen.queryByRole("img")).toBeNull();
     expect(
       container.querySelectorAll("[data-process-step='true']"),
     ).toHaveLength(processSection.processSteps.length);

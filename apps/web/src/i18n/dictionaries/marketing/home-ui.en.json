@@ -15,8 +15,11 @@
   ],
   "heroVisualAriaLabel": "Moritz Hecht, your personal web design contact in Chemnitz",
   "mappingWarning": "Navigation/section mapping is incomplete.",
+  "brandMarkAlt": "Invessiv logo watermark",
+  "processBackdropAlt": "Two men sit outdoors looking at a smartphone together.",
   "processKicker": "PROCESS",
   "problemContent": {
+    "backdropAlt": "A man takes a phone call by a stream in a park in autumn.",
     "kicker": "SOUND FAMILIAR?",
     "title": "Do you have at least one of these problems?",
     "listAriaLabel": "Common problems business owners have with their own website",
@@ -51,6 +54,7 @@
     "resolution": "I can solve that for you!"
   },
   "uspContent": {
+    "backdropAlt": "A man sits on a rock overlooking the valley.",
     "title": "Why should I work with you specifically?",
     "chatAriaLabel": "Chat between a client and Moritz",
     "authorLabels": {

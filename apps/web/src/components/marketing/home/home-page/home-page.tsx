@@ -141,6 +141,7 @@ export function HomePage() {
             if (section.id === SERVICES_SECTION_ID) {
               return (
                 <ServicesSection
+                  brandMarkAlt={ui.brandMarkAlt}
                   deliveryLabel={ui.servicesDeliveryLabel}
                   detailPageCtaLabel={ui.servicesDetailPageCta}
                   id={section.id}
@@ -179,6 +180,7 @@ export function HomePage() {
             if (section.id === PROCESS_SECTION_ID) {
               return (
                 <ProcessSection
+                  backdropAlt={ui.processBackdropAlt}
                   id={section.id}
                   key={section.id}
                   kicker={ui.processKicker}
@@ -193,6 +195,7 @@ export function HomePage() {
               return (
                 <QAndASection
                   avatarAlt={section.qnaAvatarAlt}
+                  brandMarkAlt={ui.brandMarkAlt}
                   visitorAlt={section.qnaVisitorAlt}
                   disclosure={section.qnaDisclosure}
                   id={section.id}

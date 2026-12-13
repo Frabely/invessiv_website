@@ -18,6 +18,7 @@ import styles from "./usp-section.module.css";
 
 type UspSectionContent = {
   authorLabels: Record<UspChatAuthor, string>;
+  backdropAlt: string;
   chatAriaLabel: string;
   messages: {
     author: UspChatAuthor;
@@ -52,7 +53,7 @@ export function UspSection({ content, id }: UspSectionProps) {
         <span className={styles.backdropTrack}>
           <span className={styles.backdropViewport}>
             <Image
-              alt=""
+              alt={content.backdropAlt}
               className={styles.backdropImage}
               fill
               sizes="100vw"

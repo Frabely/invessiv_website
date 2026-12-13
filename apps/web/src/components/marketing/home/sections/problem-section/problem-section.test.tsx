@@ -41,10 +41,9 @@ describe("ProblemSection", () => {
   it("keeps the ambient photo out of the accessibility tree", () => {
     render(<ProblemSection content={content} id="problem" />);
 
-    expect(screen.getByAltText(content.photoAlt)).toBeTruthy();
-
-    const images = Array.from(document.querySelectorAll("img"));
-    expect(images).toHaveLength(2);
-    expect(images.filter((image) => image.alt !== "")).toHaveLength(1);
+    expect(screen.getAllByRole("img")).toEqual([
+      screen.getByAltText(content.photoAlt),
+    ]);
+    expect(screen.getByAltText(content.backdropAlt)).toBeTruthy();
   });
 });

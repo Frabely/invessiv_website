@@ -102,6 +102,7 @@ const ctaLabel = "Kostenloses Erstgespräch anfragen";
 function renderSection() {
   return render(
     <ServicesSection
+      brandMarkAlt="Invessiv-Logo als Wasserzeichen"
       deliveryLabel="Zeitrahmen"
       detailPageCtaLabel="Ablauf & Kosten ansehen"
       id="services"

@@ -3,15 +3,18 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { LanguageProvider } from "@invessiv/ui";
+import { type Locale, SUPPORTED_LOCALES } from "@/config/i18n";
 
 import { HomePage } from "./home-page";
 
-vi.mock("@invessiv/ui", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@invessiv/ui")>()),
-  useLanguage: () => ({
-    locale: "de",
-  }),
-}));
+function renderHome(locale: Locale = "de") {
+  return render(
+    <LanguageProvider initialLocale={locale} pathname={null}>
+      <HomePage />
+    </LanguageProvider>,
+  );
+}
 
 vi.mock(
   "@/components/marketing/home/sections/hero-section/hero-section",
@@ -48,8 +51,20 @@ afterEach(() => {
 });
 
 describe("HomePage", () => {
+  it.each(SUPPORTED_LOCALES)(
+    "provides alt text for all section images in %s",
+    (locale) => {
+      const { container } = renderHome(locale);
+      const images = container.querySelectorAll("img");
+      expect(images.length).toBeGreaterThan(0);
+      for (const image of images) {
+        expect(image).toHaveAttribute("alt", expect.stringMatching(/\S/));
+      }
+    },
+  );
+
   it("makes the free intro call the primary contact form", () => {
-    render(<HomePage />);
+    renderHome();
 
     expect(
       screen.getByRole("heading", {
@@ -66,7 +81,7 @@ describe("HomePage", () => {
   });
 
   it("offers the three optional service models without a preselection", () => {
-    render(<HomePage />);
+    renderHome();
 
     const scopeGroup = screen.getByRole("group", { name: /Leistungsmodell/ });
     const scopeOptions = within(scopeGroup).getAllByRole("radio");
@@ -78,7 +93,7 @@ describe("HomePage", () => {
   });
 
   it("renders the hero and all enabled content sections in their configured order", () => {
-    render(<HomePage />);
+    renderHome();
 
     const hero = screen.getByTestId("home-hero");
     const problemHeading = screen.getByRole("heading", {

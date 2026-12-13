@@ -31,6 +31,7 @@ const PRIMARY_SERVICE_ORDER = [
 const DEFAULT_SERVICE_KEY = CONTACT_OFFER_KEY.Upgrade;
 
 type ServicesSectionProps = {
+  brandMarkAlt: string;
   deliveryLabel: string;
   detailPageCtaLabel: string;
   id: string;
@@ -52,6 +53,7 @@ type ServiceChoice = {
 };
 
 export function ServicesSection({
+  brandMarkAlt,
   deliveryLabel,
   detailPageCtaLabel,
   id,
@@ -127,7 +129,10 @@ export function ServicesSection({
   return (
     <section className={styles.section} id={id} ref={sectionRef}>
       <span className={styles.brandMark}>
-        <BrandMarkBackdrop sizes="(max-width: 760px) 90vw, 60vw" />
+        <BrandMarkBackdrop
+          alt={brandMarkAlt}
+          sizes="(max-width: 760px) 90vw, 60vw"
+        />
       </span>
 
       <header className={styles.header}>
