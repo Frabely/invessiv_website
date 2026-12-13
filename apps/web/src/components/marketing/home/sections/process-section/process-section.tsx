@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 
 import { AnalyticsCtaId } from "@/common/constants/analytics/analytics-cta-id";
@@ -11,6 +10,7 @@ import type {
   ProcessCtaCopy,
   ProcessStepCopy,
 } from "@/i18n/dictionaries/marketing/home";
+import { StickyPhotoBackdrop } from "@/components/marketing/shared/sticky-photo-backdrop/sticky-photo-backdrop";
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import { PrimaryCtaLink } from "@invessiv/ui";
 import { useProcessJourney } from "@/hooks/marketing/use-process-journey";
@@ -93,19 +93,11 @@ export function ProcessSection({
         className={`${styles.layout} ${styles.layoutHasJourneyCtaGate}`}
         ref={layoutRef}
       >
-        <div aria-hidden="true" className={styles.backdrop}>
-          <span className={styles.backdropTrack}>
-            <span className={styles.backdropViewport}>
-              <Image
-                alt={backdropAlt}
-                className={styles.backdropImage}
-                fill
-                sizes="100vw"
-                src={backdropPhoto}
-              />
-            </span>
-          </span>
-        </div>
+        <StickyPhotoBackdrop
+          alt={backdropAlt}
+          className={styles.backdrop}
+          src={backdropPhoto}
+        />
         <svg aria-hidden="true" className={styles.journeySvg} focusable="false">
           <defs>
             <linearGradient

@@ -141,7 +141,7 @@ export function HomePage() {
             if (section.id === SERVICES_SECTION_ID) {
               return (
                 <ServicesSection
-                  brandMarkAlt={ui.brandMarkAlt}
+                  backdropAlt={ui.servicesBackdropAlt}
                   deliveryLabel={ui.servicesDeliveryLabel}
                   detailPageCtaLabel={ui.servicesDetailPageCta}
                   id={section.id}
@@ -165,6 +165,7 @@ export function HomePage() {
             if (section.id === REFERENCES_SECTION_ID) {
               return (
                 <ReferencesSection
+                  brandMarkAlt={ui.brandMarkAlt}
                   id={section.id}
                   key={section.id}
                   kicker={section.kicker}

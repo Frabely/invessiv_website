@@ -1,0 +1,83 @@
+/* Defaults carry zero specificity so a caller class always overrides them. */
+:where(.backdrop) {
+  --sticky-backdrop-fade: clamp(9rem, 20vw, 18rem);
+  --sticky-backdrop-overlay: 72%;
+  --sticky-backdrop-position: 50% 50%;
+}
+
+/* Eased stops keep the photo from starting with a visible edge. */
+.backdrop {
+  --sticky-backdrop-mask: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(0 0 0 / 0.06) calc(var(--sticky-backdrop-fade) * 0.2),
+    rgb(0 0 0 / 0.22) calc(var(--sticky-backdrop-fade) * 0.4),
+    rgb(0 0 0 / 0.5) calc(var(--sticky-backdrop-fade) * 0.6),
+    rgb(0 0 0 / 0.8) calc(var(--sticky-backdrop-fade) * 0.8),
+    #000 var(--sticky-backdrop-fade),
+    #000 calc(100% - var(--sticky-backdrop-fade)),
+    rgb(0 0 0 / 0.8) calc(100% - var(--sticky-backdrop-fade) * 0.8),
+    rgb(0 0 0 / 0.5) calc(100% - var(--sticky-backdrop-fade) * 0.6),
+    rgb(0 0 0 / 0.22) calc(100% - var(--sticky-backdrop-fade) * 0.4),
+    rgb(0 0 0 / 0.06) calc(100% - var(--sticky-backdrop-fade) * 0.2),
+    transparent 100%
+  );
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  z-index: 0;
+  width: 100vw;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask-image: var(--sticky-backdrop-mask);
+  mask-image: var(--sticky-backdrop-mask);
+}
+
+.track {
+  position: absolute;
+  top: -100lvh;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% + 200lvh);
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100lvh;
+}
+
+.image {
+  object-fit: cover;
+  object-position: var(--sticky-backdrop-position);
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(
+    in srgb,
+    var(--color-bg) var(--sticky-backdrop-overlay),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    top: 0;
+    height: 100%;
+  }
+
+  .viewport {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+  }
+}

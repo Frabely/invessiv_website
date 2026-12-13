@@ -19,7 +19,7 @@
   "processBackdropAlt": "Zwei Männer schauen sich im Freien gemeinsam ein Smartphone an.",
   "processKicker": "PROZESS",
   "problemContent": {
-    "backdropAlt": "Ein Mann telefoniert an einem Bach im herbstlichen Park.",
+    "backdropAlt": "Ein Mann lehnt an einem Baum im Herbstpark und blickt auf sein Handy, vorn ein unscharfes Herbstblatt.",
     "kicker": "KOMMT DIR DAS BEKANNT VOR?",
     "title": "Welchen Eindruck hinterlässt deine Website?",
     "listAriaLabel": "Häufige Probleme mit der eigenen Webseite",
@@ -84,6 +84,7 @@
     ],
     "replyCtaLabel": "Kostenlose Startseite besprechen"
   },
+  "servicesBackdropAlt": "Ein Mann telefoniert an einem Bach im herbstlichen Park.",
   "servicesFitLabel": "Ideal für",
   "servicesMoreItemsPluralLabel": "weitere Punkte",
   "servicesMoreItemsSingularLabel": "weiterer Punkt",

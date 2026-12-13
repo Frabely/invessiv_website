@@ -1,33 +1,35 @@
 .section {
+  --services-block-space: clamp(4rem, 8vw, 7rem);
+
   position: relative;
   isolation: isolate;
   display: grid;
   gap: clamp(2rem, 4vw, 3.4rem);
-  padding-block: clamp(2.2rem, 4.5vw, 4.8rem);
+  padding-block: var(--services-block-space);
   margin-top: 0;
 }
 
-.brandMark {
-  position: absolute;
-  top: -3rem;
-  left: 50%;
-  z-index: -1;
-  width: min(100%, 72rem);
-  aspect-ratio: 1;
-  pointer-events: none;
-  transform: translateX(-50%);
+/* The panel carries dense copy, so the photo stays darker than in the chat. */
+.backdrop {
+  --sticky-backdrop-overlay: 84%;
+  --sticky-backdrop-position: 50% 62%;
 }
 
+:global([data-theme="light"]) .backdrop {
+  --sticky-backdrop-overlay: 80%;
+}
+
+/* Portrait viewports crop the sides, so the focus shifts to the person on the right. */
 @media (max-width: 759px) {
-  .brandMark {
-    top: 30rem;
-    right: auto;
-    bottom: auto;
-    left: 50%;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
+  .backdrop {
+    --sticky-backdrop-position: 84% 60%;
   }
+}
+
+.header,
+.content {
+  position: relative;
+  z-index: 1;
 }
 
 .header {

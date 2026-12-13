@@ -19,7 +19,7 @@
   "processBackdropAlt": "Two men sit outdoors looking at a smartphone together.",
   "processKicker": "PROCESS",
   "problemContent": {
-    "backdropAlt": "A man takes a phone call by a stream in a park in autumn.",
+    "backdropAlt": "A man leans against a tree in an autumn park and looks at his phone, with a blurred leaf in the foreground.",
     "kicker": "SOUND FAMILIAR?",
     "title": "What impression does your website make?",
     "listAriaLabel": "Common problems business owners have with their own website",
@@ -84,6 +84,7 @@
     ],
     "replyCtaLabel": "Discuss a free homepage draft"
   },
+  "servicesBackdropAlt": "A man takes a phone call by a stream in a park in autumn.",
   "servicesFitLabel": "Ideal for",
   "servicesMoreItemsPluralLabel": "more items",
   "servicesMoreItemsSingularLabel": "more item",

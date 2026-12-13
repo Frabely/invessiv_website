@@ -2,13 +2,13 @@
 
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
 import { useRef } from "react";
 
 import { AnalyticsCtaId } from "@/common/constants/analytics/analytics-cta-id";
 import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event-name";
 import { AnalyticsTarget } from "@/common/constants/analytics/analytics-target";
 import { analyticsAttributes } from "@/common/patterns/analytics/analytics-properties";
+import { StickyPhotoBackdrop } from "@/components/marketing/shared/sticky-photo-backdrop/sticky-photo-backdrop";
 import { SECTION_HREFS } from "@/config/navigation/home";
 import { useStaggeredSectionReveal } from "@/hooks/marketing/use-staggered-section-reveal";
 import type { UspChatAuthor } from "@/i18n/dictionaries/marketing/home-ui";
@@ -49,19 +49,11 @@ export function UspSection({ content, id }: UspSectionProps) {
       id={id}
       ref={sectionRef}
     >
-      <div aria-hidden="true" className={styles.backdrop}>
-        <span className={styles.backdropTrack}>
-          <span className={styles.backdropViewport}>
-            <Image
-              alt={content.backdropAlt}
-              className={styles.backdropImage}
-              fill
-              sizes="100vw"
-              src={backdropPhoto}
-            />
-          </span>
-        </span>
-      </div>
+      <StickyPhotoBackdrop
+        alt={content.backdropAlt}
+        className={styles.backdrop}
+        src={backdropPhoto}
+      />
 
       <div className={styles.inner}>
         <ol aria-label={content.chatAriaLabel} className={styles.introThread}>

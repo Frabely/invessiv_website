@@ -1,8 +1,27 @@
 .section {
   position: relative;
+  isolation: isolate;
   display: grid;
   gap: clamp(2rem, 3.2vw, 3rem);
   overflow: visible;
+}
+
+.brandMark {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  z-index: -1;
+  width: min(100%, 72rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 759px) {
+  .brandMark {
+    top: 6rem;
+    width: 100%;
+  }
 }
 
 .section.section {

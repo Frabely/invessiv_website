@@ -62,6 +62,7 @@ export type HomeUiContent = {
   processKicker: string;
   problemContent: ProblemContent;
   uspContent: UspContent;
+  servicesBackdropAlt: string;
   servicesFitLabel: string;
   servicesMoreItemsPluralLabel: string;
   servicesMoreItemsSingularLabel: string;

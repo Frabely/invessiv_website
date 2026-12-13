@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import { useStaggeredSectionReveal } from "@/hooks/marketing/use-staggered-section-reveal";
 import type { ProblemIconKey } from "@/i18n/dictionaries/marketing/home-ui";
-import ambientPhoto from "@/assets/home/problem-park-background.jpg";
+import ambientPhoto from "@/assets/home/problem-leaf-background.jpg";
 import centerPhoto from "@/assets/home/unhappy-with-website.jpg";
 import { ProblemIcon } from "./problem-icon/problem-icon";
 import styles from "./problem-section.module.css";

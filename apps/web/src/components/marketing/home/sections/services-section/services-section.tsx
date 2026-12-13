@@ -7,7 +7,8 @@ import { TabList } from "@invessiv/ui";
 import type { ContactOfferKey } from "@invessiv/common/constants/contact/contact-offer-keys";
 import { CONTACT_OFFER_KEY } from "@invessiv/common/constants/contact/contact-offer-keys";
 import { TabListVariant } from "@invessiv/common/constants/ui/tab-list-variants";
-import { BrandMarkBackdrop } from "@/components/marketing/shared/brand-mark-backdrop/brand-mark-backdrop";
+import backdropPhoto from "@/assets/home/services-park-background.jpg";
+import { StickyPhotoBackdrop } from "@/components/marketing/shared/sticky-photo-backdrop/sticky-photo-backdrop";
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import type { ServiceCardCopy } from "@/i18n/dictionaries/marketing/home";
 import { PROJECT_OFFER_CHANGE_EVENT } from "@/common/constants/marketing";
@@ -31,7 +32,7 @@ const PRIMARY_SERVICE_ORDER = [
 const DEFAULT_SERVICE_KEY = CONTACT_OFFER_KEY.Upgrade;
 
 type ServicesSectionProps = {
-  brandMarkAlt: string;
+  backdropAlt: string;
   deliveryLabel: string;
   detailPageCtaLabel: string;
   id: string;
@@ -53,7 +54,7 @@ type ServiceChoice = {
 };
 
 export function ServicesSection({
-  brandMarkAlt,
+  backdropAlt,
   deliveryLabel,
   detailPageCtaLabel,
   id,
@@ -128,19 +129,18 @@ export function ServicesSection({
 
   return (
     <section className={styles.section} id={id} ref={sectionRef}>
-      <span className={styles.brandMark}>
-        <BrandMarkBackdrop
-          alt={brandMarkAlt}
-          sizes="(max-width: 760px) 90vw, 60vw"
-        />
-      </span>
+      <StickyPhotoBackdrop
+        alt={backdropAlt}
+        className={styles.backdrop}
+        src={backdropPhoto}
+      />
 
       <header className={styles.header}>
         <EyebrowPill>{kicker}</EyebrowPill>
         <h2 className={styles.sectionTitle}>{title}</h2>
       </header>
 
-      <div>
+      <div className={styles.content}>
         <TabList
           activeValue={selectedChoice.card.key}
           ariaLabel={servicePickerTitle}

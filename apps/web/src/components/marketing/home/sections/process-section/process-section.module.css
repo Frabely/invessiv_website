@@ -26,7 +26,6 @@
 .layout {
   position: relative;
   padding-block: clamp(2.5rem, 4vw, 3.5rem) clamp(6rem, 8vw, 7.5rem);
-  --process-backdrop-fade: clamp(2.5rem, 4vw, 3.5rem);
   --process-passed-border: color-mix(
     in srgb,
     var(--color-highlight) 26%,
@@ -41,57 +40,8 @@
 }
 
 .backdrop {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 50vw);
-  z-index: 0;
-  width: 100vw;
-  overflow: clip;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    #000 var(--process-backdrop-fade),
-    #000 calc(100% - var(--process-backdrop-fade)),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    #000 var(--process-backdrop-fade),
-    #000 calc(100% - var(--process-backdrop-fade)),
-    transparent 100%
-  );
-}
-
-.backdropTrack {
-  position: absolute;
-  top: -100lvh;
-  left: 0;
-  display: block;
-  width: 100%;
-  height: calc(100% + 200lvh);
-}
-
-.backdropViewport {
-  position: sticky;
-  top: 0;
-  display: block;
-  width: 100%;
-  height: 100lvh;
-}
-
-.backdropImage {
-  object-fit: cover;
-  object-position: 46% 45%;
-}
-
-.backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  --sticky-backdrop-overlay: 82%;
+  --sticky-backdrop-position: 46% 45%;
 }
 
 .layoutHasJourneyCtaGate .endCta {
@@ -466,8 +416,8 @@
   line-height: 1.4;
 }
 
-:global([data-theme="light"]) .backdrop::after {
-  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+:global([data-theme="light"]) .backdrop {
+  --sticky-backdrop-overlay: 70%;
 }
 
 :global([data-theme="light"]) .step {
@@ -630,8 +580,8 @@
       both;
   }
 
-  .backdrop::after {
-    background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  .backdrop {
+    --sticky-backdrop-overlay: 86%;
   }
 
   .steps {

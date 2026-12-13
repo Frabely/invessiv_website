@@ -36,6 +36,7 @@ function renderSection() {
 
   render(
     <ReferencesSection
+      brandMarkAlt="Invessiv-Logo als Wasserzeichen"
       id="references"
       kicker={section.kicker}
       labels={section.labels}
