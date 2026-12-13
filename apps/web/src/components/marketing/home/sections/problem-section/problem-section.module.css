@@ -220,21 +220,21 @@
   .ambient {
     inset-block-start: 0;
     inset-block-end: auto;
-    width: clamp(440px, 40vw, 640px);
+    --problem-ambient-mask: radial-gradient(
+      closest-side at 50% 46%,
+      #000 0%,
+      #000 22%,
+      rgb(0 0 0 / 0.6) 55%,
+      rgb(0 0 0 / 0.2) 80%,
+      transparent 100%
+    );
+
+    width: clamp(380px, 34vw, 560px);
     aspect-ratio: 3 / 4;
     transform: none;
-    -webkit-mask-image: radial-gradient(
-      58% 52% at 50% 42%,
-      #000 0%,
-      #000 36%,
-      transparent 92%
-    );
-    mask-image: radial-gradient(
-      58% 52% at 50% 42%,
-      #000 0%,
-      #000 36%,
-      transparent 92%
-    );
+    /* closest-side reaches full transparency at every box edge, so no photo edge shows. */
+    -webkit-mask-image: var(--problem-ambient-mask);
+    mask-image: var(--problem-ambient-mask);
   }
 
   /* Flush with the section edge: the section clips overflow, which would cut the mask falloff. */
