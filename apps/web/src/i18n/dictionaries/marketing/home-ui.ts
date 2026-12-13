@@ -22,6 +22,7 @@ type ProblemItem = {
 type ProblemContent = {
   backdropAlt: string;
   conclusion: string;
+  ctaLabel: string;
   kicker: string;
   listAriaLabel: string;
   photoAlt: string;

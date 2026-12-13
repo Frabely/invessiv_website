@@ -24,8 +24,12 @@
   }
 }
 
+/*
+ * The service panel above ends with its own bottom padding (see service-panel.module.css),
+ * so it is taken off here to keep the visible gap equal to the other sections.
+ */
 .section.section {
-  margin-top: calc(var(--section-space) + clamp(5rem, 7vw, 8rem));
+  margin-top: calc(var(--section-space) - clamp(2.1rem, 4vw, 3.9rem));
 }
 
 .headerCopy {

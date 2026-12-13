@@ -3,6 +3,12 @@
 import Image from "next/image";
 import { useRef } from "react";
 
+import { AnalyticsCtaId } from "@/common/constants/analytics/analytics-cta-id";
+import { AnalyticsEventName } from "@/common/constants/analytics/analytics-event-name";
+import { AnalyticsTarget } from "@/common/constants/analytics/analytics-target";
+import { analyticsAttributes } from "@/common/patterns/analytics/analytics-properties";
+import { SECTION_HREFS } from "@/config/navigation/home";
+import { PrimaryCtaLink } from "@invessiv/ui";
 import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import { useStaggeredSectionReveal } from "@/hooks/marketing/use-staggered-section-reveal";
 import type { ProblemIconKey } from "@/i18n/dictionaries/marketing/home-ui";
@@ -15,6 +21,7 @@ import styles from "./problem-section.module.css";
 type ProblemSectionContent = {
   backdropAlt: string;
   conclusion: string;
+  ctaLabel: string;
   kicker: string;
   listAriaLabel: string;
   photoAlt: string;
@@ -114,8 +121,20 @@ export function ProblemSection({ content, id }: ProblemSectionProps) {
         </div>
 
         <footer className={styles.verdict} data-reveal-item="true">
-          <p className={styles.conclusion}>{content.conclusion}</p>
-          <p className={styles.resolution}>{content.resolution}</p>
+          <div className={styles.verdictText}>
+            <p className={styles.conclusion}>{content.conclusion}</p>
+            <p className={styles.resolution}>{content.resolution}</p>
+          </div>
+          <PrimaryCtaLink
+            className={styles.verdictCta}
+            href={SECTION_HREFS.contact}
+            {...analyticsAttributes(AnalyticsEventName.CtaClicked, {
+              cta: AnalyticsCtaId.HomeProblemPrimary,
+              target: AnalyticsTarget.ContactForm,
+            })}
+          >
+            {content.ctaLabel}
+          </PrimaryCtaLink>
         </footer>
       </div>
     </section>

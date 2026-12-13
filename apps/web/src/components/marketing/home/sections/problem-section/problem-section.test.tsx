@@ -40,6 +40,13 @@ describe("ProblemSection", () => {
     expect(screen.getByText(content.resolution)).toBeTruthy();
   });
 
+  it("bridges to the contact form with the primary call to action", () => {
+    render(<ProblemSection content={content} id="problem" />);
+
+    const cta = screen.getByRole("link", { name: content.ctaLabel });
+    expect(cta.getAttribute("href")).toBe("#contact");
+  });
+
   it("keeps the ambient photo out of the accessibility tree", () => {
     render(<ProblemSection content={content} id="problem" />);
 

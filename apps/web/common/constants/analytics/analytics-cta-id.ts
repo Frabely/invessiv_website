@@ -2,6 +2,7 @@ export const AnalyticsCtaId = {
   HeaderPrimary: "header_primary",
   HomeHeroPrimary: "home_hero_primary",
   HomeHeroSecondary: "home_hero_secondary",
+  HomeProblemPrimary: "home_problem_primary",
   HomeUspReply: "home_usp_reply",
   HomeServicesSelect: "home_services_select",
   HomeServicesDetails: "home_services_details",
