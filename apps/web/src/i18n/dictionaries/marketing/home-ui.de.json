@@ -1,7 +1,7 @@
 {
-  "heroPrimaryCta": "Kostenloses Erstgespräch anfragen",
+  "heroPrimaryCta": "Kostenlose Startseite besprechen",
   "heroSecondaryCta": "Leistungen ansehen",
-  "heroDescription": "Ich bin Moritz Hecht. Ich gestalte Websites für Anwälte, Steuerberater, Notare und kleine Dienstleister, die für Unternehmen arbeiten.",
+  "heroDescription": "Ich bin Moritz Hecht. Ich gestalte Websites für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Besucher verstehen sofort, wobei du hilfst, und fragen gezielt an.",
   "heroTag": "WEBDESIGN AUS CHEMNITZ",
   "heroTrustChips": [
     {
@@ -9,8 +9,8 @@
       "label": "Direkter Ansprechpartner"
     },
     {
-      "iconKey": "softwareBackground",
-      "label": "Softwareentwicklungs-Background"
+      "iconKey": "free",
+      "label": "Kostenloser Startseitenentwurf"
     }
   ],
   "heroVisualAriaLabel": "Moritz Hecht, persönlicher Ansprechpartner für Webdesign aus Chemnitz",
@@ -21,41 +21,33 @@
   "problemContent": {
     "backdropAlt": "Ein Mann telefoniert an einem Bach im herbstlichen Park.",
     "kicker": "KOMMT DIR DAS BEKANNT VOR?",
-    "title": "Hast du mindestens eines dieser Probleme?",
+    "title": "Welchen Eindruck hinterlässt deine Website?",
     "listAriaLabel": "Häufige Probleme mit der eigenen Webseite",
     "photoAlt": "Selbstständiger sitzt mit Telefon am Ohr vor dem Laptop und blickt angestrengt auf seine Webseite",
     "problems": [
       {
         "iconKey": "outdated",
-        "label": "Deine Website zeigt längst nicht mehr, was du heute anbietest."
-      },
-      {
-        "iconKey": "mobile",
-        "label": "Auf dem Handy musst du zoomen und schieben."
+        "label": "Deine Website wirkt veraltet, obwohl sich dein Angebot weiterentwickelt hat."
       },
       {
         "iconKey": "unclear",
-        "label": "Was du genau anbietest, muss man sich zusammensuchen."
+        "label": "Besucher müssen lange suchen, bis sie deine Leistungen verstehen."
       },
       {
         "iconKey": "trust",
-        "label": "Nichts auf der Seite belegt, dass du lieferst."
+        "label": "Wer dich empfohlen bekommt, erfährt kaum etwas über dich und dein Team."
       },
       {
         "iconKey": "inquiries",
-        "label": "Besucher kommen, Anfragen bleiben aus."
-      },
-      {
-        "iconKey": "contact",
-        "label": "Beim letzten Dienstleister kam wochenlang keine Antwort."
+        "label": "Du bekommst viele Anfragen zu Themen, die du gar nicht anbietest."
       }
     ],
-    "conclusion": "Dann arbeitet deine Webseite vermutlich gerade gegen dich.",
-    "resolution": "Das kann ich für dich lösen!"
+    "conclusion": "Wer dich online findet, möchte wissen, ob du bei seinem Anliegen helfen kannst.",
+    "resolution": "Klare Antworten schaffen Vertrauen und bringen passende Anfragen."
   },
   "uspContent": {
     "backdropAlt": "Ein Mann sitzt auf einem Felsen und blickt über das Tal.",
-    "title": "Warum sollte ich ausgerechnet mit dir arbeiten?",
+    "title": "Woher weiß ich, ob dein Design zu mir passt?",
     "chatAriaLabel": "Chatverlauf zwischen einem Kunden und Moritz",
     "authorLabels": {
       "owner": "Moritz",
@@ -63,34 +55,34 @@
     },
     "introMessage": {
       "author": "visitor",
-      "text": "Okay Moritz, da erkenne ich mich wieder. Genau diese Probleme habe ich. Mir stellt sich nur die Frage:"
+      "text": "Moritz, ich habe mir deine Projekte angesehen. Mich interessiert vor allem eins."
     },
     "messages": [
       {
         "author": "owner",
-        "highlights": ["Webdesign mit echter Softwareentwicklung"],
-        "text": "Absolut berechtigte Frage. Ich verbinde Webdesign mit echter Softwareentwicklung. Deshalb schaue ich nicht nur darauf, wie deine Website aussieht, sondern auch darauf, dass sie technisch sauber umgesetzt ist."
+        "highlights": ["kostenlos einen ersten Entwurf für deine Startseite"],
+        "text": "Was soll deine Website vermitteln? Das klären wir gemeinsam. Ich zeige dir kostenlos einen ersten Entwurf für deine Startseite. Dann entscheidest du, ob wir zusammenarbeiten."
       },
       {
         "author": "visitor",
-        "text": "Und was bringt mir das konkret?"
+        "text": "Und wer setzt die Website um?"
       },
       {
         "author": "owner",
-        "highlights": ["Individuelles Design statt Baukasten"],
-        "text": "Individuelles Design statt Baukasten. Fotos aus deinem Alltag und Beispiele aus echten Projekten schaffen Vertrauen. Kurze Ladezeiten helfen dir, Besucher von der Suche bis zur Anfrage zu bringen. Die Website kann mit deinem Unternehmen wachsen."
+        "highlights": ["Ich gestalte und entwickle deine Website selbst"],
+        "text": "Ich gestalte und entwickle deine Website selbst. Wenn du später ein weiteres Rechtsgebiet vorstellen oder eine Terminbuchung einbinden möchtest, kann ich deine Website entsprechend erweitern."
       },
       {
         "author": "visitor",
-        "text": "Und wie läuft die Zusammenarbeit?"
+        "text": "Wen erreiche ich, wenn später etwas geändert werden muss?"
       },
       {
         "author": "owner",
         "highlights": ["direkt mit mir"],
-        "text": "Du arbeitest direkt mit mir. Ohne Projektmanager und ohne Weitergabe durchs Team. Ich antworte dir in der Regel innerhalb von 24 Stunden und bleibe auch nach dem Launch dein Ansprechpartner."
+        "text": "Auch nach dem Launch sprichst du direkt mit mir. Ich antworte dir in der Regel innerhalb von 24 Stunden."
       }
     ],
-    "replyCtaLabel": "Klingt gut, lass uns loslegen."
+    "replyCtaLabel": "Kostenlose Startseite besprechen"
   },
   "servicesFitLabel": "Ideal für",
   "servicesMoreItemsPluralLabel": "weitere Punkte",
@@ -131,7 +123,7 @@
     ]
   },
   "servicesCompactWebsiteCard": {
-    "description": "Ich gestalte Websites für Kanzleien und kleine B2B-Dienstleister. Eigene Seiten für Leistungen, Team und Kontakt machen es Besuchern leicht, Anfragen zu stellen. Beim Gespräch klären wir, ob wir deine erste Website bauen oder eine bestehende erneuern.",
+    "description": "Ein Auftritt mit wenigen, klar gegliederten Seiten, zum Beispiel für Kanzleien und kleine B2B-Dienstleister. Besucher sehen schnell, was du anbietest und wer dahintersteht.",
     "included": [
       "Eigene Seiten für deine Leistungen, etwa für Rechtsgebiete, steuerliche Beratung oder notarielle Anliegen",
       "Einblicke in dein Unternehmen und dein Team",

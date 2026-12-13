@@ -3,15 +3,15 @@
   "processSteps": [
     {
       "step": "01",
-      "title": "Kostenloses Erstgespräch",
+      "title": "Kostenloses Erstgespräch per Video",
       "effort": "Aufwand: ca. 15 Min",
       "result": "Ergebnis: Du erzählst mir, was du vorhast und was es schon gibt. Ich gebe dir eine erste Einschätzung zu Aufwand und Kosten."
     },
     {
       "step": "02",
-      "title": "Vorschau & Entscheidung",
+      "title": "Kostenloser Entwurf & Entscheidung",
       "effort": "Aufwand: 60–90 Min",
-      "result": "Ergebnis: Ich zeige dir kostenlos, wie der erste Abschnitt deiner Startseite aussehen könnte. Danach entscheiden wir, ob wir zusammenarbeiten."
+      "result": "Ergebnis: Ich zeige dir kostenlos, wie deine Startseite aussehen könnte. Danach entscheiden wir, ob wir zusammenarbeiten."
     },
     {
       "step": "03",
@@ -38,5 +38,5 @@
       "result": "Ergebnis: Wir schauen gemeinsam ein letztes Mal über die Website. Danach geht sie online und ist für Besucher erreichbar."
     }
   ],
-  "processCtaLabel": "Kostenloses Erstgespräch anfragen"
+  "processCtaLabel": "Kostenlose Startseite besprechen"
 }

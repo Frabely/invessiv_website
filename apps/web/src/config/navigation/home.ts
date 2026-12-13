@@ -4,9 +4,9 @@ import { createLocalePathname } from "@/lib/navigation/locale-pathname";
 export const SECTION_IDS = [
   "hero",
   "problem",
-  "usp",
   "services",
   "references",
+  "usp",
   "process",
   "faq",
   "contact",
@@ -19,9 +19,9 @@ export type SectionHref = `#${SectionId}`;
 export const [
   HERO_SECTION_ID,
   PROBLEM_SECTION_ID,
-  USP_SECTION_ID,
   SERVICES_SECTION_ID,
   REFERENCES_SECTION_ID,
+  USP_SECTION_ID,
   PROCESS_SECTION_ID,
   FAQ_SECTION_ID,
   CONTACT_SECTION_ID,
@@ -61,9 +61,9 @@ export const getLocalizedSectionHref = (locale: Locale, sectionId: SectionId) =>
   createLocalePathname(getSectionHref(sectionId), locale);
 
 export const PRIMARY_NAVIGATION_SECTION_IDS = [
-  "usp",
   "services",
   "references",
+  "usp",
   "process",
 ] as const;
 

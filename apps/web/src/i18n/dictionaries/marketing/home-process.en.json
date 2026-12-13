@@ -3,15 +3,15 @@
   "processSteps": [
     {
       "step": "01",
-      "title": "Free consultation",
+      "title": "Free video consultation",
       "effort": "Effort: about 15 min",
       "result": "Outcome: Tell me what you have in mind and what’s already in place. I’ll give you a rough idea of the work involved and what it might cost."
     },
     {
       "step": "02",
-      "title": "Preview & decision",
+      "title": "Free design preview & decision",
       "effort": "Effort: 60–90 min",
-      "result": "Outcome: I show you what the top of your homepage could look like, free of charge. Then we decide whether to work together."
+      "result": "Outcome: I show you what your homepage could look like, free of charge. Then we decide whether to work together."
     },
     {
       "step": "03",
@@ -38,5 +38,5 @@
       "result": "Outcome: We go through the website together one last time. Then it goes live and visitors can access it."
     }
   ],
-  "processCtaLabel": "Request a free consultation"
+  "processCtaLabel": "Discuss a free homepage draft"
 }

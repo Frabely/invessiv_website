@@ -1,7 +1,7 @@
 {
-  "heroPrimaryCta": "Request a free consultation",
+  "heroPrimaryCta": "Discuss a free homepage draft",
   "heroSecondaryCta": "Explore services",
-  "heroDescription": "I’m Moritz Hecht. I design websites for lawyers, tax advisers, notaries and small businesses that provide services to other businesses.",
+  "heroDescription": "I’m Moritz Hecht. I design websites for lawyers, tax advisers, notaries and small B2B service firms. Visitors see right away how you can help and get in touch with the right questions.",
   "heroTag": "WEB DESIGN FROM CHEMNITZ",
   "heroTrustChips": [
     {
@@ -9,8 +9,8 @@
       "label": "Direct point of contact"
     },
     {
-      "iconKey": "softwareBackground",
-      "label": "Software development background"
+      "iconKey": "free",
+      "label": "Free homepage preview"
     }
   ],
   "heroVisualAriaLabel": "Moritz Hecht, your personal web design contact in Chemnitz",
@@ -21,41 +21,33 @@
   "problemContent": {
     "backdropAlt": "A man takes a phone call by a stream in a park in autumn.",
     "kicker": "SOUND FAMILIAR?",
-    "title": "Do you have at least one of these problems?",
+    "title": "What impression does your website make?",
     "listAriaLabel": "Common problems business owners have with their own website",
     "photoAlt": "Business owner on the phone in front of a laptop, staring at his website with a tense expression",
     "problems": [
       {
         "iconKey": "outdated",
-        "label": "Your website no longer reflects what you offer today."
-      },
-      {
-        "iconKey": "mobile",
-        "label": "Visitors have to pinch and scroll to read anything."
+        "label": "Your services have evolved, but your website still looks dated."
       },
       {
         "iconKey": "unclear",
-        "label": "What you actually do takes effort to piece together."
+        "label": "Visitors have to dig to find out what you do."
       },
       {
         "iconKey": "trust",
-        "label": "Nothing on the page proves you deliver."
+        "label": "People who come through a referral learn little about you or your team."
       },
       {
         "iconKey": "inquiries",
-        "label": "Visitors arrive, inquiries don't."
-      },
-      {
-        "iconKey": "contact",
-        "label": "With the last provider, replies took weeks."
+        "label": "You spend time answering inquiries about services you don’t offer."
       }
     ],
-    "conclusion": "Then your website is probably working against you right now.",
-    "resolution": "I can solve that for you!"
+    "conclusion": "Visitors want to know whether you can help them with their specific needs.",
+    "resolution": "Clear answers build trust and bring you relevant inquiries."
   },
   "uspContent": {
     "backdropAlt": "A man sits on a rock overlooking the valley.",
-    "title": "Why should I work with you specifically?",
+    "title": "How do I know your design will suit my business?",
     "chatAriaLabel": "Chat between a client and Moritz",
     "authorLabels": {
       "owner": "Moritz",
@@ -63,34 +55,34 @@
     },
     "introMessage": {
       "author": "visitor",
-      "text": "Okay Moritz, I recognize myself in that. Those are exactly the problems I have. I just have one question:"
+      "text": "Moritz, I’ve looked through your projects. There’s one thing I’d like to know."
     },
     "messages": [
       {
         "author": "owner",
-        "highlights": ["web design with real software development"],
-        "text": "Absolutely fair question. I combine web design with real software development. So I look at more than how your website looks. I also make sure it is built properly under the hood."
+        "highlights": ["show you a free preview of your homepage"],
+        "text": "We talk about what your website should convey. I show you a free preview of your homepage before you decide whether to work with me."
       },
       {
         "author": "visitor",
-        "text": "And what does that mean for me in concrete terms?"
+        "text": "Who builds the website?"
       },
       {
         "author": "owner",
-        "highlights": ["Custom design instead of a site builder"],
-        "text": "Custom design instead of a site builder. Project examples build trust. Clear service pages help bring you relevant inquiries. Fast load times and room to grow with your business are part of the design."
+        "highlights": ["I design and build your website myself"],
+        "text": "I design and build your website myself. If you want to add another practice area or let clients book appointments online later, I can build that into your site."
       },
       {
         "author": "visitor",
-        "text": "And what is it like working together?"
+        "text": "Who do I contact if something needs changing later?"
       },
       {
         "author": "owner",
         "highlights": ["directly with me"],
-        "text": "You work directly with me. No project managers and no handoffs through a team. I usually get back to you within 24 hours and stay your point of contact after launch."
+        "text": "You still work directly with me after launch. I usually reply within 24 hours."
       }
     ],
-    "replyCtaLabel": "Sounds good, let's get started"
+    "replyCtaLabel": "Discuss a free homepage draft"
   },
   "servicesFitLabel": "Ideal for",
   "servicesMoreItemsPluralLabel": "more items",
@@ -131,7 +123,7 @@
     ]
   },
   "servicesCompactWebsiteCard": {
-    "description": "I design websites for professional practices and small B2B service firms, with dedicated pages for services, team and contact details. We’ll talk about whether you need your first website or a fresh start for an existing one.",
+    "description": "A website with a few clearly structured pages, for example for professional practices and small B2B service firms. Visitors quickly see what you offer and who is behind it.",
     "included": [
       "Dedicated pages for your services, such as legal practice areas, tax advice or notarial services",
       "An introduction to your business and team",

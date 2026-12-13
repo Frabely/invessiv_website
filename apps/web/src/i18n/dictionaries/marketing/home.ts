@@ -574,7 +574,7 @@ const HOME_SECTIONS = [
         eyebrow: "Kontakt",
         title: "Lass uns über dein Vorhaben sprechen.",
         intro:
-          "15 Minuten, kostenlos und unverbindlich. Danach weißt du, was deine Website braucht und was sie ungefähr kostet.",
+          "Im 15-minütigen Videocall klären wir deine Ziele und den Kostenrahmen. Bevor du zusagst, zeige ich dir kostenlos einen Entwurf für deine Startseite.",
         portrait: {
           imageAlt: "Porträt von Moritz Hecht",
         },
@@ -602,7 +602,7 @@ const HOME_SECTIONS = [
             "Zu viele Anfragen in kurzer Zeit. Bitte versuche es gleich noch einmal.",
           submitErrorGeneric:
             "Das hat gerade nicht geklappt. Bitte versuche es später erneut.",
-          callSubmitLabel: "Kostenloses Erstgespräch anfragen",
+          callSubmitLabel: "Termin buchen",
           callSubmittingLabel: "Terminauswahl wird geöffnet ...",
           callSubmitSuccess:
             "Die Terminauswahl öffnet sich mit deinen Angaben.",
@@ -620,7 +620,7 @@ const HOME_SECTIONS = [
         eyebrow: "Contact",
         title: "Let's talk about your project.",
         intro:
-          "15 minutes, free and without obligation. Afterwards you know what your website needs and roughly what it costs.",
+          "We’ll discuss your goals and estimated costs in a free 15-minute video call. You’ll see a free homepage preview before you commit.",
         portrait: {
           imageAlt: "Portrait of Moritz Hecht",
         },
@@ -648,7 +648,7 @@ const HOME_SECTIONS = [
             "Too many requests in a short time. Please try again in a moment.",
           submitErrorGeneric:
             "That did not work just now. Please try again later.",
-          callSubmitLabel: "Request a free intro call",
+          callSubmitLabel: "Book a call",
           callSubmittingLabel: "Opening the calendar ...",
           callSubmitSuccess: "The calendar is opening with your details.",
           emailQuestion: "Rather write instead?",

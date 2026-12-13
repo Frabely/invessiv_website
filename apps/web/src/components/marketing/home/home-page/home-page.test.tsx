@@ -89,9 +89,7 @@ describe("HomePage", () => {
         name: "Lass uns über dein Vorhaben sprechen.",
       }),
     ).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: /Kostenloses Erstgespräch anfragen/ }),
-    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Termin buchen" })).toBeTruthy();
     expect(
       screen.queryByRole("combobox", { name: /Passendes Angebot/ }),
     ).toBeNull();
@@ -114,10 +112,10 @@ describe("HomePage", () => {
 
     const hero = screen.getByRole("heading", { level: 1 });
     const problemHeading = screen.getByRole("heading", {
-      name: "Hast du mindestens eines dieser Probleme?",
+      name: "Welchen Eindruck hinterlässt deine Website?",
     });
     const uspHeading = screen.getByRole("heading", {
-      name: "Warum sollte ich ausgerechnet mit dir arbeiten?",
+      name: "Woher weiß ich, ob dein Design zu mir passt?",
     });
     const servicesHeading = screen.getByRole("heading", {
       name: "Was hast du mit deiner Website vor?",
@@ -131,15 +129,15 @@ describe("HomePage", () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      problemHeading.compareDocumentPosition(uspHeading) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      uspHeading.compareDocumentPosition(servicesHeading) &
+      problemHeading.compareDocumentPosition(servicesHeading) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
       servicesHeading.compareDocumentPosition(referencesHeading) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      referencesHeading.compareDocumentPosition(uspHeading) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });

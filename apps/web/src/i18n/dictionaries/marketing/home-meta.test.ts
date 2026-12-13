@@ -10,7 +10,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
     );
     expect(content.description).toBe(
-      "Moritz Hecht gestaltet Websites für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Persönliches Webdesign aus Chemnitz.",
+      "Webdesign aus Chemnitz für Anwälte, Steuerberater, Notare und B2B-Dienstleister. Bevor du zusagst, bekommst du einen kostenlosen Startseitenentwurf.",
     );
     expect(content.imageSupportingText).toBe(
       "Für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister.",
@@ -30,7 +30,7 @@ describe("home-meta", () => {
       "Invessiv | Moritz Hecht – Web Design from Chemnitz",
     );
     expect(content.description).toBe(
-      "Moritz Hecht designs websites for lawyers, tax advisers, notaries and small B2B service firms. Personal web design from Chemnitz.",
+      "Web design from Chemnitz for lawyers, tax advisers, notaries and small B2B service firms. See a free preview of your homepage before you commit.",
     );
     expect(content.imageSupportingText).toBe(
       "For lawyers, tax advisers, notaries and small B2B service firms.",

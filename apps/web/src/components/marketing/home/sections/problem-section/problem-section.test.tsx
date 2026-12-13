@@ -16,7 +16,9 @@ describe("ProblemSection", () => {
     render(<ProblemSection content={content} id="problem" />);
 
     const list = screen.getByRole("list", { name: content.listAriaLabel });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(6);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(4);
+    expect(list.querySelectorAll('[data-side="left"]')).toHaveLength(2);
+    expect(list.querySelectorAll('[data-side="right"]')).toHaveLength(2);
 
     for (const problem of content.problems) {
       expect(within(list).getByText(problem.label)).toBeTruthy();

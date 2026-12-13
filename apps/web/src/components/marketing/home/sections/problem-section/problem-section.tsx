@@ -11,8 +11,6 @@ import centerPhoto from "@/assets/home/unhappy-with-website.jpg";
 import { ProblemIcon } from "./problem-icon/problem-icon";
 import styles from "./problem-section.module.css";
 
-const LEFT_COLUMN_COUNT = 3;
-
 type ProblemSectionContent = {
   backdropAlt: string;
   conclusion: string;
@@ -80,7 +78,9 @@ export function ProblemSection({ content, id }: ProblemSectionProps) {
               <li
                 className={styles.problem}
                 data-reveal-item="true"
-                data-side={index < LEFT_COLUMN_COUNT ? "left" : "right"}
+                data-side={
+                  index < content.problems.length / 2 ? "left" : "right"
+                }
                 key={problem.iconKey}
               >
                 <span className={styles.iconWell}>

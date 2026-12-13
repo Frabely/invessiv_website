@@ -38,7 +38,7 @@ describe("HeroSection", () => {
       <HeroSection
         description="Ich entwickle klar strukturierte Websites für KMU und Dienstleister in Chemnitz."
         fullscreenVisual
-        heroPrimaryCta="Kostenloses Erstgespräch anfragen"
+        heroPrimaryCta="Kostenlose Startseite besprechen"
         heroSecondaryCta="Leistungen ansehen"
         heroTag="WEBDESIGN AUS CHEMNITZ UND UMGEBUNG"
         heroTrustChips={[
@@ -74,7 +74,7 @@ describe("HeroSection", () => {
     );
     expect(
       screen
-        .getByRole("link", { name: "Kostenloses Erstgespräch anfragen" })
+        .getByRole("link", { name: "Kostenlose Startseite besprechen" })
         .getAttribute("href"),
     ).toBe("#contact");
     const secondaryLink = screen.getByRole("link", {

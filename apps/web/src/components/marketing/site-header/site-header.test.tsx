@@ -81,7 +81,7 @@ describe("SiteHeader", () => {
     expect(screen.getAllByText("Warum mit mir").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Leistungsmodelle").length).toBeGreaterThan(0);
     expect(
-      screen.getAllByText("Kostenloses Erstgespräch anfragen").length,
+      screen.getAllByText("Kostenlose Startseite besprechen").length,
     ).toBeGreaterThan(0);
     expect(screen.getByTestId("reading-progress")).toBeTruthy();
   });
@@ -296,7 +296,7 @@ describe("SiteHeader", () => {
   });
 
   describe("mobile menu", () => {
-    const ctaLabel = "Kostenloses Erstgespräch anfragen";
+    const ctaLabel = "Kostenlose Startseite besprechen";
 
     const renderWithOpenMobileMenu = () => {
       mockUseLanguage.mockReturnValue({
