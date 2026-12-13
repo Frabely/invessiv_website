@@ -156,6 +156,9 @@
     var(--color-cta)
   );
   transform: scaleY(0);
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 200ms ease;
 }
 
 .list[data-variant="prominent"] .tab[aria-selected="true"] {
@@ -211,6 +214,20 @@
 
   .list[data-variant="prominent"] .sublabel {
     font-size: var(--font-size-ui-sm);
+  }
+}
+
+/* Hovering another answer previews the active state in the action colour: lighter tint, faded bar. */
+@media (min-width: 760px) and (hover: hover) {
+  .list[data-variant="prominent"]
+    .tab:not([aria-selected="true"]):hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-cta) 5%, var(--color-surface-1));
+  }
+
+  .list[data-variant="prominent"]
+    .tab:not([aria-selected="true"]):hover:not(:disabled)::after {
+    opacity: 0.45;
+    transform: scaleX(1);
   }
 }
 

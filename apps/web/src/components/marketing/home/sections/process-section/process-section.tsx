@@ -84,6 +84,12 @@ export function ProcessSection({
 
   return (
     <section className={styles.section} data-process-section="true" id={id}>
+      <StickyPhotoBackdrop
+        alt={backdropAlt}
+        className={styles.backdrop}
+        src={backdropPhoto}
+      />
+
       <header className={styles.header}>
         {kicker ? <EyebrowPill>{kicker}</EyebrowPill> : null}
         <h2 className={styles.title}>{title}</h2>
@@ -93,11 +99,6 @@ export function ProcessSection({
         className={`${styles.layout} ${styles.layoutHasJourneyCtaGate}`}
         ref={layoutRef}
       >
-        <StickyPhotoBackdrop
-          alt={backdropAlt}
-          className={styles.backdrop}
-          src={backdropPhoto}
-        />
         <svg aria-hidden="true" className={styles.journeySvg} focusable="false">
           <defs>
             <linearGradient

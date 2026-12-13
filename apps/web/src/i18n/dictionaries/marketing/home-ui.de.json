@@ -19,7 +19,8 @@
   "processBackdropAlt": "Zwei Männer schauen sich im Freien gemeinsam ein Smartphone an.",
   "processKicker": "PROZESS",
   "problemContent": {
-    "backdropAlt": "Ein Mann lehnt an einem Baum im Herbstpark und blickt auf sein Handy, vorn ein unscharfes Herbstblatt.",
+    "backdropAlt": "Moritz lehnt an einem Baum im Herbstpark und blickt aufs Handy, vorn ein unscharfes Herbstblatt.",
+    "secondaryBackdropAlt": "Moritz telefoniert an einen Baum gelehnt, hinter ihm scheint die tief stehende Herbstsonne über den Park.",
     "kicker": "KOMMT DIR DAS BEKANNT VOR?",
     "title": "Welchen Eindruck hinterlässt deine Website?",
     "listAriaLabel": "Häufige Probleme mit der eigenen Webseite",
@@ -46,7 +47,7 @@
     "resolution": "Klare Antworten schaffen Vertrauen und bringen passende Anfragen."
   },
   "uspContent": {
-    "backdropAlt": "Ein Mann sitzt auf einem Felsen und blickt über das Tal.",
+    "backdropAlt": "Moritz sitzt auf einem Felsen und blickt über das Tal.",
     "title": "Woher weiß ich, ob dein Design zu mir passt?",
     "chatAriaLabel": "Chatverlauf zwischen einem Kunden und Moritz",
     "authorLabels": {
@@ -84,7 +85,7 @@
     ],
     "replyCtaLabel": "Kostenlose Startseite besprechen"
   },
-  "servicesBackdropAlt": "Ein Mann telefoniert an einem Bach im herbstlichen Park.",
+  "servicesBackdropAlt": "Moritz telefoniert an einem Bach im herbstlichen Park.",
   "servicesFitLabel": "Ideal für",
   "servicesMoreItemsPluralLabel": "weitere Punkte",
   "servicesMoreItemsSingularLabel": "weiterer Punkt",

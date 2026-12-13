@@ -8,7 +8,9 @@
   min-height: 100svh;
 }
 
+/* No bottom fade: the process photo fades in on top of this one (see process-section). */
 .backdrop {
+  --sticky-backdrop-fade-bottom: 0px;
   --sticky-backdrop-overlay: 72%;
   --sticky-backdrop-position: 50% 32%;
 }

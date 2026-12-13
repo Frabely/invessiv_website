@@ -102,7 +102,7 @@ const ctaLabel = "Kostenloses Erstgespräch anfragen";
 function renderSection() {
   return render(
     <ServicesSection
-      backdropAlt="Ein Mann telefoniert an einem Bach im herbstlichen Park."
+      backdropAlt="Moritz telefoniert an einem Bach im herbstlichen Park."
       deliveryLabel="Zeitrahmen"
       detailPageCtaLabel="Ablauf & Kosten ansehen"
       id="services"

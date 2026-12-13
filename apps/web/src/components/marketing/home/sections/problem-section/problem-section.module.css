@@ -41,6 +41,11 @@
   object-position: 50% 30%;
 }
 
+/* Phones show a single photo; the second one only joins once both columns exist. */
+.ambientStart {
+  display: none;
+}
+
 .inner {
   position: relative;
   z-index: 1;
@@ -53,9 +58,8 @@
 
 .header {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: 1rem;
-  text-align: center;
 }
 
 .kicker {
@@ -164,12 +168,10 @@
 /* Desktop composition */
 
 @media (min-width: 900px) {
-  /* Portrait photo sits beside the centre photo so the person stays visible. */
+  /* Portrait photos flank the centre photo so both people stay visible. */
   .ambient {
     inset-block-start: 0;
     inset-block-end: auto;
-    inset-inline-start: auto;
-    inset-inline-end: -6vw;
     width: clamp(440px, 40vw, 640px);
     aspect-ratio: 3 / 4;
     transform: none;
@@ -185,6 +187,18 @@
       #000 36%,
       transparent 92%
     );
+  }
+
+  /* Flush with the section edge: the section clips overflow, which would cut the mask falloff. */
+  .ambientStart {
+    display: block;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+
+  .ambientEnd {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
   }
 
   .ambientImage {

@@ -1,6 +1,11 @@
 /* Defaults carry zero specificity so a caller class always overrides them. */
 :where(.backdrop) {
   --sticky-backdrop-fade: clamp(9rem, 20vw, 18rem);
+  --sticky-backdrop-fade-top: var(--sticky-backdrop-fade);
+  --sticky-backdrop-fade-bottom: var(--sticky-backdrop-fade);
+  /* Bleed lets the photo reach past its section, e.g. to cross-fade into the previous one. */
+  --sticky-backdrop-bleed-top: 0px;
+  --sticky-backdrop-bleed-bottom: 0px;
   --sticky-backdrop-overlay: 72%;
   --sticky-backdrop-position: 50% 50%;
 }
@@ -10,22 +15,22 @@
   --sticky-backdrop-mask: linear-gradient(
     180deg,
     transparent 0%,
-    rgb(0 0 0 / 0.06) calc(var(--sticky-backdrop-fade) * 0.2),
-    rgb(0 0 0 / 0.22) calc(var(--sticky-backdrop-fade) * 0.4),
-    rgb(0 0 0 / 0.5) calc(var(--sticky-backdrop-fade) * 0.6),
-    rgb(0 0 0 / 0.8) calc(var(--sticky-backdrop-fade) * 0.8),
-    #000 var(--sticky-backdrop-fade),
-    #000 calc(100% - var(--sticky-backdrop-fade)),
-    rgb(0 0 0 / 0.8) calc(100% - var(--sticky-backdrop-fade) * 0.8),
-    rgb(0 0 0 / 0.5) calc(100% - var(--sticky-backdrop-fade) * 0.6),
-    rgb(0 0 0 / 0.22) calc(100% - var(--sticky-backdrop-fade) * 0.4),
-    rgb(0 0 0 / 0.06) calc(100% - var(--sticky-backdrop-fade) * 0.2),
+    rgb(0 0 0 / 0.06) calc(var(--sticky-backdrop-fade-top) * 0.2),
+    rgb(0 0 0 / 0.22) calc(var(--sticky-backdrop-fade-top) * 0.4),
+    rgb(0 0 0 / 0.5) calc(var(--sticky-backdrop-fade-top) * 0.6),
+    rgb(0 0 0 / 0.8) calc(var(--sticky-backdrop-fade-top) * 0.8),
+    #000 var(--sticky-backdrop-fade-top),
+    #000 calc(100% - var(--sticky-backdrop-fade-bottom)),
+    rgb(0 0 0 / 0.8) calc(100% - var(--sticky-backdrop-fade-bottom) * 0.8),
+    rgb(0 0 0 / 0.5) calc(100% - var(--sticky-backdrop-fade-bottom) * 0.6),
+    rgb(0 0 0 / 0.22) calc(100% - var(--sticky-backdrop-fade-bottom) * 0.4),
+    rgb(0 0 0 / 0.06) calc(100% - var(--sticky-backdrop-fade-bottom) * 0.2),
     transparent 100%
   );
 
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: calc(var(--sticky-backdrop-bleed-top) * -1);
+  bottom: calc(var(--sticky-backdrop-bleed-bottom) * -1);
   left: calc(50% - 50vw);
   z-index: 0;
   width: 100vw;

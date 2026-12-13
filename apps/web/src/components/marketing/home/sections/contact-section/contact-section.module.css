@@ -9,11 +9,9 @@
 
 .head {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: clamp(0.5rem, 0.8vw, 0.75rem);
-  margin-inline: auto;
   max-width: 46rem;
-  text-align: center;
 }
 
 .title {
@@ -34,7 +32,10 @@
   text-wrap: pretty;
 }
 
+/* The card spans the full content width here, so the portrait column can grow with it. */
 .formColumn {
+  --contact-form-max-width: none;
+  --contact-form-portrait-width: minmax(320px, 26rem);
   min-width: 0;
 }
 

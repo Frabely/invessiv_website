@@ -1,16 +1,45 @@
 .section {
+  /* The chat above already ends with a section-sized bottom padding, so no extra offset is needed. */
+  --process-section-offset: 0px;
+  --process-crossfade: clamp(9rem, 20vw, 18rem);
+
+  position: relative;
   display: grid;
   gap: clamp(1.1rem, 2vw, 1.6rem);
 }
 
 .section.section {
-  margin-top: calc(var(--section-space) + clamp(5rem, 7vw, 8rem));
+  margin-top: var(--process-section-offset);
+}
+
+.header,
+.layout {
+  z-index: 1;
 }
 
 .header {
+  position: relative;
   display: grid;
-  justify-items: center;
-  gap: clamp(0.9rem, 1.5vw, 1.2rem);
+  justify-items: start;
+  gap: clamp(0.5rem, 0.9vw, 0.75rem);
+}
+
+/*
+ * The heading sits on the photo, so a soft scrim keeps it legible without a visible box.
+ * It leans left to follow the left-aligned heading.
+ */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: -45% 20% -45% -10%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-bg) 72%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 40%, transparent) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .title {
@@ -19,7 +48,6 @@
   font-size: var(--font-size-section-headline);
   line-height: 1.08;
   letter-spacing: -0.04em;
-  text-align: center;
   text-wrap: balance;
 }
 
@@ -39,7 +67,16 @@
   --process-leader-y: var(--process-start-y);
 }
 
+/*
+ * The photo reaches up through the gap into the end of the chat section and fades in over the
+ * chat photo there, so the two pinned photos cross-fade instead of meeting with an empty band.
+ * The heading therefore always sits on the fully faded-in, darkened process photo.
+ */
 .backdrop {
+  --sticky-backdrop-bleed-top: calc(
+    var(--process-section-offset) + var(--process-crossfade)
+  );
+  --sticky-backdrop-fade-top: var(--process-crossfade);
   --sticky-backdrop-overlay: 82%;
   --sticky-backdrop-position: 46% 45%;
 }

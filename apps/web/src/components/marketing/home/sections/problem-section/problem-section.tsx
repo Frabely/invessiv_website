@@ -7,6 +7,7 @@ import { EyebrowPill } from "@/components/shared/eyebrow-pill/eyebrow-pill";
 import { useStaggeredSectionReveal } from "@/hooks/marketing/use-staggered-section-reveal";
 import type { ProblemIconKey } from "@/i18n/dictionaries/marketing/home-ui";
 import ambientPhoto from "@/assets/home/problem-leaf-background.jpg";
+import secondaryAmbientPhoto from "@/assets/home/problem-sunlight-background.jpg";
 import centerPhoto from "@/assets/home/unhappy-with-website.jpg";
 import { ProblemIcon } from "./problem-icon/problem-icon";
 import styles from "./problem-section.module.css";
@@ -19,6 +20,7 @@ type ProblemSectionContent = {
   photoAlt: string;
   problems: { iconKey: ProblemIconKey; label: string }[];
   resolution: string;
+  secondaryBackdropAlt: string;
   title: string;
 };
 
@@ -38,14 +40,32 @@ export function ProblemSection({ content, id }: ProblemSectionProps) {
       id={id}
       ref={sectionRef}
     >
-      <div aria-hidden="true" className={styles.ambient}>
+      <div
+        aria-hidden="true"
+        className={`${styles.ambient} ${styles.ambientStart}`}
+      >
+        <Image
+          alt={content.secondaryBackdropAlt}
+          className={styles.ambientImage}
+          fetchPriority="low"
+          fill
+          quality={50}
+          sizes="min(40vw, 640px)"
+          src={secondaryAmbientPhoto}
+        />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className={`${styles.ambient} ${styles.ambientEnd}`}
+      >
         <Image
           alt={content.backdropAlt}
           className={styles.ambientImage}
           fetchPriority="low"
           fill
           quality={50}
-          sizes="(width < 900px) min(118vw, 480px), min(80vw, 1260px)"
+          sizes="(width < 900px) min(118vw, 480px), min(40vw, 640px)"
           src={ambientPhoto}
         />
       </div>

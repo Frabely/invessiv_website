@@ -9,7 +9,7 @@
 .name {
   margin: 0;
   color: var(--color-text);
-  font-size: var(--font-size-body-md);
+  font-size: var(--contact-identity-name-size, var(--font-size-body-md));
   font-weight: 400;
   line-height: 1.4;
 }
@@ -18,7 +18,7 @@
   justify-self: start;
   margin: 0;
   color: color-mix(in srgb, var(--color-text) 62%, var(--color-text-muted) 38%);
-  font-size: var(--font-size-label-md);
+  font-size: var(--contact-identity-brand-size, var(--font-size-label-md));
   line-height: 1.4;
 }
 

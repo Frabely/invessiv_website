@@ -27,6 +27,7 @@ type ProblemContent = {
   photoAlt: string;
   problems: ProblemItem[];
   resolution: string;
+  secondaryBackdropAlt: string;
   title: string;
 };
 

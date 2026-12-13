@@ -24,7 +24,7 @@ export function ContactPortraitCard({
           className={styles.image}
           fill
           loading="lazy"
-          sizes="(width < 900px) 112px, (width < 1100px) 300px, 320px"
+          sizes="(width < 900px) 112px, (width < 1100px) 300px, 416px"
           src={portraitPhoto}
         />
       </div>
