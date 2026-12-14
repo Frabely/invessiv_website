@@ -17,6 +17,8 @@ import {
   resolveStoredColorTheme,
 } from "@invessiv/common/patterns/ui/color-theme";
 
+import { useIsBrowser } from "../../hooks/use-is-browser";
+
 type ThemeContextValue = {
   theme: ColorTheme;
   setTheme: (theme: ColorTheme) => void;
@@ -24,6 +26,7 @@ type ThemeContextValue = {
 };
 
 type ThemeSettings = {
+  syncCookie?: boolean;
   initialTheme: ColorTheme;
   storageKey: string;
   themeColors?: Record<ColorTheme, string>;
@@ -38,13 +41,14 @@ const SUPPORTED_THEMES = [...COLOR_THEME_VALUES];
 
 export function ThemeProvider({
   children,
+  syncCookie = true,
   initialTheme,
   storageKey,
   themeColors,
 }: ThemeProviderProps) {
   const settings = useMemo(
-    () => ({ initialTheme, storageKey, themeColors }),
-    [initialTheme, storageKey, themeColors],
+    () => ({ initialTheme, storageKey, themeColors, syncCookie }),
+    [initialTheme, storageKey, themeColors, syncCookie],
   );
 
   return (
@@ -65,6 +69,7 @@ export function ThemeProvider({
 }
 
 export function useTheme(): ThemeContextValue {
+  const isBrowser = useIsBrowser();
   const { resolvedTheme, setTheme } = useNextTheme();
   const settings = useContext(ThemeSettingsContext);
   if (!settings) {
@@ -79,7 +84,7 @@ export function useTheme(): ThemeContextValue {
     resolveStoredColorTheme(resolvedTheme) ??
     documentTheme ??
     settings.initialTheme;
-  const { storageKey, themeColors } = settings;
+  const { storageKey, themeColors, syncCookie } = settings;
 
   useEffect(() => {
     if (themeColors) {
@@ -87,11 +92,14 @@ export function useTheme(): ThemeContextValue {
         .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
         ?.setAttribute("content", themeColors[theme]);
     }
-    document.cookie = `${storageKey}=${theme}; Path=/; Max-Age=${COLOR_THEME_COOKIE_MAX_AGE_SECONDS}; SameSite=Lax`;
-  }, [storageKey, theme, themeColors]);
+    if (syncCookie) {
+      document.cookie = `${storageKey}=${theme}; Path=/; Max-Age=${COLOR_THEME_COOKIE_MAX_AGE_SECONDS}; SameSite=Lax`;
+    }
+  }, [storageKey, syncCookie, theme, themeColors]);
 
   return {
-    theme,
+    // Match static markup during hydration even when storage overrides the default.
+    theme: isBrowser ? theme : settings.initialTheme,
     setTheme,
     toggleTheme: () => {
       setTheme(getNextColorTheme(theme));

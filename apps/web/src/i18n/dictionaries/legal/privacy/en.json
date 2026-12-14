@@ -8,7 +8,7 @@
     "page": {
       "title": "Privacy Policy",
       "lead": "This Privacy Policy explains how personal data is processed in connection with this website and its available contact channels.",
-      "updatedAt": "Last updated: October 22, 2026.",
+      "updatedAt": "Last updated: December 14, 2026.",
       "breadcrumbAriaLabel": "Breadcrumb",
       "homeLabel": "Home",
       "tocLabel": "Contents"
@@ -48,7 +48,7 @@
       },
       "cookies": {
         "title": "8. Cookies and similar technologies",
-        "body": "I do not use tracking or marketing cookies. The website uses technically necessary storage mechanisms to provide the display and interaction settings you request. This includes localStorage to store the selected language, sessionStorage to temporarily restore scroll position during language changes, and a first-party cookie named invessiv-theme that stores your selected theme preference (dark or light) for up to 12 months. Where information is stored on or read from your device in this context, this is done for technically necessary purposes; the legal basis for subsequent processing of personal data is Art. 6 para. 1 lit. f GDPR."
+        "body": "I do not use tracking or marketing cookies. The website uses technically necessary storage mechanisms to provide the display and interaction settings you request. The website stores your choice of light or dark mode in localStorage under invessiv-theme. When you switch languages, the website temporarily saves your scroll position in sessionStorage. Where information is stored on or read from your device in this context, this is done for technically necessary purposes; the legal basis for subsequent processing of personal data is Art. 6 para. 1 lit. f GDPR."
       },
       "recipients": {
         "title": "9. Recipients and service providers",

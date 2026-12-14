@@ -25,6 +25,7 @@ export function AppProviders({
     <ThemeProvider
       initialTheme={initialTheme}
       storageKey={COLOR_THEME_STORAGE_KEY}
+      syncCookie={false}
       themeColors={BROWSER_THEME_COLOR}
     >
       <LanguageProvider initialLocale={initialLocale} pathname={pathname}>

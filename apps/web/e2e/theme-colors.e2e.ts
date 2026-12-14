@@ -1,4 +1,46 @@
 import { expect, test } from "@playwright/test";
+import { COLOR_THEME_STORAGE_KEY } from "@invessiv/common/constants/ui/color-theme-storage";
+
+test("stores theme changes locally without creating a theme cookie", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/de");
+  await page.getByRole("button", { name: "Zu Light wechseln" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Zu Dark wechseln" }),
+  ).toBeVisible();
+  expect(
+    (await context.cookies()).some(
+      ({ name }) => name === COLOR_THEME_STORAGE_KEY,
+    ),
+  ).toBe(false);
+});
+
+test("ignores an existing theme cookie without overwriting it", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.addCookies([
+    {
+      name: COLOR_THEME_STORAGE_KEY,
+      value: "light",
+      url: new URL("/", baseURL).href,
+    },
+  ]);
+  await page.goto("/de");
+  await page.getByRole("button", { name: "Zu Light wechseln" }).click();
+  await page.getByRole("button", { name: "Zu Dark wechseln" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(
+    (await context.cookies()).find(
+      ({ name }) => name === COLOR_THEME_STORAGE_KEY,
+    )?.value,
+  ).toBe("light");
+});
 
 const THEMES = [
   { name: "dark", green: "#8dc8a2" },

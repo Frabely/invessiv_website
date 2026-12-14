@@ -104,7 +104,7 @@ describe("PrivacyPage", () => {
       screen.getByRole("heading", { level: 1, name: "Datenschutzerklärung" }),
     ).toBeTruthy();
     expect(
-      screen.getByText("Zuletzt geändert: 22. Oktober 2026."),
+      screen.getByText("Zuletzt geändert: 14. Dezember 2026."),
     ).toBeTruthy();
     expect(screen.getByText("Invessiv")).toBeTruthy();
     expect(screen.getByText("Inhaber: Moritz Hecht")).toBeTruthy();

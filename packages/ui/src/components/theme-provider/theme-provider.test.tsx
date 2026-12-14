@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider, useTheme } from "@invessiv/ui";
@@ -32,6 +33,7 @@ function ThemeConsumer() {
 describe("ThemeProvider", () => {
   afterEach(() => {
     cleanup();
+    document.cookie = `${STORAGE_KEY}=; Path=/; Max-Age=0`;
     vi.clearAllMocks();
     document.head.innerHTML = "";
   });
@@ -41,6 +43,25 @@ describe("ThemeProvider", () => {
       resolvedTheme: "dark",
       setTheme: mockSetTheme,
     });
+  });
+
+  it("hydrates static markup before applying the stored theme", () => {
+    mockUseNextTheme.mockReturnValue({
+      resolvedTheme: "light",
+      setTheme: mockSetTheme,
+    });
+    const tree = (
+      <ThemeProvider initialTheme="dark" storageKey={STORAGE_KEY}>
+        <ThemeConsumer />
+      </ThemeProvider>
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(tree);
+    expect(container.textContent).toContain("dark");
+    const onRecoverableError = vi.fn();
+    render(tree, { container, hydrate: true, onRecoverableError });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(container.textContent).toContain("light");
   });
 
   it("renders the next-themes provider wrapper", () => {
@@ -81,6 +102,21 @@ describe("ThemeProvider", () => {
     );
 
     expect(screen.getByText("light")).toBeTruthy();
+    expect(document.cookie).toContain(`${STORAGE_KEY}=light`);
+  });
+
+  it("leaves an existing cookie untouched when cookie sync is disabled", () => {
+    document.cookie = `${STORAGE_KEY}=light; Path=/`;
+    render(
+      <ThemeProvider
+        initialTheme="dark"
+        storageKey={STORAGE_KEY}
+        syncCookie={false}
+      >
+        <ThemeConsumer />
+      </ThemeProvider>,
+    );
+    expect(screen.getByText("dark")).toBeTruthy();
     expect(document.cookie).toContain(`${STORAGE_KEY}=light`);
   });
 

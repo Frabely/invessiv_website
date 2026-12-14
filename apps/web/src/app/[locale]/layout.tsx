@@ -1,5 +1,4 @@
 import "../globals.css";
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
 import { BROWSER_THEME_COLOR } from "@invessiv/common/constants/ui/browser-theme-colors";
@@ -11,14 +10,7 @@ import { caveat, figtree, metrophobic } from "@/config/fonts";
 import { isSupportedLocale, type Locale } from "@/config/i18n";
 import { getSiteHeaderUiContent } from "@/i18n/dictionaries/marketing/site-header-ui";
 import { SITE_NAME, SITE_URL } from "@/lib/site-metadata";
-import {
-  COLOR_THEME_STORAGE_KEY,
-  DEFAULT_COLOR_THEME,
-} from "@invessiv/common/constants/ui/color-theme-storage";
-import { resolveStoredColorTheme } from "@invessiv/common/patterns/ui/color-theme";
-
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+import { DEFAULT_COLOR_THEME } from "@invessiv/common/constants/ui/color-theme-storage";
 
 const googleSiteVerification =
   process.env.GOOGLE_SITE_VERIFICATION ??
@@ -63,17 +55,9 @@ type LocaleLayoutProps = {
   params: Promise<{ locale: string }>;
 };
 
-async function getInitialTheme() {
-  const cookieStore = await cookies();
-  return (
-    resolveStoredColorTheme(cookieStore.get(COLOR_THEME_STORAGE_KEY)?.value) ??
-    DEFAULT_COLOR_THEME
-  );
-}
-
-export async function generateViewport(): Promise<Viewport> {
-  return { themeColor: BROWSER_THEME_COLOR[await getInitialTheme()] };
-}
+export const viewport: Viewport = {
+  themeColor: BROWSER_THEME_COLOR[DEFAULT_COLOR_THEME],
+};
 
 export default async function LocaleLayout({
   children,
@@ -85,7 +69,6 @@ export default async function LocaleLayout({
   }
 
   const activeLocale = locale as Locale;
-  const initialTheme = await getInitialTheme();
   const ui = getSiteHeaderUiContent(activeLocale);
 
   return (
@@ -98,7 +81,10 @@ export default async function LocaleLayout({
         <a className="skip-link" href={MAIN_CONTENT_HREF}>
           {ui.skipLinkLabel}
         </a>
-        <AppProviders initialLocale={activeLocale} initialTheme={initialTheme}>
+        <AppProviders
+          initialLocale={activeLocale}
+          initialTheme={DEFAULT_COLOR_THEME}
+        >
           {children}
         </AppProviders>
         <VercelAnalytics />

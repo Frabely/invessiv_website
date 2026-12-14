@@ -1,7 +1,10 @@
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 
+import { SUPPORTED_LOCALES } from "@/config/i18n";
 import { SITE_ROUTES } from "@/config/routes";
+import { createLocalePathname } from "@/lib/navigation/locale-pathname";
 import { config, handleLocaleLessRedirect } from "./proxy";
 
 function createRequest(path: string) {
@@ -28,26 +31,25 @@ describe("web proxy locale-less redirects", () => {
 
   it("covers every site route so a new page cannot stay unreachable without a locale", () => {
     for (const route of Object.values(SITE_ROUTES)) {
+      expect(unstable_doesMiddlewareMatch({ config, url: route })).toBe(true);
       expect(handleLocaleLessRedirect(createRequest(route))?.status).toBe(308);
     }
   });
 
-  it("leaves already localized paths untouched", () => {
-    expect(
-      handleLocaleLessRedirect(createRequest("/de/references")),
-    ).toBeNull();
-    expect(
-      handleLocaleLessRedirect(createRequest("/en/references")),
-    ).toBeNull();
+  it.each(SUPPORTED_LOCALES)("skips all routes for %s", (locale) => {
+    for (const route of Object.values(SITE_ROUTES)) {
+      const url = createLocalePathname(route, locale);
+      expect(unstable_doesMiddlewareMatch({ config, url }), url).toBe(false);
+      expect(handleLocaleLessRedirect(createRequest(url))).toBeNull();
+    }
   });
 
-  it("keeps the Next.js proxy matcher scoped to public app routes", () => {
-    expect(config.matcher).toEqual([
-      "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
-    ]);
-
-    const matcher = new RegExp(config.matcher[0]);
-    expect(matcher.test("/processcss")).toBe(true);
-    expect(matcher.test("/styles.css")).toBe(false);
+  it.each([
+    ["/processcss", true],
+    ["/details", true],
+    ["/styles.css", false],
+    ["/_next/static/chunk.js", false],
+  ] as const)("matches %s as expected", (url, expected) => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(expected);
   });
 });

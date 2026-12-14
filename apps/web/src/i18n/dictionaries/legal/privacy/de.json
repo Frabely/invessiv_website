@@ -8,7 +8,7 @@
     "page": {
       "title": "Datenschutzerklärung",
       "lead": "Diese Datenschutzerklärung informiert über die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser Webseite und den angebotenen Kontaktwegen.",
-      "updatedAt": "Zuletzt geändert: 22. Oktober 2026.",
+      "updatedAt": "Zuletzt geändert: 14. Dezember 2026.",
       "breadcrumbAriaLabel": "Breadcrumb",
       "homeLabel": "Start",
       "tocLabel": "Inhalt"
@@ -48,7 +48,7 @@
       },
       "cookies": {
         "title": "8. Cookies und ähnliche Technologien",
-        "body": "Ich setze keine Tracking- oder Marketing-Cookies ein. Die Webseite nutzt technisch erforderliche Speichermechanismen, um die von dir gewünschte Darstellung und Bedienung bereitzustellen. Dazu gehören localStorage zur Speicherung der gewählten Sprache, sessionStorage zur temporären Wiederherstellung der Scroll-Position bei Sprachwechseln sowie ein First-Party-Cookie mit dem Namen invessiv-theme, das die von dir gewählte Theme-Präferenz (Dark oder Light) für bis zu 12 Monate speichert. Soweit hierbei Informationen auf deinem Endgerät gespeichert oder ausgelesen werden, geschieht dies für technisch erforderliche Zwecke; Rechtsgrundlage für die anschließende Verarbeitung personenbezogener Daten ist Art. 6 Abs. 1 lit. f DSGVO."
+        "body": "Ich setze keine Tracking- oder Marketing-Cookies ein. Die Webseite nutzt technisch erforderliche Speichermechanismen, um die von dir gewünschte Darstellung und Bedienung bereitzustellen. Die Webseite speichert deine Auswahl zwischen heller und dunkler Darstellung im localStorage unter invessiv-theme. Bei einem Sprachwechsel speichert die Webseite die Scrollposition vorübergehend im sessionStorage. Soweit hierbei Informationen auf deinem Endgerät gespeichert oder ausgelesen werden, geschieht dies für technisch erforderliche Zwecke; Rechtsgrundlage für die anschließende Verarbeitung personenbezogener Daten ist Art. 6 Abs. 1 lit. f DSGVO."
       },
       "recipients": {
         "title": "9. Empfänger und Dienstleister",
