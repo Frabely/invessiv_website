@@ -233,7 +233,7 @@ Plan: `apps/workspace/plans/crm/14-dateien/53-drop-zone-und-interne-ui.md`.
 - Die Liste lädt über `useCustomerFiles` (auf dem geteilten `usePagedFiles`) aus der API, nicht über die Page.
   Die ZIP-Auswahl läuft über das geteilte `useFileSelection`. Nach jeder Änderung ruft der Abschnitt
   `onChangedAction` auf; das Cockpit erhöht `filesRevision`, damit alle Dateiabschnitte neu laden.
-- Filter Projekt/Art/Herkunft leben in der URL (`CustomerFilesQueryParam`, `history.replaceState`); die Freitextsuche
+- Filter Projekt/Art/Herkunft leben in der URL (`CustomerFilesQueryParam`, geschrieben über `useUrlSearch`); die Freitextsuche
   bleibt außerhalb der URL.
 - Uploads laufen ausschließlich über `useUploadQueue` (`src/hooks/shared/`) mit einem `UploadQueueTransport`; Datei-
   auswahl ausschließlich über `FileDropZone` aus `@invessiv/ui`. Signierte URLs landen nie in State, der persistiert,
