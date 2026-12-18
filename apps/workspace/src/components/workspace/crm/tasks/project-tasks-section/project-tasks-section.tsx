@@ -38,6 +38,7 @@ type ProjectTasksSectionProps = {
    */
   hours?: TaskHoursContext;
   closedTasksState?: ProjectAreaState<boolean>;
+  trackStatusChangeAction?: (request: Promise<void>) => void;
   variant?: CollapsibleSectionVariant;
 };
 
@@ -56,6 +57,7 @@ export function ProjectTasksSection({
   today,
   hours,
   closedTasksState,
+  trackStatusChangeAction,
   variant,
 }: ProjectTasksSectionProps) {
   const statusChange = useTaskStatusChange(content);
@@ -81,7 +83,8 @@ export function ProjectTasksSection({
 
   function changeStatus(task: TaskDto, status: TaskStatus) {
     setJustDoneTaskId(status === TaskStatus.Done ? task.id : null);
-    statusChange.changeStatus(task, status);
+    const request = statusChange.changeStatus(task, status);
+    trackStatusChangeAction?.(request);
   }
 
   function bookTime(task: TaskDto) {

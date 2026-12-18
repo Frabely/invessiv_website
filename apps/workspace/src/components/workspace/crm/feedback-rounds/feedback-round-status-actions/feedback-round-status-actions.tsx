@@ -35,6 +35,7 @@ type FeedbackRoundStatusActionsProps = {
   processSteps: readonly string[];
   feedbackRoundPositions: readonly number[];
   onAnnounceAction: (message: string) => void;
+  trackStatusChangeAction?: (request: Promise<void>) => void;
   onHandOverNextAction: () => void;
 };
 
@@ -62,6 +63,7 @@ export function FeedbackRoundStatusActions({
   processSteps,
   feedbackRoundPositions,
   onAnnounceAction,
+  trackStatusChangeAction,
   onHandOverNextAction,
 }: FeedbackRoundStatusActionsProps) {
   const router = useRouter();
@@ -88,27 +90,34 @@ export function FeedbackRoundStatusActions({
     if (busy) return;
     setBusy(true);
     setError(null);
-    const result = await feedbackRoundsApiService.changeStatus(round.id, {
-      version: round.version,
-      to: FeedbackRoundStatus.InProgress,
-    });
-    setBusy(false);
-    if (result.ok) announce(result.value.status);
-    else
-      setError(
-        content.processingErrors[
-          result.code === ConcurrencyErrorCode.VersionConflict
-            ? FeedbackProcessingError.Changed
-            : feedbackProcessingError(result.code)
-        ],
-      );
-    router.refresh();
+    try {
+      const result = await feedbackRoundsApiService.changeStatus(round.id, {
+        version: round.version,
+        to: FeedbackRoundStatus.InProgress,
+      });
+      if (result.ok) announce(result.value.status);
+      else
+        setError(
+          content.processingErrors[
+            result.code === ConcurrencyErrorCode.VersionConflict
+              ? FeedbackProcessingError.Changed
+              : feedbackProcessingError(result.code)
+          ],
+        );
+    } catch {
+      setError(content.processingErrors[FeedbackProcessingError.Internal]);
+    } finally {
+      setBusy(false);
+      router.refresh();
+    }
   }
 
   function open(target: InternalFeedbackRoundTargetStatus) {
     setError(null);
-    if (target === FeedbackRoundStatus.InProgress) void start();
-    else setDialog(target);
+    if (target === FeedbackRoundStatus.InProgress) {
+      const request = start();
+      trackStatusChangeAction?.(request);
+    } else setDialog(target);
   }
 
   if (targets.length === 0 && dialog === null) return null;

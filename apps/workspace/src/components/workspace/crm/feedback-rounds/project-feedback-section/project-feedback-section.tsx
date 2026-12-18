@@ -37,6 +37,7 @@ type ProjectFeedbackSectionProps = {
   filesContent: CrmFilesDictionary;
   locale: Locale;
   viewModel: FeedbackRoundsViewModel;
+  trackStatusChangeAction?: (request: Promise<void>) => void;
   variant?: CollapsibleSectionVariant;
 };
 
@@ -74,6 +75,7 @@ export function ProjectFeedbackSection({
   filesContent,
   locale,
   viewModel,
+  trackStatusChangeAction,
   variant,
 }: ProjectFeedbackSectionProps) {
   const { overview, detail, projectId } = viewModel;
@@ -179,6 +181,7 @@ export function ProjectFeedbackSection({
           included={overview.quota.included}
           locale={locale}
           onAnnounceAction={setAnnouncement}
+          trackStatusChangeAction={trackStatusChangeAction}
           onHandOverNextAction={() => setDialogOpen(true)}
           round={detail}
           processSteps={viewModel.processSteps}

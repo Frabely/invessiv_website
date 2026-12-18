@@ -109,6 +109,7 @@ export function ProjectAreas({
 }: ProjectAreasProps) {
   const areas = content.projects.areas;
   const idPrefix = useId();
+  const [pendingChanges, setPendingChanges] = useState(0);
   const closedTasksState = useState(false);
   const fileFilterState = useState<CustomerFilesFilter>({
     projectId: project.id,
@@ -129,6 +130,13 @@ export function ProjectAreas({
   const hasNewFeedback = Boolean(
     feedback?.overview.rounds.some((round) => round.unread),
   );
+
+  // Different task rows can save concurrently. Keep the panel and its live region mounted.
+  function trackStatusChange(request: Promise<void>) {
+    setPendingChanges((count) => count + 1);
+    const release = () => setPendingChanges((count) => count - 1);
+    void request.then(release, release);
+  }
 
   function selectArea(area: CockpitProjectArea) {
     replace((params) => params.set(CustomerListQueryParam.ProjectArea, area));
@@ -187,6 +195,7 @@ export function ProjectAreas({
         if (tasks && projectTasks && tasksContent)
           panels[CockpitProjectArea.Tasks] = () => (
             <ProjectTasksSection
+              trackStatusChangeAction={trackStatusChange}
               closedTasksState={closedTasksState}
               canWrite={tasks.writableProjectIds.includes(project.id)}
               content={tasksContent}
@@ -216,6 +225,7 @@ export function ProjectAreas({
         if (feedback && feedbackContent && filesContent)
           panels[CockpitProjectArea.Feedback] = () => (
             <ProjectFeedbackSection
+              trackStatusChangeAction={trackStatusChange}
               content={feedbackContent}
               customerId={customerId}
               filesContent={filesContent}
@@ -293,6 +303,7 @@ export function ProjectAreas({
           <div className={styles.areas}>
             <TabList
               activeValue={active}
+              disabled={pendingChanges > 0}
               ariaLabel={formatMessage(areas.label, { project: project.title })}
               items={available.map((area) => ({
                 value: area,

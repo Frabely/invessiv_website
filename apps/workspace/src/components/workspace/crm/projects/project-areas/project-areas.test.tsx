@@ -20,6 +20,7 @@ import {
 } from "vitest";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { AssetKind } from "@invessiv/common/constants/files/asset-kind";
+import { FeedbackRoundErrorCode } from "@invessiv/common/constants/crm/errors/feedback-round-error-codes";
 import { TaskStatus } from "@invessiv/common/constants/crm/task-statuses";
 import { ProjectStatus } from "@invessiv/common/constants/crm/project-statuses";
 import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
@@ -27,6 +28,7 @@ import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-ro
 import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
 import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
+import { tasksApiService } from "@/client/crm/tasks-api-service";
 import { filesApiService } from "@/client/crm/files-api-service";
 import { feedbackRoundsApiService } from "@/client/crm/feedback-rounds-api-service";
 import {
@@ -47,6 +49,10 @@ import {
   feedbackRoundsViewModelFixture,
 } from "@/test/fixtures/crm/feedback-rounds-view-model-fixture";
 import { ProjectAreas } from "./project-areas";
+
+vi.mock("@/client/crm/tasks-api-service", () => ({
+  tasksApiService: { changeTaskStatus: vi.fn() },
+}));
 
 vi.mock("@/client/crm/files-api-service", () => ({
   filesApiService: {
@@ -150,7 +156,10 @@ function feedback(
   );
 }
 
-function renderAreas(feedbackViewModel: FeedbackRoundsViewModel = feedback()) {
+function renderAreas(
+  feedbackViewModel: FeedbackRoundsViewModel = feedback(),
+  taskModel = tasks,
+) {
   return render(
     <ProjectAreas
       content={content}
@@ -163,7 +172,7 @@ function renderAreas(feedbackViewModel: FeedbackRoundsViewModel = feedback()) {
       hoursContent={getCrmHoursDictionary("de")}
       locale="de"
       project={project}
-      tasks={tasks}
+      tasks={taskModel}
       tasksContent={getCrmTasksDictionary("de")}
     />,
   );
@@ -234,6 +243,81 @@ describe("ProjectAreas", () => {
       "aria-selected",
       "true",
     );
+  });
+
+  it("keeps the task area mounted until all status requests settle", async () => {
+    const first = Promise.withResolvers<void>();
+    const second = Promise.withResolvers<void>();
+    const change = vi.mocked(tasksApiService.changeTaskStatus);
+    change
+      .mockImplementationOnce(async () => {
+        await first.promise;
+        return {
+          ok: true,
+          task: taskFixture({ status: TaskStatus.InProgress }),
+        };
+      })
+      .mockImplementationOnce(async () => {
+        await second.promise;
+        throw new Error("Offline");
+      });
+    renderAreas(feedback(), {
+      ...tasks,
+      writableProjectIds: [website.id],
+      tasks: ["Alpha", "Beta"].map((title) =>
+        taskFixture({ id: title, title, projectId: website.id }),
+      ),
+    });
+    const target = screen.getByRole("tab", { name: /^Feedback/ });
+    for (const name of ["Alpha", "Beta"]) {
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: new RegExp("^Status von .*" + name),
+        }),
+      );
+      fireEvent.click(screen.getByRole("option", { name: "In Arbeit" }));
+    }
+    expect(target).toBeDisabled();
+    fireEvent.click(target);
+    expect(selectedTab()).toHaveAccessibleName(/^Aufgaben/);
+    first.resolve();
+    await screen.findByText(/Alpha.*in arbeit/);
+    expect(target).toBeDisabled();
+    second.resolve();
+    await screen.findByText(/Beta.*konnte nicht/);
+    expect(change).toHaveBeenCalledTimes(2);
+    expect(target).toBeEnabled();
+    fireEvent.click(target);
+    expect(selectedTab()).toBe(target);
+  });
+
+  it("keeps feedback mounted through a failed status change and then unlocks", async () => {
+    const response = Promise.withResolvers<void>();
+    const change = vi.mocked(feedbackRoundsApiService.changeStatus);
+    change.mockImplementationOnce(async () => {
+      await response.promise;
+      return { ok: false, code: FeedbackRoundErrorCode.Internal };
+    });
+    renderAreas(
+      feedback({
+        detail: feedbackRoundDetailFixture({ projectId: website.id }),
+      }),
+    );
+    const target = screen.getByRole("tab", { name: /^Aufgaben/ });
+    const start = screen.getByRole("button", { name: "Umsetzung starten" });
+    fireEvent.click(start);
+    expect(target).toBeDisabled();
+    fireEvent.click(target);
+    fireEvent.click(start);
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(selectedTab()).toHaveAccessibleName(/^Feedback/);
+    response.resolve();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      getCrmFeedbackRoundsDictionary("de").processingErrors.internal,
+    );
+    expect(target).toBeEnabled();
+    fireEvent.click(target);
+    expect(selectedTab()).toBe(target);
   });
 
   it("restores the project file filter after leaving the tab", async () => {
