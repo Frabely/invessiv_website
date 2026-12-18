@@ -85,7 +85,7 @@ export function FooterSection({
 
             <div className={styles.grid} role="list">
               {columns.map((column) => (
-                <section
+                <div
                   className={styles.column}
                   key={column.title}
                   role="listitem"
@@ -108,10 +108,10 @@ export function FooterSection({
                       </li>
                     ))}
                   </ul>
-                </section>
+                </div>
               ))}
 
-              <section className={styles.column} role="listitem">
+              <div className={styles.column} role="listitem">
                 <h3 className={styles.heading}>{copy.contactTitle}</h3>
                 <ContactIdentity
                   analyticsArea={AnalyticsArea.Footer}
@@ -119,7 +119,7 @@ export function FooterSection({
                   channels={CONTACT_CHANNEL_KEYS}
                   locale={locale}
                 />
-              </section>
+              </div>
             </div>
           </div>
 

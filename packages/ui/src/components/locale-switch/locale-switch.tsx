@@ -43,14 +43,18 @@ export function LocaleSwitch({
   const rootClassName = className
     ? `${styles.root} ${styles[variant]} ${className}`
     : `${styles.root} ${styles[variant]}`;
+  const localeCode = locale.toUpperCase();
 
   return (
     <details className={rootClassName} name={detailsGroup} ref={detailsRef}>
-      <summary aria-label={localeMenuLabel} className={styles.summary}>
+      <summary
+        aria-label={`${localeCode}, ${localeMenuLabel}`}
+        className={styles.summary}
+      >
         <span aria-hidden="true" className={styles.icon}>
           <ActionIcon icon={faGlobe} />
         </span>
-        <span className={styles.code}>{locale.toUpperCase()}</span>
+        <span className={styles.code}>{localeCode}</span>
       </summary>
       <div
         aria-label={localeSwitchLabel}
