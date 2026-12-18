@@ -1,7 +1,3 @@
-.actionButton {
-  gap: 0.45rem;
-}
-
 .list {
   display: grid;
   container-type: inline-size;

@@ -9,6 +9,7 @@ import { crmLineItemTemplatesPathFor } from "@/lib/auth/routes";
 import { listCockpitProjectsByCustomer } from "@/server/workspace/crm/query-handler/list-projects-by-customer.query-handler";
 import { buildProjectLineItemsViewModel } from "@/lib/workspace/crm/project-line-items-view-model";
 import { buildTasksViewModel } from "@/lib/workspace/crm/tasks-view-model";
+import { buildOpenFeedbackKpiViewModel } from "@/lib/workspace/crm/open-feedback-kpi-view-model";
 import { buildCredentialsViewModel } from "@/lib/workspace/crm/credentials-view-model";
 import { buildHoursViewModel } from "@/lib/workspace/crm/hours-view-model";
 import { listCredentialProjectsByCustomer } from "@/server/workspace/crm/query-handler/list-credential-projects-by-customer.query-handler";
@@ -82,6 +83,11 @@ export async function loadCustomerCockpit(options: {
     customerId: cockpitCustomer.id,
     projects: cockpitProjects,
   });
+  const openFeedbackViewModel = await buildOpenFeedbackKpiViewModel({
+    actor,
+    customerId: cockpitCustomer.id,
+    projects: cockpitProjects,
+  });
   const filesViewModel = await buildFilesViewModel({
     actor,
     customerId: cockpitCustomer.id,
@@ -135,6 +141,7 @@ export async function loadCustomerCockpit(options: {
     portalAccess,
     projectLineItemsViewModel,
     tasksViewModel,
+    openFeedbackViewModel,
     filesViewModel,
     credentialsViewModel,
     hoursViewModel,

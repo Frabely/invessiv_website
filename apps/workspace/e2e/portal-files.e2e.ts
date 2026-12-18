@@ -289,6 +289,9 @@ test.describe.serial("portal files", () => {
     const internalName = `internal-${suffix}.txt`;
     const customerName = `customer-${suffix}.txt`;
     await page.goto(`/de/crm?cockpit=${fixture.filesCustomer}`);
+    await page
+      .getByRole("button", { name: "Dateien & Links ausklappen", exact: true })
+      .click();
     await page.getByRole("button", { name: "Datei hochladen" }).click();
     const uploadDialog = page.getByRole("dialog", {
       name: "Dateien hochladen",

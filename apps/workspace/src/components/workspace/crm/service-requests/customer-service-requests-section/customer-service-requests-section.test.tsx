@@ -11,6 +11,7 @@ import {
   getCrmProjectLineItemsDictionary,
   getCrmServiceRequestsDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import { CustomerServiceRequestsSection } from "./customer-service-requests-section";
 
 const mocks = vi.hoisted(() => ({
@@ -235,5 +236,42 @@ describe("CustomerServiceRequestsSection", () => {
     );
     expect(screen.getByText(done.title)).toBeVisible();
     expect(screen.getByText(done.declineReason!)).toBeVisible();
+  });
+  it("opens the card for a linked request even when nothing is open", () => {
+    const done = serviceRequestFixture({
+      id: "done",
+      title: "Completed request",
+      status: ServiceRequestStatus.Declined,
+      declineReason: "Customer-visible reason",
+    });
+    const vm = serviceRequestsViewModelFixture({ requests: [done] });
+    render(
+      <CustomerServiceRequestsSection
+        viewModel={vm}
+        content={content}
+        lineItemsContent={lineItemsContent}
+        locale="en"
+        variant={CollapsibleSectionVariant.Card}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: content.section.expand }),
+    ).toHaveAttribute("aria-expanded", "false");
+    cleanup();
+
+    mocks.query = "serviceRequest=done";
+    render(
+      <CustomerServiceRequestsSection
+        viewModel={vm}
+        content={content}
+        lineItemsContent={lineItemsContent}
+        locale="en"
+        variant={CollapsibleSectionVariant.Card}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: content.section.collapse }),
+    ).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(done.title)).toBeVisible();
   });
 });

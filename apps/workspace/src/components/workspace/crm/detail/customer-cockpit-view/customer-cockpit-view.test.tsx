@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
 
 import "@testing-library/jest-dom/vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
@@ -12,7 +18,14 @@ import {
   getCrmHoursDictionary,
   getCrmFilesDictionary,
   getCrmMessagesDictionary,
+  getCrmPortalAccessDictionary,
+  getCrmProjectLineItemsDictionary,
+  getCrmServiceRequestsDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
+import {
+  serviceRequestFixture,
+  serviceRequestsViewModelFixture,
+} from "@/server/tests/support/service-request-fixtures";
 import {
   MessageSenderSide,
   MessageType,
@@ -24,6 +37,7 @@ import {
   customerDetailFixture,
   taskFixture,
 } from "@/server/tests/workspace/crm/support/crm-fixtures";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { CustomerCockpitView } from "./customer-cockpit-view";
 
 vi.mock("next/navigation", () => ({
@@ -46,6 +60,16 @@ const messagesApiMocks = vi.hoisted(() => ({
 }));
 vi.mock("@/client/crm/messages-api-service", () => ({
   messagesApiService: messagesApiMocks,
+}));
+
+vi.mock("@/client/crm/credentials-api-service", () => ({
+  credentialsApiService: {
+    list: vi.fn().mockReturnValue(new Promise(() => {})),
+    reveal: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    remove: vi.fn(),
+  },
 }));
 
 describe("CustomerCockpitView", () => {
@@ -190,7 +214,7 @@ describe("CustomerCockpitView", () => {
     ).toHaveAttribute("href", "/en/portal/customer-1");
   });
 
-  it("shows real key figures only with data and roadmap figures without numbers", () => {
+  it("shows real key figures only with data and leaves out open feedback without a readable project", () => {
     const customer = customerDetailFixture();
     const content = getCrmCockpitDictionary("en");
     const { rerender } = render(
@@ -207,7 +231,7 @@ describe("CustomerCockpitView", () => {
     expect(figures()).not.toHaveTextContent(content.kpis.openTasks);
     // Hours are real since Task 27: without a view model the figure does not exist at all.
     expect(figures()).not.toHaveTextContent(content.kpis.hoursLeft);
-    expect(figures()).toHaveTextContent(content.kpis.openFeedback);
+    expect(figures()).not.toHaveTextContent(content.kpis.openFeedback);
     expect(figures()).not.toHaveTextContent(/\d/);
 
     rerender(
@@ -233,6 +257,37 @@ describe("CustomerCockpitView", () => {
     expect(figures()).toHaveTextContent(
       content.kpis.overdueTasks.replace("{count}", "1"),
     );
+  });
+
+  it("shows open feedback with new rounds and links the next round", () => {
+    const content = getCrmCockpitDictionary("en");
+    render(
+      <CustomerCockpitView
+        viewerMemberId="member-1"
+        content={content}
+        customer={customerDetailFixture()}
+        locale="en"
+        openFeedback={{
+          openCount: 2,
+          unreadCount: 1,
+          next: { projectId: "project-1", roundId: "round-1" },
+        }}
+      />,
+    );
+
+    const figures = screen.getByRole("list", { name: content.kpis.label });
+    expect(figures).toHaveTextContent(content.kpis.openFeedback);
+    expect(figures).toHaveTextContent(
+      formatMessage(content.kpis.newFeedback, { count: "1" }),
+    );
+    const link = within(figures).getByRole("link", {
+      name: content.kpis.openNextRound,
+    });
+    const params = new URL(link.getAttribute("href")!, "https://workspace.test")
+      .searchParams;
+    expect(params.get("project")).toBe("project-1");
+    expect(params.get("feedbackRound")).toBe("round-1");
+    expect(params.get("area")).toBe("feedback");
   });
 
   it("hides hours, credentials and chat without access", () => {
@@ -463,8 +518,111 @@ describe("CustomerCockpitView", () => {
       })[0],
     );
     expect(await screen.findByRole("dialog")).toBeVisible();
+    // The access card stays collapsed; its dialog lives outside the collapsible body.
+    expect(
+      screen.getByRole("button", {
+        name: getCrmAccessDictionary("de").section.expandLabel,
+      }),
+    ).toHaveAttribute("aria-expanded", "false");
 
     rerender(<CustomerCockpitView {...props} customerOwnerHasAccess />);
     expect(screen.queryByText(content.ownerAccess.observation)).toBeNull();
+  });
+  it("orders the customer cards by use and keeps the rare ones collapsed", () => {
+    const customer = customerDetailFixture();
+    const content = getCrmCockpitDictionary("de");
+    const accessContent = getCrmAccessDictionary("de");
+    const credentialsContent = getCrmCredentialsDictionary("de");
+    const filesContent = getCrmFilesDictionary("de");
+    const hoursContent = getCrmHoursDictionary("de");
+    const portalAccessContent = getCrmPortalAccessDictionary("de");
+    const serviceRequestsContent = getCrmServiceRequestsDictionary("de");
+    const all = { customerWide: true, projectIds: [] };
+    filesApiMocks.listFiles.mockReturnValue(new Promise(() => {}));
+    render(
+      <CustomerCockpitView
+        accessContent={accessContent}
+        accessMembers={[]}
+        accessProjects={[]}
+        accessRoles={[]}
+        accessScopes={[]}
+        content={content}
+        credentials={{
+          projects: [],
+          read: all,
+          write: all,
+          reveal: all,
+          configured: true,
+        }}
+        credentialsContent={credentialsContent}
+        customer={customer}
+        files={{
+          projects: [],
+          read: all,
+          write: all,
+          remove: all,
+          members: [],
+        }}
+        filesContent={filesContent}
+        hours={{
+          canManage: false,
+          writableProjectIds: [],
+          bookedMinutesByTaskId: {},
+          today: "2026-10-08",
+          hours: {
+            balance: null,
+            projects: [],
+            purchases: [],
+            allocations: [],
+          },
+        }}
+        hoursContent={hoursContent}
+        locale="de"
+        permissionsContent={getSettingsPermissionsDictionary("de")}
+        portalAccess={{
+          customerId: customer.id,
+          customerVersion: 1,
+          previewConfirmedAt: null,
+          contacts: [],
+          roles: [],
+          invitations: [],
+          memberships: [],
+        }}
+        portalAccessContent={portalAccessContent}
+        rolesHref="/de/settings?tab=roles"
+        serviceRequestLineItemsContent={getCrmProjectLineItemsDictionary("de")}
+        serviceRequests={serviceRequestsViewModelFixture({
+          requests: [serviceRequestFixture({ customerId: customer.id })],
+        })}
+        serviceRequestsContent={serviceRequestsContent}
+        viewerMemberId="member-1"
+      />,
+    );
+
+    const headings = (group: HTMLElement) =>
+      within(group)
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent);
+    expect(
+      headings(
+        screen.getByRole("group", { name: content.groups.collaboration }),
+      ),
+    ).toEqual([
+      serviceRequestsContent.section.title,
+      filesContent.section.title,
+      hoursContent.section.title,
+    ]);
+    expect(
+      headings(
+        screen.getByRole("group", { name: content.groups.accessSecurity }),
+      ),
+    ).toEqual([
+      credentialsContent.section.title,
+      portalAccessContent.title,
+      accessContent.section.heading,
+    ]);
+    expect(
+      screen.getByRole("button", { name: hoursContent.section.expandLabel }),
+    ).toHaveAttribute("aria-expanded", "false");
   });
 });

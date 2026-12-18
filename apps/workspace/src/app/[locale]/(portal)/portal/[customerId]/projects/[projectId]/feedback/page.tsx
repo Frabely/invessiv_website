@@ -20,6 +20,7 @@ import { buildPortalHref } from "@/common/patterns/portal/build-portal-href";
 import { findPortalExtraRoundService } from "@/common/patterns/portal/find-portal-extra-round-service";
 import { portalFeedbackPageState } from "@/common/patterns/portal/portal-feedback-page-state";
 import { getPortalServices } from "@/server/portal/query-handler/get-portal-services.query-handler";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -78,7 +79,10 @@ export default async function PortalFeedbackPage({
               workspaceAreaPathFor(activeLocale, WorkspaceArea.Crm),
               reader.customerId,
               "",
-              { projectId: feedback.projectId },
+              {
+                projectId: feedback.projectId,
+                area: CockpitProjectArea.Feedback,
+              },
             )
           : null
       }

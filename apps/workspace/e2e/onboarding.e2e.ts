@@ -26,6 +26,7 @@ test.describe("onboarding writer", () => {
     const response = await page.goto(`/de/crm?cockpit=${customerId}`);
     expect(response?.status()).toBe(200);
     await page.getByRole("tab", { name: projectTitle, exact: true }).click();
+    await page.getByRole("tab", { name: "Onboarding", exact: true }).click();
 
     const start = page.getByRole("button", { name: "Onboarding starten" });
     const open = page.getByRole("link", { name: "Bogen öffnen" });

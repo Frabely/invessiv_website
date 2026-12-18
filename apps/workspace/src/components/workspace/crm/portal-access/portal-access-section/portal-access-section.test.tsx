@@ -6,6 +6,7 @@ import type { PortalAccessDto } from "@invessiv/common/contracts/crm/portal-acce
 import { getCrmPortalAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { getSettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
 import { PortalAccessSection } from "./portal-access-section";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock("../invite-portal-contact-dialog/invite-portal-contact-dialog", () => ({
@@ -134,5 +135,55 @@ describe("PortalAccessSection", () => {
 
     expect(screen.getByText("Einladung abgelaufen")).toBeInTheDocument();
     expect(screen.queryByText(/Einladung offen/)).not.toBeInTheDocument();
+  });
+
+  it("summarizes active and invited contacts in the collapsed head", () => {
+    const content = getCrmPortalAccessDictionary("de");
+    const membership = (id: string) => ({
+      id,
+      assignmentId: `assignment-${id}`,
+      version: 1,
+      roleIds: [],
+      activatedAt: "2026-09-24T12:00:00.000Z",
+      lastSeenAt: null,
+      emailNotificationsEnabled: true,
+    });
+    const view = render(
+      <PortalAccessSection
+        access={{
+          ...emptyAccess,
+          memberships: [membership("a"), membership("b")],
+          invitations: [
+            {
+              id: "invitation-c",
+              assignmentId: "assignment-c",
+              roleIds: [],
+              expiresAt: "2026-01-08T00:00:00.000Z",
+              expired: false,
+              createdAt: "2026-01-01T00:00:00.000Z",
+            },
+          ],
+        }}
+        content={content}
+        permissionsContent={getSettingsPermissionsDictionary("de")}
+        locale="de"
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        `${formatMessage(content.summary.active, { count: "2" })} · ${formatMessage(content.summary.invited, { count: "1" })}`,
+      ),
+    ).toBeVisible();
+
+    view.rerender(
+      <PortalAccessSection
+        access={emptyAccess}
+        content={content}
+        permissionsContent={getSettingsPermissionsDictionary("de")}
+        locale="de"
+      />,
+    );
+    expect(screen.getByText(content.summary.none)).toBeVisible();
   });
 });

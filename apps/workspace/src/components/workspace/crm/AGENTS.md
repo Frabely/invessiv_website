@@ -92,7 +92,8 @@ Plan: `apps/workspace/plans/crm/16-feedbackrunden/60-ui-uebergabe-und-kundenboge
 - Ohne `projects.write` fehlt „Runde übergeben“ vollständig, ebenso der Sperrgrund. Anhänge und ZIP nur mit
   `files.read`; Punkte selbst sind ohne Dateirecht lesbar.
 - Projektwahl und Runden-Detail sind URL-State (`project`, `feedbackRound`) über `useCockpitSelection`; Links entstehen
-  nur über `buildCustomerCockpitHref` mit `CockpitSelection`. Eine fremde Runden-ID öffnet nichts.
+  nur über `buildCustomerCockpitHref` mit `CockpitSelection`. Eine fremde Runden-ID öffnet nichts. Der Bereich (`area`)
+  gehört zur selben Selektion; ein Link mit Runde öffnet immer den Bereich Feedback.
 - Kundentext erscheint nur als Text (`FeedbackItemText`/`LinkedText`), Links in neuem Tab mit
   `rel="noopener noreferrer"`. Portal und CRM teilen `components/shared/feedback/**`.
 - Solange eine Runde läuft, ist „Aktueller Prozessschritt“ im Projekt-Editor gesperrt und nennt die Runde.
@@ -151,26 +152,45 @@ Plan: `apps/workspace/plans/crm/16-feedbackrunden/60-ui-uebergabe-und-kundenboge
 - Server-Komponenten übergeben Client-Komponenten nur serialisierbare Daten (keine Funktionen); Links entstehen im
   Client aus Basispfaden über die Patterns in `common/patterns/crm/`.
 
-## Cockpit-Layout (ab Task 50)
+## Cockpit-Layout (ab Task 50, neu geordnet in Ordner 33)
 
-Plan: `apps/workspace/plans/crm/12c-cockpit-dashboard/50-cockpit-dashboard-redesign.md`.
+Plan: `apps/workspace/plans/crm/33-cockpit-ux/README.md` (Grundlage: `12c-cockpit-dashboard/50-cockpit-dashboard-redesign.md`).
 
-- Das Cockpit ist ein Vollbild-Dashboard: Kopf (Meta-Zeile + Kennzahl-Chips), links der Projektbereich mit
-  Projekt-Tabs, rechts die Kundenspalte in Themengruppen, ganz rechts der Kundenchat-Dock.
-- **Jeder Abschnitt folgt demselben Kopf:** Titel · Anzahl · optionale Primäraktion · Toggle. Auf- und Zuklappen
-  läuft ausschließlich über `shared/section-collapse-toggle`; kein zweiter Toggle-Weg.
-- **Der Kopf bleibt immer sichtbar.** Primäraktionen funktionieren auch bei eingeklapptem Abschnitt.
-- **Unterdialoge liegen außerhalb des einklappbaren Körpers**, damit sie sich auch bei eingeklapptem Abschnitt
-  öffnen (auch über das Owner-Badge in der Meta-Zeile).
+- Das Cockpit ist ein Vollbild-Dashboard: Kopf (Meta-Zeile, Kennzahlen, „Portal ansehen“), links die Projektarbeit,
+  rechts die Kundenspalte aus Karten, ganz rechts der Kundenchat-Dock. Bereiche öffnen nie einen eigenen Dialog;
+  nur Aktionen öffnen ihre bestehenden Dialoge.
+- **Projektarbeit in Bereichs-Reitern:** Unter der Projektübersicht liegt eine zweite `TabList` in der Reihenfolge von
+  `COCKPIT_PROJECT_AREA_VALUES` (Aufgaben, Dateien, Feedback, Onboarding, Stunden, Leistungen). Es erscheinen nur
+  Bereiche, die der Aufrufer lesen darf; ohne Bereich gibt es keine Reiterleiste.
+- Der Bereich ist URL-State (`area`) und wird ausschließlich über `useUrlSearch` geschrieben. Welcher Bereich offen ist,
+  entscheidet nur `resolveCockpitProjectArea`. Links entstehen über `buildCustomerCockpitHref`: Eine Runde setzt den
+  Bereich Feedback, ein anderer Kunde und das Schließen entfernen ihn.
+- **Nur der aktive Bereich ist gemountet.** Was beim Anzeigen etwas auslöst (Lesestempel einer Feedbackrunde),
+  passiert so nur sichtbar. Die Panels der übrigen Reiter bleiben leer und `hidden` im DOM.
+- Bereichsabschnitte nutzen `CollapsibleSection` mit `variant="panel"`: kein Toggle, Titel nur für Screenreader,
+  Anzahl und Aktion im Kopf. Der Buchungsdialog aus `ProjectHoursCanvas` liegt außerhalb der Bereiche.
+- **Kundenspalte aus Karten** (`variant="card"`): eingeklappt, Kurzstatus im Kopf, Aktionen erst nach dem Aufklappen.
+  „Zusammenarbeit“: Leistungsanfragen, Dateien & Links, Stundenkontingent; „Zugänge & Sicherheit“: Zugangsdaten,
+  Portalzugang, Zugriff. Leistungsanfragen öffnen sich bei offenen oder angesteuerten Anfragen selbst.
+- **Unterdialoge liegen außerhalb des einklappbaren Körpers**, damit sie sich auch bei eingeklappter Karte öffnen
+  (auch über das Owner-Badge in der Meta-Zeile).
+- **CTA-Regel:** Köpfe von Abschnitten, Bereichen und Karten tragen nie eine Primäraktion, sondern
+  `SecondaryCtaButton`/`SecondaryCtaLink` mit `size={ButtonSize.Control}`; Anlegen mit `+` vor dem Text,
+  Seitenwechsel mit `→` hinter dem Text. Primär bleiben Ablaufschritte im Inhalt (Statusaktionen einer
+  Feedbackrunde), Dialog-Bestätigungen und „Projekt anlegen“ im leeren Zustand. Neben den Projekt-Reitern ist
+  „Projekt anlegen“ ein Icon-Button (`variant="quiet"`, `size="icon"`, `aria-label` und `title`).
+- **Kennzahlen zeigen nur echte Werte.** „Offenes Feedback“ zählt über `buildOpenFeedbackKpiViewModel` dieselben
+  Runden wie der Feedback-Eingang und verlinkt die erste davon; ohne lesbares Projekt fehlt die Kennzahl.
 - **Roadmap-Bereiche ohne Umsetzung** erscheinen nur über `shared/mock-section-card`: ohne Daten-Props, ohne
-  Aktion, immer mit „Bald verfügbar“-Badge. Wird ein Bereich echt gebaut, ersetzt er seine Mock-Karte an
-  derselben Stelle.
-- Mock-Kennzahlen zeigen „—“, nie eine erfundene Zahl. Der Chat-Dock zeigt ab Ordner 13a den echten Verlauf und
-  als Badge nur die echte Ungelesen-Zahl; ohne `chat.read` am Kunden wird er gar nicht gerendert.
+  Aktion, immer mit „Bald verfügbar“-Badge. Wird ein Bereich echt gebaut, ersetzt er seine Mock-Karte an derselben
+  Stelle.
+- Der Chat-Dock zeigt den echten Verlauf und als Badge nur die echte Ungelesen-Zahl; ohne `chat.read` am Kunden wird
+  er gar nicht gerendert.
 - Unter 768 px ist der Chat-Dock wie im Portal ein runder Button unten rechts (`chatSlot`, mindestens 1 rem plus
   `safe-area-inset-bottom` über dem Rand), das Panel öffnet sich darüber; der Inhalt lässt unten Platz dafür.
 - Der zugängliche Name eines Projekt-Tabs ist exakt der Projekttitel; der Status hängt über `aria-describedby`.
-- Offene und überfällige Aufgaben werden über `taskDueStateService.summarize` gezählt, nie in der Komponente.
+- Offene und überfällige Aufgaben werden über `taskDueStateService.summarize` gezählt, nie in der Komponente – auch
+  die Zahl am Reiter „Aufgaben“.
 
 ## Kundenchat (ab Task 25)
 
@@ -198,7 +218,7 @@ Plan: `apps/workspace/plans/crm/13a-kundenchat/25-chat-im-crm.md`.
 Plan: `apps/workspace/plans/crm/14-dateien/53-drop-zone-und-interne-ui.md`.
 
 - Komponenten liegen unter `files/`. Orchestrator ist `files/customer-files-section`; im Cockpit kundenweit, im
-  Projekt-Canvas mit `projectId` fest auf das Projekt (ohne Projektfilter und Projektspalte).
+  Bereich „Dateien“ eines Projekts mit `projectId` fest auf das Projekt (ohne Projektfilter und Projektspalte).
 - Der Bereich existiert nur, wenn die Page ein `FilesViewModel` übergibt (`buildFilesViewModel`, `canOn` je Scope).
   Schreib- und Löschaktionen erscheinen nur für Scopes in `write` bzw. `remove`; der Client schlägt über
   `filesScopeRights` nach und wertet nie selbst Rollen aus. Projektrechte öffnen nie kundenweite Einträge.
@@ -332,7 +352,7 @@ Plan: `apps/workspace/plans/crm/15-onboarding/65-bogen-anlegen-und-anpassen.md`.
 Plan: `apps/workspace/plans/crm/19-credentials/18-credentials-ui.md`.
 
 - Komponenten liegen unter `credentials/`; Orchestrator ist `credentials/customer-credentials-section` im Cockpit
-  direkt nach den Dateien. Der Bereich existiert nur, wenn die Page ein `CredentialsViewModel` übergibt
+  als erste Karte der Gruppe „Zugänge & Sicherheit“. Der Bereich existiert nur, wenn die Page ein `CredentialsViewModel` übergibt
   (`buildCredentialsViewModel`, `canOn` je Scope).
 - **Der Klartext kommt nie mit der Seite.** Die Liste lädt über `useCustomerCredentials` nur Metadaten aus der API.
   Passwort und Notiz fordert ausschließlich `CredentialSecretField` (`components/shared/credentials/`) an, je Klick ein
@@ -372,8 +392,8 @@ Plan: `apps/workspace/plans/crm/19-credentials/18-credentials-ui.md`.
 
 Plan: `apps/workspace/plans/crm/20-stunden-und-history/27-kontingent-und-zuweisung.md`.
 
-- Komponenten liegen unter `hours/`; Orchestrator ist `hours/customer-hours-section` im Cockpit direkt nach den
-  Zugangsdaten. Der Bereich existiert nur, wenn die Page ein `HoursViewModel` übergibt (`buildHoursViewModel`); er
+- Komponenten liegen unter `hours/`; Orchestrator ist `hours/customer-hours-section` im Cockpit als Karte
+  „Stundenkontingent“ direkt nach den Dateien. Der Bereich existiert nur, wenn die Page ein `HoursViewModel` übergibt (`buildHoursViewModel`); er
   ersetzt die frühere Mock-Karte „Stunden & Verlauf“.
 - **Keine Rechnung im Client.** Alle Zahlen kommen fertig aus dem View-Model (`CustomerHoursDto`). Angezeigt wird über
   `formatDuration`, gelesen über `readDurationInput` (`common/patterns/crm/hours/`); keine Komponente rundet oder
@@ -404,7 +424,7 @@ Ab Task 72 (`apps/workspace/plans/crm/20-stunden-und-history/72-zeitbuchungen-un
   in den Verbrauch ein. Die Gesamtübersicht zeigt beide Anteile auch als Text und bekommt alle Projekte nur bei
   kundenweitem Leserecht. Farben: Verbrauch warm, offen blau, frei grün, Überzug rot. Keine eigenen Balken oder CSS-Overrides.
 
-- `hours/project-hours-section` steht im Projekt-Canvas direkt nach den Aufgaben und **nur**, wenn das Projekt in
+- `hours/project-hours-section` steht im Bereich „Stunden“ des Projekts und **nur**, wenn das Projekt in
   `hours.hours.projects` vorkommt. „Zeit buchen“, „Ändern“ und „Löschen“ gibt es nur für Projekte in
   `writableProjectIds`; „Zeit buchen“ fehlt außerdem an abgebrochenen und archivierten Projekten.
 - **Die Liste lädt über `useProjectTimeEntries`** (`src/hooks/workspace/crm/`) seitenweise aus der API, nicht über die

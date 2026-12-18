@@ -11,6 +11,7 @@ import type { CrmServiceRequestsDictionary } from "@/i18n/dictionaries/workspace
 import { formatMomentDay } from "@/lib/i18n/format-moment-day";
 import { ServiceRequestKindBadge } from "../service-request-kind-badge/service-request-kind-badge";
 import styles from "./service-request-details.module.css";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
 
 export type ServiceRequestDetailsProps = {
   content: CrmServiceRequestsDictionary;
@@ -69,6 +70,7 @@ export function ServiceRequestDetails({
           className={styles.link}
           href={buildCustomerCockpitHref(crmPath, request.customerId, "", {
             projectId: request.projectId,
+            area: CockpitProjectArea.LineItems,
           })}
           scroll={false}
         >

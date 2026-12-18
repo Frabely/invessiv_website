@@ -17,6 +17,7 @@ describe("CustomerListQueryParam", () => {
       "search",
       "project",
       "feedbackRound",
+      "area",
     ]);
     expect(CUSTOMER_LIST_QUERY_PARAM_VALUES).toEqual(
       Object.values(CustomerListQueryParam),

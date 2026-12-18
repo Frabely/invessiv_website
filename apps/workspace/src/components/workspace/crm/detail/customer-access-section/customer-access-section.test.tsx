@@ -17,6 +17,7 @@ import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspa
 import { getCrmAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { getSettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
 import { CustomerAccessSection } from "./customer-access-section";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 
 const mocks = vi.hoisted(() => ({
   refresh: vi.fn(),
@@ -197,5 +198,39 @@ describe("CustomerAccessSection", () => {
       }),
     );
     expect(mocks.refresh).toHaveBeenCalled();
+  });
+
+  it("counts assigned members in the collapsed head", () => {
+    render(
+      <CustomerAccessSection
+        accessScopes={[
+          assignment,
+          {
+            ...assignment,
+            id: "scope-2",
+            scope: {
+              type: AccessScopeType.Project,
+              customerId: customer.id,
+              projectId: "project-1",
+            },
+            projectTitle: "Website-Relaunch",
+          },
+          { ...assignment, id: "scope-3", workspaceMemberId: "member-2" },
+        ]}
+        content={content}
+        customer={customer}
+        members={[member]}
+        permissionsContent={getSettingsPermissionsDictionary("de")}
+        projects={projects}
+        roles={roles}
+        rolesHref="/de/settings?tab=roles"
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        formatMessage(content.section.assignedCount, { count: "2" }),
+      ),
+    ).toBeVisible();
   });
 });

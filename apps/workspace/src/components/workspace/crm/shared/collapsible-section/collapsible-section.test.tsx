@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CollapsibleSection } from "./collapsible-section";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 describe("CollapsibleSection", () => {
   afterEach(cleanup);
@@ -35,5 +36,52 @@ describe("CollapsibleSection", () => {
       "aria-expanded",
       "true",
     );
+  });
+
+  it("renders a panel without a toggle and keeps its title for assistive technology", () => {
+    render(
+      <CollapsibleSection
+        action={<button>Add</button>}
+        count="2 open"
+        labelCollapse="Collapse"
+        labelExpand="Expand"
+        title="Tasks"
+        variant={CollapsibleSectionVariant.Panel}
+      >
+        <p>Task list</p>
+      </CollapsibleSection>,
+    );
+
+    expect(screen.queryByRole("button", { name: "Expand" })).toBeNull();
+    expect(screen.getByText("Task list")).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Tasks" }),
+    ).toHaveClass("sr-only");
+    expect(screen.getByRole("button", { name: "Add" })).toBeVisible();
+  });
+
+  it("shows a collapsed card with its status and reveals the action after expanding", () => {
+    render(
+      <CollapsibleSection
+        action={<button>Add</button>}
+        after={<p>Dialog host</p>}
+        count="2 entries"
+        labelCollapse="Collapse"
+        labelExpand="Expand"
+        title="Files"
+        variant={CollapsibleSectionVariant.Card}
+      >
+        <p>File list</p>
+      </CollapsibleSection>,
+    );
+
+    expect(screen.getByText("2 entries")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
+    expect(screen.getByText("Dialog host")).toBeInTheDocument();
+    const toggle = screen.getByRole("button", { name: "Expand" });
+    expect(toggle).toHaveAttribute("data-stretched", "true");
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Add" })).toBeVisible();
+    expect(screen.getByText("File list")).toBeVisible();
   });
 });

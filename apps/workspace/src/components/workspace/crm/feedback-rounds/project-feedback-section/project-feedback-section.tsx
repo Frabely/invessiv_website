@@ -8,7 +8,8 @@ import { FeedbackHandOverBlocker } from "@invessiv/common/constants/crm/feedback
 import type { FeedbackRoundSummaryDto } from "@invessiv/common/contracts/crm/feedback-round-summary.dto";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { formatCountMessage } from "@invessiv/common/patterns/i18n/format-count-message";
-import { PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { SecondaryCtaButton } from "@invessiv/ui";
 import { StatusRowTone } from "@/common/constants/ui/status-row-tones";
 import { CustomerListQueryParam } from "@/common/constants/crm/list/customer-list-query-params";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
@@ -27,6 +28,7 @@ import { formatMomentDay } from "@/lib/i18n/format-moment-day";
 import { FeedbackHandoverDialog } from "../feedback-handover-dialog/feedback-handover-dialog";
 import { FeedbackRoundDetail } from "../feedback-round-detail/feedback-round-detail";
 import styles from "./project-feedback-section.module.css";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type ProjectFeedbackSectionProps = {
   content: CrmFeedbackRoundsDictionary;
@@ -34,6 +36,7 @@ type ProjectFeedbackSectionProps = {
   filesContent: CrmFilesDictionary;
   locale: Locale;
   viewModel: FeedbackRoundsViewModel;
+  variant?: CollapsibleSectionVariant;
 };
 
 /** The latest step of a round is what the list row tells; earlier dates live in the detail. */
@@ -70,6 +73,7 @@ export function ProjectFeedbackSection({
   filesContent,
   locale,
   viewModel,
+  variant,
 }: ProjectFeedbackSectionProps) {
   const { overview, detail, projectId } = viewModel;
   const requestedRoundId = useSearchParams().get(
@@ -113,10 +117,11 @@ export function ProjectFeedbackSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         overview.canHandOver ? (
-          <PrimaryCtaButton
-            className={styles.action}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={() => setDialogOpen(true)}
             type="button"
           >
@@ -124,7 +129,7 @@ export function ProjectFeedbackSection({
             {formatMessage(content.section.handOver, {
               number: nextRoundNumber,
             })}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : null
       }
       after={

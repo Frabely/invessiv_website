@@ -6,7 +6,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { ProjectDto } from "@invessiv/common/contracts/crm/project.dto";
 import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
-import { PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { ButtonVariant } from "@invessiv/common/constants/ui/button-variants";
+import { ButtonControl, PrimaryCtaButton } from "@invessiv/ui";
 import type { ProjectLineItemsViewModel } from "@/common/contracts/crm/project-line-items-view-model";
 import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
 import type { Locale } from "@/config/i18n";
@@ -17,24 +19,18 @@ import type {
   CrmHoursDictionary,
   CrmOnboardingDictionary,
   CrmProjectLineItemsDictionary,
-  CrmQuestionnaireDictionary,
   CrmTasksDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
 import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
-import { ProjectOnboardingSection } from "@/components/workspace/crm/onboarding/project/project-onboarding-section/project-onboarding-section";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
-import { ProjectFeedbackSection } from "@/components/workspace/crm/feedback-rounds/project-feedback-section/project-feedback-section";
 import { useCockpitSelection } from "@/hooks/workspace/crm/use-cockpit-selection";
 import { ProjectEditorDialog } from "@/components/workspace/crm/projects/project-editor-dialog/project-editor-dialog";
 import { ProjectOverview } from "@/components/workspace/crm/projects/project-overview/project-overview";
 import { ProjectSwitcherTabs } from "@/components/workspace/crm/projects/project-switcher-tabs/project-switcher-tabs";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { ProjectLineItemsSection } from "@/components/workspace/crm/projects/project-line-items-section/project-line-items-section";
-import { ProjectTasksSection } from "@/components/workspace/crm/tasks/project-tasks-section/project-tasks-section";
-import { CustomerFilesSection } from "@/components/workspace/crm/files/customer-files-section/customer-files-section";
 import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
-import { ProjectHoursCanvas } from "@/components/workspace/crm/hours/project-hours-canvas/project-hours-canvas";
+import type { CrmQuestionnaireErrorsDictionary } from "@/common/contracts/crm/questionnaire/crm-questionnaire-errors-dictionary";
+import { ProjectAreas } from "@/components/workspace/crm/projects/project-areas/project-areas";
 import styles from "./customer-projects-section.module.css";
 
 type EditorState = {
@@ -75,7 +71,7 @@ type CustomerProjectsSectionProps = {
   onboarding?: OnboardingViewModel;
   onboardingContent?: CrmOnboardingDictionary;
   /** Error texts of the questionnaire kit, which a start of an onboarding can answer with. */
-  questionnaireErrors?: CrmQuestionnaireDictionary["errors"];
+  questionnaireErrors?: CrmQuestionnaireErrorsDictionary;
 };
 
 /** Project context rendered inside the existing customer cockpit, not as a second detail view. */
@@ -128,10 +124,6 @@ export function CustomerProjectsSection({
       ? onboarding
       : null;
 
-  const canShowTasks = Boolean(
-    activeProject && tasks?.readableProjectIds.includes(activeProject.id),
-  );
-
   function selectProject(projectId: string) {
     selection.select({ projectId });
   }
@@ -145,8 +137,8 @@ export function CustomerProjectsSection({
       <h2 className="sr-only" id={headingId}>
         {content.sections.projects}
       </h2>
-      <div className={styles.tabBar}>
-        {projects.length > 0 ? (
+      {projects.length > 0 ? (
+        <div className={styles.tabBar}>
           <ProjectSwitcherTabs
             activeProjectId={activeProject?.id ?? null}
             onSelectAction={selectProject}
@@ -156,18 +148,22 @@ export function CustomerProjectsSection({
             tabIdForAction={tabIdFor}
             tabsLabel={content.projects.tabsLabel}
           />
-        ) : null}
-        {canWrite ? (
-          <PrimaryCtaButton
-            className={styles.createButton}
-            onClick={() => openEditor(null)}
-            type="button"
-          >
-            <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
-            <span>{content.projects.create}</span>
-          </PrimaryCtaButton>
-        ) : null}
-      </div>
+          {canWrite ? (
+            <span className={styles.createAction}>
+              <ButtonControl
+                aria-label={content.projects.create}
+                onClick={() => openEditor(null)}
+                size={ButtonSize.Icon}
+                title={content.projects.create}
+                type="button"
+                variant={ButtonVariant.Quiet}
+              >
+                <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
+              </ButtonControl>
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       {activeProject ? (
         <div
           aria-labelledby={tabIdFor(activeProject.id)}
@@ -185,100 +181,39 @@ export function CustomerProjectsSection({
             roundProgress={activeFeedback?.roundProgress}
             title={activeProject.title}
           />
-          <ProjectHoursCanvas
-            content={hoursContent}
+          <ProjectAreas
+            content={content}
             customerId={customerId}
+            feedback={activeFeedback ?? undefined}
+            feedbackContent={feedbackContent}
+            files={files}
+            filesContent={filesContent}
+            filesRevision={filesRevision}
             hours={hours}
+            hoursContent={hoursContent}
             key={activeProject.id}
             locale={locale}
-            projectId={activeProject.id}
+            onboarding={activeOnboarding ?? undefined}
+            onboardingContent={onboardingContent}
+            onFilesChangedAction={onFilesChangedAction}
+            project={activeProject}
+            projectLineItems={projectLineItems}
+            projectLineItemsContent={projectLineItemsContent}
+            questionnaireErrors={questionnaireErrors}
             tasks={tasks}
-            renderTasksAction={(taskHours) =>
-              canShowTasks && tasks && tasksContent ? (
-                <ProjectTasksSection
-                  canWrite={tasks.writableProjectIds.includes(activeProject.id)}
-                  content={tasksContent}
-                  locale={locale}
-                  members={tasks.members}
-                  projectId={activeProject.id}
-                  tasks={tasks.tasks.filter(
-                    (task) => task.projectId === activeProject.id,
-                  )}
-                  today={tasks.today}
-                  hours={taskHours}
-                />
-              ) : null
-            }
+            tasksContent={tasksContent}
           />
-          {projectLineItems &&
-          projectLineItemsContent &&
-          projectLineItems.readableProjectIds.includes(activeProject.id) ? (
-            <ProjectLineItemsSection
-              blockers={
-                projectLineItems.assignmentBlockersByProjectId[activeProject.id]
-              }
-              canWrite={projectLineItems.writableProjectIds.includes(
-                activeProject.id,
-              )}
-              catalogHref={projectLineItems.catalogHref}
-              content={projectLineItemsContent}
-              key={`line-items-${activeProject.id}`}
-              locale={locale}
-              projectId={activeProject.id}
-              services={projectLineItems.services.filter(
-                (service) => service.projectId === activeProject.id,
-              )}
-              templates={projectLineItems.assignableTemplates}
-              value={
-                projectLineItems.valuesByProjectId[activeProject.id] ?? {
-                  oneTimeCents: 0,
-                  monthlyCents: 0,
-                }
-              }
-            />
-          ) : null}
-          {files &&
-          filesContent &&
-          files.read.projectIds.includes(activeProject.id) ? (
-            <CustomerFilesSection
-              content={filesContent}
-              customerId={customerId}
-              key={`files-${activeProject.id}`}
-              locale={locale}
-              onChangedAction={onFilesChangedAction ?? (() => undefined)}
-              projectId={activeProject.id}
-              revision={filesRevision}
-              viewModel={files}
-            />
-          ) : null}
-          {activeFeedback && feedbackContent && filesContent ? (
-            <ProjectFeedbackSection
-              content={feedbackContent}
-              customerId={customerId}
-              filesContent={filesContent}
-              key={`feedback-${activeProject.id}`}
-              locale={locale}
-              viewModel={activeFeedback}
-            />
-          ) : null}
-          {activeOnboarding && onboardingContent && questionnaireErrors ? (
-            <ProjectOnboardingSection
-              content={onboardingContent}
-              key={`onboarding-${activeProject.id}`}
-              kitErrors={questionnaireErrors}
-              labelCollapse={formatMessage(content.collapse.collapse, {
-                section: onboardingContent.project.title,
-              })}
-              labelExpand={formatMessage(content.collapse.expand, {
-                section: onboardingContent.project.title,
-              })}
-              locale={locale}
-              viewModel={activeOnboarding}
-            />
-          ) : null}
         </div>
       ) : (
-        <p className={styles.empty}>{content.projects.empty}</p>
+        <div className={styles.emptyState}>
+          <p className={styles.empty}>{content.projects.empty}</p>
+          {canWrite ? (
+            <PrimaryCtaButton onClick={() => openEditor(null)} type="button">
+              <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
+              {content.projects.create}
+            </PrimaryCtaButton>
+          ) : null}
+        </div>
       )}
       {editor ? (
         <ProjectEditorDialog

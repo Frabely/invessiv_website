@@ -24,6 +24,7 @@ import { getOnboardingFormContext } from "@/server/workspace/crm/query-handler/g
 import { getOnboardingForm } from "@/server/workspace/crm/query-handler/get-onboarding-form.query-handler";
 import { listQuestionnaireBlocks } from "@/server/workspace/crm/query-handler/list-questionnaire-blocks.query-handler";
 import { listQuestionnaireTemplates } from "@/server/workspace/crm/query-handler/list-questionnaire-templates.query-handler";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -91,7 +92,7 @@ export default async function OnboardingFormPage({
           workspaceAreaPathFor(locale, WorkspaceArea.Crm),
           context.customerId,
           "",
-          { projectId: context.projectId },
+          { projectId: context.projectId, area: CockpitProjectArea.Onboarding },
         )}
         canWrite={canWrite}
         catalogBlocks={catalogBlocks}

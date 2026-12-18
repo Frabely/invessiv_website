@@ -7,7 +7,8 @@ import type { CredentialRevealIntent } from "@invessiv/common/constants/credenti
 import type { CredentialSecretField } from "@invessiv/common/constants/credentials/credential-secret-fields";
 import type { CredentialDto } from "@invessiv/common/contracts/credentials/credential.dto";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { ButtonControl, PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { ButtonControl, SecondaryCtaButton } from "@invessiv/ui";
 import { credentialsApiService } from "@/client/crm/credentials-api-service";
 import { CredentialListLoadStatus } from "@/common/constants/credentials/credential-list-load-status";
 import type { CredentialRevealOutcome } from "@/common/contracts/credentials/credential-reveal-outcome";
@@ -28,12 +29,14 @@ import { CredentialPortalVisibilityDialog } from "../credential-portal-visibilit
 import { CredentialProjectFilter } from "../credential-project-filter/credential-project-filter";
 import { CredentialRow } from "../credential-row/credential-row";
 import styles from "./customer-credentials-section.module.css";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type CustomerCredentialsSectionProps = {
   content: CrmCredentialsDictionary;
   customerId: string;
   locale: Locale;
   viewModel: CredentialsViewModel;
+  variant?: CollapsibleSectionVariant;
 };
 
 const CredentialOverlayKind = {
@@ -61,6 +64,7 @@ export function CustomerCredentialsSection({
   customerId,
   locale,
   viewModel,
+  variant,
 }: CustomerCredentialsSectionProps) {
   const filter = useCredentialProjectFilter(viewModel.read.projectIds);
   const [revision, setRevision] = useState(0);
@@ -125,21 +129,21 @@ export function CustomerCredentialsSection({
   }
 
   const addButton = (
-    <PrimaryCtaButton
+    <SecondaryCtaButton
       ref={focus.targetRef(CredentialOverlayKind.Create)}
       disabled={!configured}
       onClick={() => open({ kind: CredentialOverlayKind.Create })}
+      size={ButtonSize.Control}
       type="button"
     >
-      <span className={styles.actionIcon}>
-        <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
-      </span>
+      <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
       {content.actions.add}
-    </PrimaryCtaButton>
+    </SecondaryCtaButton>
   );
 
   return (
     <CollapsibleSection
+      variant={variant}
       toggleRef={focus.fallbackRef}
       action={canWrite ? addButton : null}
       after={

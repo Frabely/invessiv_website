@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { faClock } from "@fortawesome/free-solid-svg-icons";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import type { CustomerHoursProjectDto } from "@invessiv/common/contracts/crm/hours/customer-hours-project.dto";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { SecondaryCtaButton } from "@invessiv/ui";
 import { CustomerHoursDialogKind } from "@/common/constants/crm/customer-hours-dialog-kinds";
 import type { HourAllocationDirection } from "@/common/constants/crm/hour-allocation-directions";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
@@ -21,12 +22,14 @@ import { HoursBalanceSummary } from "../hours-balance-summary/hours-balance-summ
 import { HoursHistoryList } from "../hours-history-list/hours-history-list";
 import { HoursProjectList } from "../hours-project-list/hours-project-list";
 import styles from "./customer-hours-section.module.css";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 export type CustomerHoursSectionProps = {
   content: CrmHoursDictionary;
   customerId: string;
   locale: Locale;
   viewModel: HoursViewModel;
+  variant?: CollapsibleSectionVariant;
 };
 
 type OpenDialog =
@@ -48,6 +51,7 @@ export function CustomerHoursSection({
   customerId,
   locale,
   viewModel,
+  variant,
 }: CustomerHoursSectionProps) {
   const [dialog, setDialog] = useState<OpenDialog>(null);
   const { canManage, hours, today } = viewModel;
@@ -62,18 +66,19 @@ export function CustomerHoursSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         canManage && balance ? (
-          <PrimaryCtaButton
-            className={styles.actionButton}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={() =>
               setDialog({ kind: CustomerHoursDialogKind.Purchase })
             }
             type="button"
           >
-            <FontAwesomeIcon aria-hidden="true" icon={faClock} />
+            <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
             {content.section.purchaseAction}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : null
       }
       after={
@@ -109,7 +114,7 @@ export function CustomerHoursSection({
             )
           : undefined
       }
-      defaultExpanded
+      defaultExpanded={variant !== CollapsibleSectionVariant.Card}
       labelCollapse={content.section.collapseLabel}
       labelExpand={content.section.expandLabel}
       title={content.section.title}

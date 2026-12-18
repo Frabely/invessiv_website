@@ -14,13 +14,17 @@ import { FeedbackHandOverBlocker } from "@invessiv/common/constants/crm/feedback
 import { FeedbackRoundStatus } from "@invessiv/common/constants/crm/feedback-round-statuses";
 import { FeedbackItemResult } from "@invessiv/common/constants/crm/feedback-item-results";
 import type { FeedbackRoundDto } from "@invessiv/common/contracts/crm/feedback-round.dto";
-import type { FeedbackRoundSummaryDto } from "@invessiv/common/contracts/crm/feedback-round-summary.dto";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
 import { feedbackRoundsApiService } from "@/client/crm/feedback-rounds-api-service";
 import {
   getCrmFeedbackRoundsDictionary,
   getCrmFilesDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
+import {
+  feedbackRoundDetailFixture,
+  feedbackRoundSummaryFixture,
+  feedbackRoundsViewModelFixture,
+} from "@/test/fixtures/crm/feedback-rounds-view-model-fixture";
 import { ProjectFeedbackSection } from "./project-feedback-section";
 
 const navigation = vi.hoisted(() => ({
@@ -52,103 +56,9 @@ vi.mock("@/client/crm/feedback-rounds-api-service", async (importOriginal) => {
 const content = getCrmFeedbackRoundsDictionary("en");
 const filesContent = getCrmFilesDictionary("en");
 
-const SUMMARY: FeedbackRoundSummaryDto = {
-  id: "round-1",
-  roundNumber: 1,
-  status: FeedbackRoundStatus.Submitted,
-  handedOverAt: "2026-09-28T09:00:00.000Z",
-  previewUrl: null,
-  dueOn: null,
-  submittedAt: "2026-09-29T09:00:00.000Z",
-  completedAt: null,
-  approvedAt: null,
-  itemCount: 1,
-  unread: true,
-};
-
-const DETAIL: FeedbackRoundDto = {
-  id: "round-1",
-  projectId: "project-1",
-  customerId: "customer-1",
-  roundNumber: 1,
-  status: FeedbackRoundStatus.Submitted,
-  previewUrl: null,
-  handoverNote: null,
-  dueOn: null,
-  areaOptions: [],
-  handedOverByMemberId: "member-1",
-  handedOverAt: "2026-09-28T09:00:00.000Z",
-  draftUpdatedAt: null,
-  draftUpdatedByName: null,
-  submittedAt: "2026-09-29T09:00:00.000Z",
-  submittedByPortalMembershipId: "membership-1",
-  submittedByName: "Anna",
-  customerNotice: null,
-  startedAt: null,
-  completedAt: null,
-  completedByMemberId: null,
-  approvedAt: null,
-  approvedByPortalMembershipId: null,
-  readAt: null,
-  items: [
-    {
-      id: "item-1",
-      position: 0,
-      areaLabel: null,
-      kind: null,
-      body: "<script>alert(1)</script>",
-      result: null,
-      resultNote: null,
-      resultSetByMemberId: null,
-      resultSetAt: null,
-      createdByPortalMembershipId: "membership-1",
-      attachments: [],
-      resultHistory: [],
-      clarifications: [],
-      version: 1,
-    },
-  ],
-  version: 2,
-  createdAt: "2026-09-28T09:00:00.000Z",
-  updatedAt: "2026-09-29T09:00:00.000Z",
-};
-
-function viewModel(
-  overrides: Partial<FeedbackRoundsViewModel> = {},
-  overview: Partial<FeedbackRoundsViewModel["overview"]> = {},
-): FeedbackRoundsViewModel {
-  return {
-    projectId: "project-1",
-    overview: {
-      projectId: "project-1",
-      quota: {
-        included: 2,
-        used: 0,
-        remaining: 2,
-        activeRoundNumber: null,
-        approvedRoundNumber: null,
-      },
-      rounds: [],
-      feedbackAreas: ["Home"],
-      nextRoundNumber: 1,
-      canHandOver: true,
-      handOverBlocker: null,
-      ...overview,
-    },
-    detail: null,
-    canWrite: true,
-    canReadFiles: true,
-    defaultPreviewUrl: null,
-    roundProgress: {
-      activeRoundNumber: null,
-      completedRoundNumber: null,
-      approvedRoundNumber: null,
-    },
-    processSteps: ["Design", "Development", "Launch"],
-    feedbackRoundPositions: [1, 2],
-    ...overrides,
-  };
-}
+const SUMMARY = feedbackRoundSummaryFixture();
+const DETAIL = feedbackRoundDetailFixture();
+const viewModel = feedbackRoundsViewModelFixture;
 
 function renderSection(model: FeedbackRoundsViewModel, expand = true) {
   const result = render(
@@ -250,7 +160,7 @@ describe("ProjectFeedbackSection", () => {
     );
 
     expect(navigation.replace).toHaveBeenCalledWith(
-      "/en/crm?cockpit=customer-1&project=project-1&feedbackRound=round-1",
+      "/en/crm?cockpit=customer-1&project=project-1&feedbackRound=round-1&area=feedback",
       { scroll: false },
     );
   });

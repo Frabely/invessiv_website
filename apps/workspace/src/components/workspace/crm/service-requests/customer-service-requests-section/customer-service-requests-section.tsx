@@ -29,18 +29,23 @@ import { ServiceRequestDeclineDialog } from "../service-request-decline-dialog/s
 import { ServiceRequestOfferDialog } from "../service-request-offer-dialog/service-request-offer-dialog";
 import { ServiceRequestWithdrawDialog } from "../service-request-withdraw-dialog/service-request-withdraw-dialog";
 import styles from "./customer-service-requests-section.module.css";
-export function CustomerServiceRequestsSection({
-  viewModel,
-  content,
-  lineItemsContent,
-  locale,
-}: {
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+type CustomerServiceRequestsSectionProps = {
   viewModel: ServiceRequestsViewModel;
   content: CrmServiceRequestsDictionary;
   /** Labels of the shared line item fields the offer and the acceptance dialog reuse. */
   lineItemsContent: CrmProjectLineItemsDictionary;
   locale: Locale;
-}) {
+  variant?: CollapsibleSectionVariant;
+};
+
+export function CustomerServiceRequestsSection({
+  viewModel,
+  content,
+  lineItemsContent,
+  locale,
+  variant,
+}: CustomerServiceRequestsSectionProps) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -141,9 +146,11 @@ export function CustomerServiceRequestsSection({
   }
   return (
     <CollapsibleSection
+      variant={variant}
       title={content.section.title}
       count={formatMessage(content.section.open, { count: open.length })}
-      defaultExpanded
+      // expandOn only reacts to a change, so a request linked on first render opens the card here.
+      defaultExpanded={open.length > 0 || selected !== undefined}
       expandOn={selected?.id}
       labelExpand={content.section.expand}
       labelCollapse={content.section.collapse}

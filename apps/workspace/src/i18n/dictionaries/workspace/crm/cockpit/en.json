@@ -69,7 +69,7 @@
     "formTitleCreate": "Create project",
     "formTitleEdit": "Edit project",
     "formDescription": "Set the status and process steps. Both can be adjusted later.",
-    "empty": "No projects have been created for this customer yet.",
+    "empty": "No project yet. Tasks, files, feedback and onboarding always belong to a project.",
     "phase": "Phase",
     "phaseProgress": "Step {current} of {total}",
     "phaseStatus": {
@@ -95,7 +95,19 @@
       "launch": "Launch",
       "maintenance": "Maintenance"
     },
-    "tabsLabel": "This customer’s projects"
+    "tabsLabel": "This customer’s projects",
+    "areas": {
+      "label": "Areas of {project}",
+      "tasks": "Tasks",
+      "files": "Files",
+      "feedback": "Feedback",
+      "onboarding": "Onboarding",
+      "hours": "Hours",
+      "lineItems": "Services",
+      "openCount": "{area}, {count} open",
+      "newBadge": "New",
+      "withNew": "{area}, newly submitted"
+    }
   },
   "mock": {
     "badge": "Coming soon"
@@ -113,7 +125,8 @@
     "overdueTasks": "{count} overdue",
     "hoursLeft": "Hours left",
     "openFeedback": "Open feedback",
-    "mockValue": "—"
+    "newFeedback": "{count} new",
+    "openNextRound": "Open next round"
   },
   "groups": {
     "collaboration": "Collaboration",

@@ -1,11 +1,11 @@
 {
   "section": {
-    "title": "Stunden",
+    "title": "Stundenkontingent",
     "remaining": "{duration} übrig",
     "overdrawn": "{duration} über dem Kontingent",
     "purchaseAction": "Stunden gutschreiben",
-    "collapseLabel": "Stunden zuklappen",
-    "expandLabel": "Stunden aufklappen"
+    "collapseLabel": "Stundenkontingent zuklappen",
+    "expandLabel": "Stundenkontingent aufklappen"
   },
   "kpi": {
     "free": "{duration} frei",

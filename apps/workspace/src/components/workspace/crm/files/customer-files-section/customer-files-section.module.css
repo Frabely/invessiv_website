@@ -29,10 +29,6 @@
   font-size: 1.5rem;
 }
 
-.headerAction {
-  gap: 0.45rem;
-}
-
 .body {
   container: files-list / inline-size;
   display: grid;

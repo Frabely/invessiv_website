@@ -12,12 +12,13 @@ import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { FileDropZoneVariant } from "@invessiv/common/constants/ui/file-drop-zone-variants";
 import type { FileDto } from "@invessiv/common/contracts/files/file.dto";
 import { filePreviewSelection } from "@/common/patterns/files/file-preview-selection";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
 import {
   ButtonControl,
   FileArchiveToolbar,
   FileDropZone,
   FileLightbox,
-  PrimaryCtaButton,
+  SecondaryCtaButton,
   useFileDragTarget,
 } from "@invessiv/ui";
 import { filesApiService } from "@/client/crm/files-api-service";
@@ -42,6 +43,7 @@ import { FileUploadDialog } from "../file-upload-dialog/file-upload-dialog";
 import { CustomerFilesList } from "../customer-files-list/customer-files-list";
 import { MAX_ARCHIVE_FILES } from "@/common/constants/files/file-archive-limits";
 import styles from "./customer-files-section.module.css";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type CustomerFilesSectionProps = {
   content: CrmFilesDictionary;
@@ -53,6 +55,7 @@ type CustomerFilesSectionProps = {
   revision: number;
   viewModel: FilesViewModel;
   onChangedAction: () => void;
+  variant?: CollapsibleSectionVariant;
 };
 
 type FileOverlay =
@@ -74,6 +77,7 @@ export function CustomerFilesSection({
   revision,
   viewModel,
   onChangedAction,
+  variant,
 }: CustomerFilesSectionProps) {
   const filters = useCustomerFilesFilter({
     readableProjectIds: viewModel.read.projectIds,
@@ -166,16 +170,17 @@ export function CustomerFilesSection({
       {...drag.handlers}
     >
       <CollapsibleSection
+        variant={variant}
         action={
           canWrite ? (
-            <PrimaryCtaButton
-              className={styles.headerAction}
+            <SecondaryCtaButton
+              size={ButtonSize.Control}
               onClick={() => openUpload()}
               type="button"
             >
               <FontAwesomeIcon aria-hidden="true" icon={faArrowUpFromBracket} />
               {content.actions.upload}
-            </PrimaryCtaButton>
+            </SecondaryCtaButton>
           ) : null
         }
         after={

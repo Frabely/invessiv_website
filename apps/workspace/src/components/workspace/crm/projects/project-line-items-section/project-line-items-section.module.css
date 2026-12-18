@@ -21,10 +21,6 @@
   font-weight: 700;
 }
 
-.actionButton {
-  gap: 0.45rem;
-}
-
 .ledger {
   display: grid;
   margin: 0;

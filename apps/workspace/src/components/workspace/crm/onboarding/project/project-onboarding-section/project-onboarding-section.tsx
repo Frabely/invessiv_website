@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  faArrowUpRightFromSquare,
+  faArrowRight,
   faCircleInfo,
   faPlay,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { OnboardingFormStatus } from "@invessiv/common/constants/crm/onboarding/onboarding-form-statuses";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { PrimaryCtaButton, PrimaryCtaLink } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { SecondaryCtaButton, SecondaryCtaLink } from "@invessiv/ui";
 import type { OnboardingFormErrorTexts } from "@/common/contracts/crm/onboarding/onboarding-form-error-texts";
 import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
 import { describeOnboardingReviewSummary } from "@/common/patterns/crm/onboarding/onboarding-review-summary-text";
@@ -22,6 +23,7 @@ import { formatMomentDay } from "@/lib/i18n/format-moment-day";
 import { OnboardingStartDialog } from "../onboarding-start-dialog/onboarding-start-dialog";
 import { OnboardingStatusBadge } from "../onboarding-status-badge/onboarding-status-badge";
 import styles from "./project-onboarding-section.module.css";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type ProjectOnboardingSectionProps = {
   content: CrmOnboardingDictionary;
@@ -31,6 +33,7 @@ type ProjectOnboardingSectionProps = {
   labelExpand: string;
   locale: Locale;
   viewModel: OnboardingViewModel;
+  variant?: CollapsibleSectionVariant;
 };
 
 /**
@@ -45,6 +48,7 @@ export function ProjectOnboardingSection({
   labelExpand,
   locale,
   viewModel,
+  variant,
 }: ProjectOnboardingSectionProps) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const { state, formHref } = viewModel;
@@ -58,28 +62,26 @@ export function ProjectOnboardingSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         state.canStart ? (
-          <PrimaryCtaButton
-            className={styles.action}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={() => setDialogOpen(true)}
             type="button"
           >
             <FontAwesomeIcon aria-hidden="true" icon={faPlay} />
             {text.start}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : form && formHref ? (
-          <PrimaryCtaLink
-            className={styles.action}
+          <SecondaryCtaLink
+            size={ButtonSize.Control}
             href={formHref}
             linkComponent={Link}
           >
-            <FontAwesomeIcon
-              aria-hidden="true"
-              icon={faArrowUpRightFromSquare}
-            />
             {text.open}
-          </PrimaryCtaLink>
+            <FontAwesomeIcon aria-hidden="true" icon={faArrowRight} />
+          </SecondaryCtaLink>
         ) : null
       }
       after={

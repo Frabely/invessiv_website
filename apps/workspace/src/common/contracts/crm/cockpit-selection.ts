@@ -1,6 +1,9 @@
-/** What the cockpit URL selects below the customer: a project tab and, inside it, a feedback round. */
+import type { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
+
+/** What the cockpit URL selects below the customer: a project tab, an area inside it and possibly a feedback round. */
 export type CockpitSelection = {
   serviceRequestId?: string;
   projectId?: string;
+  area?: CockpitProjectArea;
   feedbackRoundId?: string;
 };

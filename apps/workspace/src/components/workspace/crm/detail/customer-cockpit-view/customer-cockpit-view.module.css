@@ -79,31 +79,6 @@
   font-size: var(--font-size-heading-lg);
 }
 
-.portalLink {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--color-cta);
-  border-radius: 8px;
-  background: var(--color-cta);
-  color: var(--color-on-cta);
-  font-size: var(--font-size-body-sm);
-  font-weight: 600;
-  text-decoration: none;
-  text-underline-offset: 0.2em;
-}
-
-.portalLink:hover {
-  filter: brightness(1.08);
-}
-
-.portalLink:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -147,18 +122,25 @@
   color: var(--color-text-muted);
 }
 
-/* The readout strip: figures in tabular numerals, divided by hairlines rather than boxed. */
+.portalAction {
+  align-self: center;
+}
+
+/*
+ * The readout strip: figures in tabular numerals, divided by hairlines rather than boxed. Together
+ * with the portal link it sits on the right of the meta line.
+ */
 .kpis {
   display: flex;
   flex-wrap: wrap;
   margin: 0;
+  margin-inline-start: auto;
   padding: 0;
   list-style: none;
 }
 
 .kpi {
   display: grid;
-  grid-template-rows: auto auto auto;
   align-content: start;
   gap: 0.1rem;
   min-width: 9rem;
@@ -195,21 +177,15 @@
   font-weight: 600;
 }
 
-.kpi[data-mock="true"] .kpiValue {
-  color: var(--color-text-muted);
-  font-weight: 400;
-}
-
-.kpi[data-mock="true"] .kpiNote {
+.kpiAction {
   justify-self: start;
-  padding: 0 0.45rem;
-  border: 1px dashed var(--color-border-strong);
-  border-radius: 999px;
+  font-size: var(--font-size-ui-xs);
 }
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  /* Project work gets the room; the customer column stays a narrow strip of cards. */
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 34%, 30rem);
   min-height: 0;
 }
 
@@ -240,10 +216,11 @@
 
 .group {
   display: grid;
+  gap: 0.6rem;
 }
 
 .groupLabel {
-  margin: 0 0 0.35rem;
+  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-ui-sm);
   font-weight: 600;

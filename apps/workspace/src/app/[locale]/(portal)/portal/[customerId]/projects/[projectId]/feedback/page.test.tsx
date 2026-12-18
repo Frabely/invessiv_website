@@ -194,7 +194,7 @@ describe("PortalFeedbackPage", () => {
 
     expect(props.canUpload).toBe(false);
     expect(props.cockpitHref).toBe(
-      "/de/crm?cockpit=customer-1&project=project-1",
+      "/de/crm?cockpit=customer-1&project=project-1&area=feedback",
     );
   });
 

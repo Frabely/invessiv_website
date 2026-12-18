@@ -11,12 +11,14 @@ import type { AccessScopeEntryDto } from "@invessiv/common/contracts/auth/access
 import type { RoleAssignmentOptionDto } from "@invessiv/common/contracts/auth/role-assignment-option.dto";
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
 import { formatCustomerNumber } from "@invessiv/common/patterns/crm/format-customer-number";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
 import {
   ButtonControl,
   CustomSelect,
   Dialog,
   DialogSize,
   PrimaryCtaButton,
+  SecondaryCtaButton,
 } from "@invessiv/ui";
 import type { CrmAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import type { SettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
@@ -25,6 +27,7 @@ import { AccessScopeTree } from "@/components/workspace/settings/shared/access-s
 import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { CustomerAccessAssignmentRow } from "../customer-access-assignment-row/customer-access-assignment-row";
 import styles from "./customer-access-section.module.css";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type CustomerAccessSectionProps = {
   accessScopes: readonly AccessScopeEntryDto[];
@@ -37,6 +40,7 @@ type CustomerAccessSectionProps = {
   rolesHref: string;
   requestedMemberId?: string | null;
   onRequestedDialogCloseAction?: () => void;
+  variant?: CollapsibleSectionVariant;
 };
 
 export function CustomerAccessSection({
@@ -50,6 +54,7 @@ export function CustomerAccessSection({
   rolesHref,
   requestedMemberId = null,
   onRequestedDialogCloseAction,
+  variant,
 }: CustomerAccessSectionProps) {
   const memberSelectId = useId();
   const accessFormId = useId();
@@ -72,6 +77,9 @@ export function CustomerAccessSection({
     eligibleMembers[0] ??
     null;
   const membersById = new Map(members.map((member) => [member.id, member]));
+  const assignedMemberCount = new Set(
+    accessScopes.map((assignment) => assignment.workspaceMemberId),
+  ).size;
   const customerAssignments = accessScopes.filter(
     (assignment) => assignment.scope.type === AccessScopeType.Customer,
   );
@@ -146,17 +154,25 @@ export function CustomerAccessSection({
   return (
     <>
       <CollapsibleSection
+        variant={variant}
         action={
           eligibleMembers.length > 0 ? (
-            <PrimaryCtaButton
-              className={styles.actionButton}
+            <SecondaryCtaButton
+              size={ButtonSize.Control}
               onClick={() => openDialog()}
               type="button"
             >
               <FontAwesomeIcon aria-hidden="true" icon={faKey} />
               {content.section.giveAccess}
-            </PrimaryCtaButton>
+            </SecondaryCtaButton>
           ) : null
+        }
+        count={
+          assignedMemberCount > 0
+            ? formatMessage(content.section.assignedCount, {
+                count: String(assignedMemberCount),
+              })
+            : content.section.assignedNone
         }
         description={content.section.description}
         labelCollapse={content.section.collapseLabel}

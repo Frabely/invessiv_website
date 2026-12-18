@@ -9,6 +9,7 @@ export const CustomerListQueryParam = {
   Search: "search",
   Project: "project",
   FeedbackRound: "feedbackRound",
+  ProjectArea: "area",
 } as const;
 
 export type CustomerListQueryParam =
@@ -24,4 +25,5 @@ export const CUSTOMER_LIST_QUERY_PARAM_VALUES = [
   CustomerListQueryParam.Search,
   CustomerListQueryParam.Project,
   CustomerListQueryParam.FeedbackRound,
+  CustomerListQueryParam.ProjectArea,
 ] as const;

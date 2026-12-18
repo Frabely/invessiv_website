@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { faClipboardList } from "@fortawesome/free-solid-svg-icons";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { TaskStatus } from "@invessiv/common/constants/crm/task-statuses";
 import type { TaskDto } from "@invessiv/common/contracts/crm/task.dto";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
-import { ButtonControl, PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { ButtonControl, SecondaryCtaButton } from "@invessiv/ui";
 import type { TaskAssigneeOption } from "@/common/contracts/crm/tasks-view-model";
 import type { TaskHoursContext } from "@/common/contracts/crm/hours/task-hours-context";
 import type { Locale } from "@/config/i18n";
@@ -20,6 +21,7 @@ import { SectionEmptyState } from "@/components/workspace/crm/shared/section-emp
 import { TaskFormDialog } from "../task-form-dialog/task-form-dialog";
 import { TaskRow } from "../task-row/task-row";
 import styles from "./project-tasks-section.module.css";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type ProjectTasksSectionProps = {
   canWrite: boolean;
@@ -35,6 +37,7 @@ type ProjectTasksSectionProps = {
    * as before. Booking is offered only when `onBookTimeAction` is passed as well.
    */
   hours?: TaskHoursContext;
+  variant?: CollapsibleSectionVariant;
 };
 
 /**
@@ -51,6 +54,7 @@ export function ProjectTasksSection({
   tasks,
   today,
   hours,
+  variant,
 }: ProjectTasksSectionProps) {
   const statusChange = useTaskStatusChange(content);
   const [editing, setEditing] = useState<TaskDto | null>(null);
@@ -132,16 +136,17 @@ export function ProjectTasksSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         canWrite ? (
-          <PrimaryCtaButton
-            className={styles.actionButton}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={() => openDialog(null)}
             type="button"
           >
-            <FontAwesomeIcon aria-hidden="true" icon={faClipboardList} />
+            <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
             {content.section.addAction}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : null
       }
       after={

@@ -13,6 +13,7 @@ type SectionCollapseToggleProps = {
   labelExpand: string;
   onToggleAction: () => void;
   buttonRef?: Ref<HTMLButtonElement>;
+  stretched?: boolean;
 };
 
 export function SectionCollapseToggle({
@@ -22,6 +23,7 @@ export function SectionCollapseToggle({
   labelExpand,
   onToggleAction,
   buttonRef,
+  stretched = false,
 }: SectionCollapseToggleProps) {
   const label = expanded ? labelCollapse : labelExpand;
   return (
@@ -32,6 +34,7 @@ export function SectionCollapseToggle({
       aria-label={label}
       className={styles.toggle}
       data-expanded={expanded}
+      data-stretched={stretched ? "true" : undefined}
       onClick={onToggleAction}
       title={label}
       type="button"

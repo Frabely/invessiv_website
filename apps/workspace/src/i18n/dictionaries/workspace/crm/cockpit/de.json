@@ -69,7 +69,7 @@
     "formTitleCreate": "Neues Projekt anlegen",
     "formTitleEdit": "Projekt bearbeiten",
     "formDescription": "Lege Status und Prozessschritte fest. Beides kann später angepasst werden.",
-    "empty": "Für diesen Kunden sind noch keine Projekte angelegt.",
+    "empty": "Noch kein Projekt angelegt. Aufgaben, Dateien, Feedback und Onboarding gehören immer zu einem Projekt.",
     "phase": "Phase",
     "phaseProgress": "Schritt {current} von {total}",
     "phaseStatus": {
@@ -95,7 +95,19 @@
       "launch": "Launch",
       "maintenance": "Wartung"
     },
-    "tabsLabel": "Projekte dieses Kunden"
+    "tabsLabel": "Projekte dieses Kunden",
+    "areas": {
+      "label": "Bereiche von {project}",
+      "tasks": "Aufgaben",
+      "files": "Dateien",
+      "feedback": "Feedback",
+      "onboarding": "Onboarding",
+      "hours": "Stunden",
+      "lineItems": "Leistungen",
+      "openCount": "{area}, {count} offen",
+      "newBadge": "Neu",
+      "withNew": "{area}, neu eingereicht"
+    }
   },
   "mock": {
     "badge": "Bald verfügbar"
@@ -113,7 +125,8 @@
     "overdueTasks": "davon {count} überfällig",
     "hoursLeft": "Stunden übrig",
     "openFeedback": "Offenes Feedback",
-    "mockValue": "—"
+    "newFeedback": "davon {count} neu",
+    "openNextRound": "Nächste Runde öffnen"
   },
   "groups": {
     "collaboration": "Zusammenarbeit",

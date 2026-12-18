@@ -27,6 +27,13 @@
   height: 0.75rem;
 }
 
+/* Card heads: the whole head toggles; the button itself stays the focus target. */
+.toggle[data-stretched="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .toggle[data-expanded="true"] svg {
   transform: rotate(180deg);
 }

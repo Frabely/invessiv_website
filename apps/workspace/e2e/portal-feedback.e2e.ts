@@ -53,6 +53,7 @@ test.describe.serial("portal feedback", () => {
     const cockpit = `/de/crm?cockpit=${fixture.feedbackCustomer}&project=${fixture.feedbackProject}`;
 
     await page.goto(cockpit);
+    await page.getByRole("tab", { name: /^Feedback/ }).click();
     await page.getByRole("button", { name: "Runde 1 übergeben" }).click();
     const dialog = page.getByRole("dialog", {
       name: "Feedbackrunde 1 übergeben",

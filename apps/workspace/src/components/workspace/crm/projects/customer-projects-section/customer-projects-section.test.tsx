@@ -2,13 +2,22 @@
 
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
 import { ProjectStatus } from "@invessiv/common/constants/crm/project-statuses";
 import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
 import {
   getCrmCockpitDictionary,
+  getCrmFilesDictionary,
   getCrmOnboardingDictionary,
   getCrmQuestionnaireDictionary,
   getCrmHoursDictionary,
@@ -26,7 +35,7 @@ const navigation = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn(), replace: navigation.replace }),
   usePathname: () => "/de/crm",
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(window.location.search),
 }));
 
 const content = getCrmCockpitDictionary("de");
@@ -101,9 +110,6 @@ describe("CustomerProjectsSection", () => {
         }}
       />,
     );
-    fireEvent.click(
-      screen.getByRole("button", { name: tasksContent.section.expandLabel }),
-    );
     const action = screen.queryByRole("button", { name: /Zeit buchen:/ });
     if (status === ProjectStatus.Archived || status === ProjectStatus.Cancelled)
       expect(action).toBeNull();
@@ -113,12 +119,16 @@ describe("CustomerProjectsSection", () => {
     // jsdom has no layout; the phase scale scrolls its current step into view.
     Element.prototype.scrollIntoView = vi.fn();
   });
+  beforeEach(() => {
+    window.history.replaceState(null, "", "/de/crm");
+    navigation.replace.mockReset();
+  });
   afterEach(cleanup);
 
   it("switches the project canvas through the tabs", () => {
     const view = renderSection(false);
 
-    const panel = screen.getByRole("tabpanel");
+    const panel = screen.getByRole("tabpanel", { name: "Website" });
     expect(panel).toHaveAccessibleName("Website");
     expect(
       screen.getByRole("heading", { level: 3, name: "Website" }),
@@ -140,7 +150,7 @@ describe("CustomerProjectsSection", () => {
       />,
     );
 
-    expect(screen.getByRole("tabpanel")).toHaveAccessibleName("Shop");
+    expect(screen.getByRole("tabpanel", { name: "Shop" })).toBeVisible();
     expect(
       screen.getByRole("heading", { level: 3, name: "Shop" }),
     ).toBeVisible();
@@ -157,12 +167,12 @@ describe("CustomerProjectsSection", () => {
     const view = render(
       <CustomerProjectsSection {...props} selectedProjectId={website.id} />,
     );
-    expect(screen.getByRole("tabpanel")).toHaveAccessibleName("Website");
+    expect(screen.getByRole("tabpanel", { name: "Website" })).toBeVisible();
 
     view.rerender(
       <CustomerProjectsSection {...props} selectedProjectId={shop.id} />,
     );
-    expect(screen.getByRole("tabpanel")).toHaveAccessibleName("Shop");
+    expect(screen.getByRole("tabpanel", { name: "Shop" })).toBeVisible();
   });
 
   it("offers create and edit only with write access, editing from the project header", () => {
@@ -180,10 +190,11 @@ describe("CustomerProjectsSection", () => {
       name: content.projects.create,
     });
     expect(create).toBeVisible();
-    expect(create).toHaveTextContent(content.projects.create);
     const edit = screen.getAllByRole("button", { name: content.projects.edit });
     expect(edit).toHaveLength(1);
-    expect(screen.getByRole("tablist")).not.toContainElement(edit[0]);
+    expect(
+      screen.getByRole("tablist", { name: content.projects.tabsLabel }),
+    ).not.toContainElement(edit[0]);
 
     fireEvent.click(edit[0]);
     expect(
@@ -246,5 +257,67 @@ describe("CustomerProjectsSection", () => {
         name: getCrmOnboardingDictionary("de").project.title,
       }),
     ).toBeNull();
+  });
+  it("keeps the open area when switching projects", () => {
+    const filesContent = getCrmFilesDictionary("de");
+    const noRights = { customerWide: false, projectIds: [] };
+    const props = {
+      canWrite: false,
+      content,
+      customerId: TEST_CUSTOMER_ID,
+      locale: "de" as const,
+      projects,
+      filesContent,
+      files: {
+        projects: [],
+        read: { customerWide: false, projectIds: [website.id, shop.id] },
+        write: noRights,
+        remove: noRights,
+        members: [],
+      },
+    };
+    window.history.replaceState(
+      null,
+      "",
+      `/de/crm?cockpit=${TEST_CUSTOMER_ID}`,
+    );
+    const view = render(<CustomerProjectsSection {...props} />);
+
+    fireEvent.click(
+      screen.getByRole("tab", { name: content.projects.areas.files }),
+    );
+    // Next syncs useSearchParams after history.replaceState; the mock only sees it after a rerender.
+    view.rerender(<CustomerProjectsSection {...props} />);
+    fireEvent.click(screen.getByRole("tab", { name: "Shop" }));
+
+    expect(navigation.replace).toHaveBeenCalledWith(
+      expect.stringContaining("area=files"),
+      { scroll: false },
+    );
+  });
+  it("offers project creation as an icon button next to the tabs", () => {
+    renderSection(true);
+    const create = screen.getByRole("button", {
+      name: content.projects.create,
+    });
+    expect(create).toHaveAttribute("title", content.projects.create);
+    expect(create).not.toHaveTextContent(content.projects.create);
+  });
+
+  it("explains the empty state and offers the primary create action", () => {
+    render(
+      <CustomerProjectsSection
+        canWrite
+        content={content}
+        customerId={TEST_CUSTOMER_ID}
+        locale="de"
+        projects={[]}
+      />,
+    );
+    expect(screen.getByText(content.projects.empty)).toBeVisible();
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: content.projects.create }),
+    ).toHaveTextContent(content.projects.create);
   });
 });

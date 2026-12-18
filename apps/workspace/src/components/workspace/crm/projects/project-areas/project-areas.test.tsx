@@ -1,0 +1,251 @@
+// @vitest-environment jsdom
+
+import "@testing-library/jest-dom/vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
+import { ProjectStatus } from "@invessiv/common/constants/crm/project-statuses";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
+import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
+import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
+import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
+import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
+import { feedbackRoundsApiService } from "@/client/crm/feedback-rounds-api-service";
+import {
+  getCrmCockpitDictionary,
+  getCrmFeedbackRoundsDictionary,
+  getCrmFilesDictionary,
+  getCrmHoursDictionary,
+  getCrmTasksDictionary,
+} from "@/i18n/dictionaries/workspace/crm";
+import {
+  projectFixture,
+  taskFixture,
+  TEST_CUSTOMER_ID,
+} from "@/server/tests/workspace/crm/support/crm-fixtures";
+import {
+  feedbackRoundDetailFixture,
+  feedbackRoundSummaryFixture,
+  feedbackRoundsViewModelFixture,
+} from "@/test/fixtures/crm/feedback-rounds-view-model-fixture";
+import { ProjectAreas } from "./project-areas";
+
+const navigation = vi.hoisted(() => ({ replace: vi.fn(), refresh: vi.fn() }));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => navigation,
+  usePathname: () => "/de/crm",
+  useSearchParams: () => new URLSearchParams(window.location.search),
+}));
+
+vi.mock("@/client/crm/feedback-rounds-api-service", async (importOriginal) => {
+  const original =
+    await importOriginal<
+      typeof import("@/client/crm/feedback-rounds-api-service")
+    >();
+  return {
+    feedbackRoundsApiService: {
+      ...original.feedbackRoundsApiService,
+      markRead: vi.fn().mockResolvedValue(false),
+      changeStatus: vi.fn(),
+    },
+  };
+});
+
+const content = getCrmCockpitDictionary("de");
+const areas = content.projects.areas;
+const website = projectFixture({ id: "project-website", title: "Website" });
+const project: CockpitProjectDto = {
+  id: website.id,
+  title: website.title,
+  project: website,
+};
+
+const tasks: TasksViewModel = {
+  tasks: [taskFixture({ projectId: website.id })],
+  readableProjectIds: [website.id],
+  writableProjectIds: [],
+  members: [],
+  today: "2026-10-11",
+};
+
+const noRights = { customerWide: false, projectIds: [] };
+const files: FilesViewModel = {
+  projects: [],
+  read: { customerWide: false, projectIds: [website.id] },
+  write: noRights,
+  remove: noRights,
+  members: [],
+};
+
+const hours: HoursViewModel = {
+  canManage: false,
+  writableProjectIds: [website.id],
+  bookedMinutesByTaskId: {},
+  today: "2026-10-11",
+  hours: {
+    balance: null,
+    purchases: [],
+    allocations: [],
+    projects: [
+      {
+        projectId: website.id,
+        title: website.title,
+        status: ProjectStatus.Active,
+        allocatedMinutes: 60,
+        usedMinutes: 0,
+        goodwillMinutes: 0,
+        remainingMinutes: 60,
+        releasableMinutes: 60,
+      },
+    ],
+  },
+};
+
+function feedback(
+  overrides: Partial<FeedbackRoundsViewModel> = {},
+): FeedbackRoundsViewModel {
+  return feedbackRoundsViewModelFixture(
+    { projectId: website.id, ...overrides },
+    {
+      projectId: website.id,
+      rounds: [feedbackRoundSummaryFixture({ unread: true })],
+      canHandOver: false,
+    },
+  );
+}
+
+function renderAreas(feedbackViewModel: FeedbackRoundsViewModel = feedback()) {
+  return render(
+    <ProjectAreas
+      content={content}
+      customerId={TEST_CUSTOMER_ID}
+      feedback={feedbackViewModel}
+      feedbackContent={getCrmFeedbackRoundsDictionary("de")}
+      files={files}
+      filesContent={getCrmFilesDictionary("de")}
+      hours={hours}
+      hoursContent={getCrmHoursDictionary("de")}
+      locale="de"
+      project={project}
+      tasks={tasks}
+      tasksContent={getCrmTasksDictionary("de")}
+    />,
+  );
+}
+
+function selectedTab() {
+  return screen.getByRole("tab", { selected: true });
+}
+
+describe("ProjectAreas", () => {
+  beforeAll(() => {
+    // jsdom has no layout; the phase scale scrolls its current step into view.
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+  beforeEach(() => {
+    window.history.replaceState(null, "", "/de/crm");
+    navigation.replace.mockReset();
+    vi.mocked(feedbackRoundsApiService.markRead).mockClear();
+  });
+  afterEach(cleanup);
+
+  it("shows the readable areas in order of daily use and opens tasks first", () => {
+    renderAreas();
+
+    const tabs = within(
+      screen.getByRole("tablist", {
+        name: formatMessage(areas.label, { project: "Website" }),
+      }),
+    ).getAllByRole("tab");
+    expect(tabs).toHaveLength(4);
+    expect(tabs[0]).toHaveAccessibleName(
+      formatMessage(areas.openCount, { area: areas.tasks, count: "1" }),
+    );
+    expect(tabs[1]).toHaveAccessibleName(areas.files);
+    expect(tabs[2]).toHaveAccessibleName(
+      formatMessage(areas.withNew, { area: areas.feedback }),
+    );
+    expect(tabs[3]).toHaveAccessibleName(areas.hours);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: /Zeit buchen:/ })).toBeVisible();
+  });
+
+  it("falls back from an unknown or unreadable area", () => {
+    window.history.replaceState(null, "", "/de/crm?area=line-items");
+    renderAreas();
+    expect(selectedTab()).toHaveAccessibleName(
+      formatMessage(areas.openCount, { area: areas.tasks, count: "1" }),
+    );
+    cleanup();
+
+    window.history.replaceState(null, "", "/de/crm?area=bogus");
+    renderAreas();
+    expect(selectedTab()).toHaveAccessibleName(
+      formatMessage(areas.openCount, { area: areas.tasks, count: "1" }),
+    );
+  });
+
+  it("writes the area to the URL without a server roundtrip", () => {
+    renderAreas();
+
+    fireEvent.click(screen.getByRole("tab", { name: /^Feedback/ }));
+
+    expect(new URLSearchParams(window.location.search).get("area")).toBe(
+      "feedback",
+    );
+    expect(navigation.replace).not.toHaveBeenCalled();
+    expect(screen.getByRole("tab", { name: /^Feedback/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+  });
+
+  it("opens feedback for a requested round", async () => {
+    renderAreas(
+      feedback({
+        detail: feedbackRoundDetailFixture({ projectId: website.id }),
+      }),
+    );
+
+    expect(screen.getByRole("tab", { name: /^Feedback/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await waitFor(() =>
+      expect(feedbackRoundsApiService.markRead).toHaveBeenCalled(),
+    );
+  });
+
+  it("does not mount the round detail while another area is open", () => {
+    window.history.replaceState(null, "", "/de/crm?area=tasks");
+    // Same feedback with detail; the positive control is the test above.
+    renderAreas(
+      feedback({
+        detail: feedbackRoundDetailFixture({ projectId: website.id }),
+      }),
+    );
+
+    expect(feedbackRoundsApiService.markRead).not.toHaveBeenCalled();
+    expect(screen.getByRole("tab", { name: /^Aufgaben/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+  });
+});

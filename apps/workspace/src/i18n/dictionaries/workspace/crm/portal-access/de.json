@@ -13,6 +13,11 @@
   "lastSeen": "Zuletzt angemeldet: {date}",
   "neverSeen": "Noch nicht angemeldet",
   "expires": "Gültig bis {date}",
+  "summary": {
+    "active": "{count} aktiv",
+    "invited": "{count} eingeladen",
+    "none": "Noch kein Zugang"
+  },
   "dialog": {
     "title": "Kontakt ins Portal einladen",
     "contact": "Kontakt",
