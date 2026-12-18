@@ -24,6 +24,7 @@ type HeroSectionBaseProps = {
   heroTrustChips?: TrustPoint[];
   heroVideoSrc?: string;
   fullscreenVisual?: boolean;
+  tagInTitle?: boolean;
   title: string;
   visualBleed?: boolean;
 };
@@ -60,9 +61,13 @@ export function HeroSection(props: HeroSectionProps) {
     heroTrustChips,
     heroVideoSrc,
     fullscreenVisual = false,
+    tagInTitle = false,
     title,
     visualBleed = false,
   } = props;
+  const titleText = (
+    <GradientText className={styles.titleText}>{title}</GradientText>
+  );
   return (
     <section
       className={`${styles.root} ${compactMobile ? styles.compactMobile : ""} ${visualBleed ? styles.visualBleed : ""} ${fullscreenVisual ? styles.fullscreenVisualRoot : ""} hero`}
@@ -75,10 +80,19 @@ export function HeroSection(props: HeroSectionProps) {
 
       <div className={styles.grid}>
         <div className={styles.content}>
-          <EyebrowPill className={styles.tag}>{heroTag}</EyebrowPill>
-          <h1 className={styles.title}>
-            <GradientText className={styles.titleText}>{title}</GradientText>
-          </h1>
+          {tagInTitle ? (
+            <h1 className={`${styles.title} ${styles.titleWithTag}`}>
+              <EyebrowPill as="span" className={styles.tag}>
+                {heroTag}
+              </EyebrowPill>{" "}
+              {titleText}
+            </h1>
+          ) : (
+            <>
+              <EyebrowPill className={styles.tag}>{heroTag}</EyebrowPill>
+              <h1 className={styles.title}>{titleText}</h1>
+            </>
+          )}
           <p className={styles.description}>{description}</p>
 
           <div className={styles.ctaRow}>

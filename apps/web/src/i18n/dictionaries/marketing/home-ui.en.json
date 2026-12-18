@@ -2,7 +2,7 @@
   "heroPrimaryCta": "Discuss a free homepage draft",
   "heroSecondaryCta": "Explore services",
   "heroDescription": "I’m Moritz Hecht. I design websites for lawyers, tax advisers, notaries and small B2B service firms. Visitors see right away how you can help and get in touch with the right questions.",
-  "heroTag": "WEB DESIGN FROM CHEMNITZ",
+  "heroTag": "Web design from Chemnitz",
   "heroTrustChips": [
     {
       "iconKey": "directContact",
@@ -71,8 +71,8 @@
       },
       {
         "author": "owner",
-        "highlights": ["I design and build your website myself"],
-        "text": "I design and build your website myself. If you want to add another practice area or let clients book appointments online later, I can build that into your site."
+        "highlights": ["I handle the web design and development myself"],
+        "text": "I handle the web design and development myself. If you want to add another practice area or let clients book appointments online later, I can build that into your site."
       },
       {
         "author": "visitor",

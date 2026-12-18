@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HeroSection } from "./hero-section";
@@ -100,6 +100,41 @@ describe("HeroSection", () => {
       }),
     ).toBeTruthy();
     expect(screen.queryByText("Hero visual")).toBeNull();
+  });
+
+  it("keeps the tag outside the heading by default and inside it when requested", () => {
+    const props = {
+      description: "Kurze Beschreibung",
+      heroPrimaryCta: "Anfragen",
+      heroSecondaryCta: "Leistungen",
+      heroTag: "Webdesign aus Chemnitz",
+      heroVisualAriaLabel: "Hero visual preview",
+      primaryCtaAnalytics: {
+        cta: "home_hero_primary",
+        target: "contact_form",
+      },
+      primaryCtaHref: "#contact",
+      secondaryCtaAnalytics: {
+        cta: "home_hero_secondary",
+        target: "services",
+      },
+      secondaryCtaHref: "#services",
+      title: "Websites, die Vertrauen schaffen.",
+    } as const;
+
+    const plain = render(<HeroSection {...props} />);
+    expect(
+      within(plain.container).getByRole("heading", { level: 1 }).textContent,
+    ).toBe("Websites, die Vertrauen schaffen.");
+    plain.unmount();
+
+    const withTag = render(<HeroSection {...props} tagInTitle />);
+    expect(
+      within(withTag.container).getByRole("heading", {
+        level: 1,
+        name: "Webdesign aus Chemnitz Websites, die Vertrauen schaffen.",
+      }),
+    ).toBeTruthy();
   });
 
   it("supports custom CTA targets for route-specific hero reuse", () => {

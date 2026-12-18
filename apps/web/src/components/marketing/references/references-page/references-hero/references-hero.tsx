@@ -38,8 +38,10 @@ export function ReferencesHero({
       </div>
 
       <div className={styles.copy}>
-        <EyebrowPill>{content.kicker}</EyebrowPill>
         <h1 className={styles.title}>
+          <EyebrowPill as="span" className={styles.kicker}>
+            {content.kicker}
+          </EyebrowPill>{" "}
           <GradientText>{content.title}</GradientText>
         </h1>
         <ol className={styles.questions}>

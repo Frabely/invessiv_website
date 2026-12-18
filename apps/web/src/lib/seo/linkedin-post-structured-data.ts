@@ -1,15 +1,11 @@
-import { COMPANY, COMPANY_ORGANIZATION_SAME_AS } from "@/config/company";
 import type { Locale } from "@/config/i18n";
 import { getLinkedInPostMetaContent } from "@/i18n/dictionaries/linkedin-post/meta";
-import { SITE_LOGO_URL, SITE_URL } from "@/lib/site-metadata";
-
-const PHONE_DISPLAY_BY_LOCALE: Record<Locale, string> = {
-  de: COMPANY.contact.phoneDisplayDe,
-  en: COMPANY.contact.phoneDisplayEn,
-};
+import { createOrganizationStructuredData } from "@/lib/seo/organization-structured-data";
+import { SITE_URL } from "@/lib/site-metadata";
 
 export function createLinkedInPostStructuredData(locale: Locale) {
-  const organizationId = `${SITE_URL}#organization`;
+  const organization = createOrganizationStructuredData(locale);
+  const organizationId = organization["@id"];
   const pageUrl = `${SITE_URL}/${locale}/services/linkedin-post`;
   const servicesUrl = `${SITE_URL}/${locale}#services`;
   const applicationId = `${pageUrl}#application`;
@@ -20,16 +16,7 @@ export function createLinkedInPostStructuredData(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": organizationId,
-        name: COMPANY.brandName,
-        url: SITE_URL,
-        logo: SITE_LOGO_URL,
-        email: COMPANY.contact.email,
-        telephone: PHONE_DISPLAY_BY_LOCALE[locale],
-        sameAs: COMPANY_ORGANIZATION_SAME_AS,
-      },
+      { ...organization },
       {
         "@type": "SoftwareApplication",
         "@id": applicationId,

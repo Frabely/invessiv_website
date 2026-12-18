@@ -1,14 +1,11 @@
-import {
-  COMPANY,
-  COMPANY_ORGANIZATION_SAME_AS,
-  COMPANY_SOCIAL_LINKEDIN,
-} from "@/config/company";
+import { COMPANY, COMPANY_SOCIAL_LINKEDIN } from "@/config/company";
 import type { QnaItemCopy } from "@/common/contracts/marketing/qna-copy";
 import type { Locale } from "@/config/i18n";
 import { FAQ_SECTION_ID } from "@/config/navigation/home";
 import { SITE_ROUTES } from "@/config/routes";
 import { createLocalePathname } from "@/lib/navigation/locale-pathname";
-import { SITE_LOGO_URL, SITE_URL } from "@/lib/site-metadata";
+import { createOrganizationStructuredData } from "@/lib/seo/organization-structured-data";
+import { SITE_URL } from "@/lib/site-metadata";
 import { getHomeMetaContent } from "@/i18n/dictionaries/marketing/home-meta";
 
 export function createMarketingStructuredData(
@@ -20,16 +17,12 @@ export function createMarketingStructuredData(
   },
   faqItems: QnaItemCopy[],
 ) {
-  const organizationId = `${SITE_URL}#organization`;
+  const organization = createOrganizationStructuredData(locale);
+  const organizationId = organization["@id"];
   const personId = `${SITE_URL}#moritz-hecht`;
   const homeUrl = `${SITE_URL}${createLocalePathname(SITE_ROUTES.HOME, locale)}`;
   const { imageAlt, squareImageUrl } = getHomeMetaContent(locale);
   const primaryImageId = `${homeUrl}#primary-image`;
-  const phoneDisplayByLocale: Record<Locale, string> = {
-    de: COMPANY.contact.phoneDisplayDe,
-    en: COMPANY.contact.phoneDisplayEn,
-  };
-  const phoneDisplay = phoneDisplayByLocale[locale];
 
   return {
     "@context": "https://schema.org",
@@ -54,22 +47,8 @@ export function createMarketingStructuredData(
         publisher: { "@id": organizationId },
       },
       {
-        "@type": "Organization",
-        "@id": organizationId,
-        name: COMPANY.brandName,
+        ...organization,
         legalName: COMPANY.legalName,
-        url: SITE_URL,
-        logo: SITE_LOGO_URL,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: COMPANY.address.street,
-          postalCode: COMPANY.address.postalCode,
-          addressLocality: COMPANY.address.city,
-          addressCountry: COMPANY.address.countryCode,
-        },
-        email: COMPANY.contact.email,
-        telephone: phoneDisplay,
-        sameAs: COMPANY_ORGANIZATION_SAME_AS,
         founder: {
           "@id": personId,
         },

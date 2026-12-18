@@ -7,7 +7,7 @@ describe("home-meta", () => {
     const content = getHomeMetaContent("de");
 
     expect(content.title).toBe(
-      "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
+      "Invessiv | Webdesign aus Chemnitz von Moritz Hecht",
     );
     expect(content.description).toBe(
       "Webdesign aus Chemnitz für Anwälte, Steuerberater, Notare und B2B-Dienstleister. Bevor du zusagst, bekommst du einen kostenlosen Startseitenentwurf.",
@@ -27,7 +27,7 @@ describe("home-meta", () => {
     const content = getHomeMetaContent("en");
 
     expect(content.title).toBe(
-      "Invessiv | Moritz Hecht – Web Design from Chemnitz",
+      "Invessiv | Web Design from Chemnitz by Moritz Hecht",
     );
     expect(content.description).toBe(
       "Web design from Chemnitz for lawyers, tax advisers, notaries and small B2B service firms. See a free preview of your homepage before you commit.",

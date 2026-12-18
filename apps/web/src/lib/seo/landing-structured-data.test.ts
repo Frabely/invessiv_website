@@ -8,6 +8,7 @@ import { getHomeMetaContent } from "@/i18n/dictionaries/marketing/home-meta";
 import { SITE_URL } from "@/lib/site-metadata";
 import { createLandingStructuredData } from "./landing-structured-data";
 import { createMarketingStructuredData } from "./marketing-structured-data";
+import { createOrganizationStructuredData } from "./organization-structured-data";
 
 function graphEntry<T extends string>(
   data: ReturnType<typeof createLandingStructuredData>,
@@ -21,7 +22,7 @@ describe("landing-structured-data", () => {
     const data = createLandingStructuredData("de");
 
     expect(data["@graph"].map((entry) => entry["@type"])).toEqual([
-      "Organization",
+      "ProfessionalService",
       "Service",
       "FAQPage",
       "BreadcrumbList",
@@ -67,7 +68,7 @@ describe("landing-structured-data", () => {
     const homeMeta = getHomeMetaContent("de");
     const landingOrganization = graphEntry(
       createLandingStructuredData("de"),
-      "Organization",
+      "ProfessionalService",
     );
     const marketingOrganization = createMarketingStructuredData(
       "de",
@@ -77,10 +78,13 @@ describe("landing-structured-data", () => {
         serviceType: homeMeta.serviceType,
       },
       [],
-    )["@graph"].find((entry) => entry["@type"] === "Organization");
+    )["@graph"].find((entry) => entry["@type"] === "ProfessionalService");
 
     expect(landingOrganization?.["@id"]).toBe(marketingOrganization?.["@id"]);
-    expect(landingOrganization?.sameAs).toEqual(marketingOrganization?.sameAs);
+    expect(landingOrganization).toEqual(createOrganizationStructuredData("de"));
+    expect(marketingOrganization).toMatchObject(
+      createOrganizationStructuredData("de"),
+    );
   });
 
   it("localizes service and offer fields", () => {

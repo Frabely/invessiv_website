@@ -29,7 +29,7 @@ describe("marketing-structured-data", () => {
     );
 
     const organization = data["@graph"].find(
-      (entry) => entry["@type"] === "Organization",
+      (entry) => entry["@type"] === "ProfessionalService",
     );
     const website = data["@graph"].find(
       (entry) => entry["@type"] === "WebSite",
@@ -40,7 +40,7 @@ describe("marketing-structured-data", () => {
     );
 
     expect(organization).toMatchObject({
-      "@type": "Organization",
+      "@type": "ProfessionalService",
       logo: "https://www.invessiv.com/brand/icon.png",
       name: "Invessiv",
       legalName: "Invessiv – Inhaber Moritz Hecht",
@@ -103,7 +103,7 @@ describe("marketing-structured-data", () => {
       );
 
       const organization = graph.find(
-        (entry) => entry["@type"] === "Organization",
+        (entry) => entry["@type"] === "ProfessionalService",
       );
 
       expect(organization).toMatchObject({

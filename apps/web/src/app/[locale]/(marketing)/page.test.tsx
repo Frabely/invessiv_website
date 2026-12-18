@@ -22,15 +22,15 @@ describe("LocalePage metadata", () => {
 
     expect(metadata.alternates?.canonical).toBe("https://www.invessiv.com/de");
     expect(metadata.title).toEqual({
-      absolute: "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
+      absolute: "Invessiv | Webdesign aus Chemnitz von Moritz Hecht",
     });
     expect(metadata.description).toBe(getHomeMetaContent("de").description);
     expect(metadata.openGraph?.title).toBe(
-      "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
+      "Invessiv | Webdesign aus Chemnitz von Moritz Hecht",
     );
     expect(metadata.openGraph?.description).toBe(metadata.description);
     expect(metadata.twitter?.title).toBe(
-      "Invessiv | Moritz Hecht – Webdesign aus Chemnitz",
+      "Invessiv | Webdesign aus Chemnitz von Moritz Hecht",
     );
     expect(metadata.twitter?.description).toBe(metadata.description);
     expect(metadata.openGraph?.url).toBe("https://www.invessiv.com/de");

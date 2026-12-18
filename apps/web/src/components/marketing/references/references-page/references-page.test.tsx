@@ -63,7 +63,10 @@ describe("ReferencesPage", () => {
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole("heading", { level: 1, name: content.hero.title }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: `${content.hero.kicker} ${content.hero.title}`,
+      }),
     ).toBeInTheDocument();
 
     const index = screen.getByRole("list", { name: content.hero.indexLabel });
