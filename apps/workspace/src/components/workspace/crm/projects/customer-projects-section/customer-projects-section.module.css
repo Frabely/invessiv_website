@@ -15,19 +15,21 @@
   flex: 1 1 auto;
 }
 
-.createButton {
+.createAction {
   flex: 0 0 auto;
-  min-width: 2.35rem;
-  min-height: 2.35rem;
   margin-left: auto;
-  padding: 0.45rem 0.75rem;
-  border-radius: 10px;
-  gap: 0.45rem;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  padding: 1.5rem 0;
 }
 
 .empty {
+  max-width: 60ch;
   margin: 0;
-  padding: 1.5rem 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-body-sm);
 }

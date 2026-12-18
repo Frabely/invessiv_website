@@ -1,46 +1,52 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import {
   faArrowUpFromBracket,
   faLink,
 } from "@fortawesome/free-solid-svg-icons";
-import { AssetKind } from "@invessiv/common/constants/files/asset-kind";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { AssetKind } from "@invessiv/common/constants/files/asset-kind";
 import { UPLOAD_ACCEPT_ATTRIBUTE } from "@invessiv/common/constants/files/upload-accept";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { FileDropZoneVariant } from "@invessiv/common/constants/ui/file-drop-zone-variants";
 import type { FileDto } from "@invessiv/common/contracts/files/file.dto";
-import { filePreviewSelection } from "@/common/patterns/files/file-preview-selection";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
 import {
   ButtonControl,
   FileArchiveToolbar,
   FileDropZone,
   FileLightbox,
-  PrimaryCtaButton,
+  SecondaryCtaButton,
   useFileDragTarget,
 } from "@invessiv/ui";
-import { filesApiService } from "@/client/crm/files-api-service";
+import type { ProjectAreaState } from "@/common/contracts/crm/project-area-state";
+import { CustomerListQueryParam } from "@/common/constants/crm/list/customer-list-query-params";
+import { filePreviewSelection } from "@/common/patterns/files/file-preview-selection";
 import { FileListLoadStatus } from "@/common/constants/files/file-list-load-status";
 import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
+import type { CustomerFilesFilter } from "@/common/contracts/crm/files/customer-files-filter";
 import { customerFilesFilter } from "@/common/patterns/crm/files/customer-files-filter";
 import { crmScopeRights } from "@/common/patterns/crm/crm-scope-rights";
 import { fileArchiveSelection } from "@/common/patterns/files/file-archive-selection";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { CustomerFilesQueryParam } from "@/common/constants/crm/files/customer-files-query-params";
+import { MAX_ARCHIVE_FILES } from "@/common/constants/files/file-archive-limits";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+import { filesApiService } from "@/client/crm/files-api-service";
 import type { Locale } from "@/config/i18n";
 import { useCustomerFiles } from "@/hooks/workspace/crm/use-customer-files";
 import { useCustomerFilesFilter } from "@/hooks/workspace/crm/use-customer-files-filter";
-import { CustomerFilesQueryParam } from "@/common/constants/crm/files/customer-files-query-params";
 import { useFileSelection } from "@/hooks/shared/use-file-selection";
 import { useFileDownloads } from "@/hooks/shared/use-file-downloads";
 import type { CrmFilesDictionary } from "@/i18n/dictionaries/workspace/crm";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { FileDeleteDialog } from "../file-delete-dialog/file-delete-dialog";
 import { FileEditDialog } from "../file-edit-dialog/file-edit-dialog";
 import { FileLinkDialog } from "../file-link-dialog/file-link-dialog";
 import { FilesToolbar } from "../files-toolbar/files-toolbar";
 import { FileUploadDialog } from "../file-upload-dialog/file-upload-dialog";
 import { CustomerFilesList } from "../customer-files-list/customer-files-list";
-import { MAX_ARCHIVE_FILES } from "@/common/constants/files/file-archive-limits";
 import styles from "./customer-files-section.module.css";
 
 type CustomerFilesSectionProps = {
@@ -53,6 +59,8 @@ type CustomerFilesSectionProps = {
   revision: number;
   viewModel: FilesViewModel;
   onChangedAction: () => void;
+  filterState?: ProjectAreaState<CustomerFilesFilter>;
+  variant?: CollapsibleSectionVariant;
 };
 
 type FileOverlay =
@@ -74,11 +82,18 @@ export function CustomerFilesSection({
   revision,
   viewModel,
   onChangedAction,
+  filterState,
+  variant,
 }: CustomerFilesSectionProps) {
+  const params = useSearchParams();
+  const openCustomerFiles =
+    projectId === undefined &&
+    params.get(CustomerListQueryParam.CustomerFiles) === "1";
   const filters = useCustomerFilesFilter({
     readableProjectIds: viewModel.read.projectIds,
     syncUrl: projectId === undefined,
     fixedProjectId: projectId,
+    filterState,
   });
   const list = useCustomerFiles(customerId, filters.filter, revision);
   const selection = useFileSelection(
@@ -166,16 +181,21 @@ export function CustomerFilesSection({
       {...drag.handlers}
     >
       <CollapsibleSection
+        defaultExpanded={openCustomerFiles}
+        expandOn={
+          openCustomerFiles ? CustomerListQueryParam.CustomerFiles : null
+        }
+        variant={variant}
         action={
           canWrite ? (
-            <PrimaryCtaButton
-              className={styles.headerAction}
+            <SecondaryCtaButton
+              size={ButtonSize.Control}
               onClick={() => openUpload()}
               type="button"
             >
               <FontAwesomeIcon aria-hidden="true" icon={faArrowUpFromBracket} />
               {content.actions.upload}
-            </PrimaryCtaButton>
+            </SecondaryCtaButton>
           ) : null
         }
         after={

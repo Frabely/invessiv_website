@@ -73,7 +73,7 @@ test.describe.serial("portal files", () => {
 
     await page.goto(`/de/crm?cockpit=${fixture.filesCustomer}`);
     await page
-      .getByRole("button", { name: "Dateien & Links ausklappen", exact: true })
+      .getByRole("button", { name: "Dateien & Links aufklappen", exact: true })
       .click();
     let internalId = "";
     for (const [name, visible] of [
@@ -203,7 +203,7 @@ test.describe.serial("portal files", () => {
     const name = `Chat intern ${Date.now().toString(36)}`;
     await page.goto(`/de/crm?cockpit=${fixture.filesCustomer}`);
     await page
-      .getByRole("button", { name: "Dateien & Links ausklappen", exact: true })
+      .getByRole("button", { name: "Dateien & Links aufklappen", exact: true })
       .click();
     await page.getByRole("button", { name: "Link hinzufügen" }).click();
     const linkDialog = page.getByRole("dialog", { name: "Link hinzufügen" });
@@ -289,6 +289,9 @@ test.describe.serial("portal files", () => {
     const internalName = `internal-${suffix}.txt`;
     const customerName = `customer-${suffix}.txt`;
     await page.goto(`/de/crm?cockpit=${fixture.filesCustomer}`);
+    await page
+      .getByRole("button", { name: "Dateien & Links aufklappen", exact: true })
+      .click();
     await page.getByRole("button", { name: "Datei hochladen" }).click();
     const uploadDialog = page.getByRole("dialog", {
       name: "Dateien hochladen",

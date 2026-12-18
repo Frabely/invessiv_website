@@ -1,6 +1,5 @@
-"use client";
-
 import type { ReactNode } from "react";
+import type { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
 import type { TaskHoursContext } from "@/common/contracts/crm/hours/task-hours-context";
 import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
@@ -11,6 +10,12 @@ import type { CrmHoursDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { ProjectHoursSection } from "../project-hours-section/project-hours-section";
 import { TimeEntryFormDialog } from "../time-entry-form-dialog/time-entry-form-dialog";
 
+type ProjectHoursCanvasParts = {
+  taskHours: TaskHoursContext | undefined;
+  /** Null when the project has no hours the actor may read. */
+  hoursSection: ReactNode;
+};
+
 export type ProjectHoursCanvasProps = {
   content?: CrmHoursDictionary;
   customerId: string;
@@ -18,10 +23,14 @@ export type ProjectHoursCanvasProps = {
   locale: Locale;
   projectId: string;
   tasks?: TasksViewModel;
-  renderTasksAction: (hours: TaskHoursContext | undefined) => ReactNode;
+  sectionVariant?: CollapsibleSectionVariant;
+  children: (parts: ProjectHoursCanvasParts) => ReactNode;
 };
 
-/** Binds task shortcuts and the hours section to the same booking form. */
+/**
+ * Binds task shortcuts and the hours section to the same booking form. The caller places both
+ * parts; the booking dialog stays here so it outlives switching between them.
+ */
 export function ProjectHoursCanvas({
   content,
   customerId,
@@ -29,11 +38,13 @@ export function ProjectHoursCanvas({
   locale,
   projectId,
   tasks,
-  renderTasksAction,
+  sectionVariant,
+  children,
 }: ProjectHoursCanvasProps) {
   const canvas = useProjectHoursCanvas();
   const context = projectHoursCanvasContext(projectId, hours, tasks);
-  if (!context || !content) return renderTasksAction(undefined);
+  if (!context || !content)
+    return children({ taskHours: undefined, hoursSection: null });
 
   const taskHours: TaskHoursContext = {
     bookedMinutesByTaskId: context.bookedMinutesByTaskId,
@@ -44,21 +55,26 @@ export function ProjectHoursCanvas({
   };
   return (
     <>
-      {renderTasksAction(taskHours)}
-      <ProjectHoursSection
-        canManage={context.canManage}
-        canWrite={context.canWrite}
-        content={content}
-        customerId={customerId}
-        freeMinutes={context.freeMinutes}
-        locale={locale}
-        onBookAction={() => canvas.open(null)}
-        onChangedAction={canvas.changed}
-        onEditAction={(entry) => canvas.open(entry)}
-        project={context.project}
-        revision={canvas.revision}
-        tasks={context.tasks}
-      />
+      {children({
+        taskHours,
+        hoursSection: (
+          <ProjectHoursSection
+            canManage={context.canManage}
+            canWrite={context.canWrite}
+            content={content}
+            customerId={customerId}
+            freeMinutes={context.freeMinutes}
+            locale={locale}
+            onBookAction={() => canvas.open(null)}
+            onChangedAction={canvas.changed}
+            onEditAction={(entry) => canvas.open(entry)}
+            project={context.project}
+            revision={canvas.revision}
+            tasks={context.tasks}
+            variant={sectionVariant}
+          />
+        ),
+      })}
       {canvas.dialog ? (
         <TimeEntryFormDialog
           content={content}

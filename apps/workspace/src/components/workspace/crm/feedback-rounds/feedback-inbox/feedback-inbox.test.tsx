@@ -65,6 +65,7 @@ describe("FeedbackInbox", () => {
       cockpit: "customer-1",
       project: "project-1",
       feedbackRound: "round-1",
+      area: "feedback",
     });
   });
 

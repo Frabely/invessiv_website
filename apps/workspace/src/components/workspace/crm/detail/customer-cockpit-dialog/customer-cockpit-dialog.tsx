@@ -26,18 +26,19 @@ import type {
   CrmTasksDictionary,
   CrmFeedbackRoundsDictionary,
   CrmOnboardingDictionary,
-  CrmQuestionnaireDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
 import type { SettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
 import type { ProjectLineItemsViewModel } from "@/common/contracts/crm/project-line-items-view-model";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
 import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
+import type { OpenFeedbackKpiViewModel } from "@/common/contracts/crm/open-feedback-kpi-view-model";
 import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
 import type { CredentialsViewModel } from "@/common/contracts/crm/credentials/credentials-view-model";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
 import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
 import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
 import type { Locale } from "@/config/i18n";
+import type { CrmQuestionnaireErrorsDictionary } from "@/common/contracts/crm/questionnaire/crm-questionnaire-errors-dictionary";
 
 type CustomerCockpitDialogProps = {
   accessContent?: CrmAccessDictionary;
@@ -74,6 +75,7 @@ type CustomerCockpitDialogProps = {
   projectLineItems?: ProjectLineItemsViewModel;
   projectLineItemsContent?: CrmProjectLineItemsDictionary;
   rolesHref?: string;
+  openFeedback?: OpenFeedbackKpiViewModel;
   tasks?: TasksViewModel;
   tasksContent?: CrmTasksDictionary;
   /** Project tab from the URL. */
@@ -83,7 +85,7 @@ type CustomerCockpitDialogProps = {
   feedbackContent?: CrmFeedbackRoundsDictionary;
   onboarding?: OnboardingViewModel;
   onboardingContent?: CrmOnboardingDictionary;
-  questionnaireErrors?: CrmQuestionnaireDictionary["errors"];
+  questionnaireErrors?: CrmQuestionnaireErrorsDictionary;
   portalAccess?: PortalAccessDto;
   portalAccessContent?: CrmPortalAccessDictionary;
 };
@@ -123,6 +125,7 @@ export function CustomerCockpitDialog({
   projectLineItems,
   projectLineItemsContent,
   rolesHref,
+  openFeedback,
   tasks,
   tasksContent,
   selectedProjectId,
@@ -183,6 +186,7 @@ export function CustomerCockpitDialog({
         projectLineItemsContent={projectLineItemsContent}
         rolesHref={rolesHref}
         showHeading={false}
+        openFeedback={openFeedback}
         tasks={tasks}
         tasksContent={tasksContent}
         selectedProjectId={selectedProjectId}

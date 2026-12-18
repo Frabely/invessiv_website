@@ -9,11 +9,11 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import { AccessScopeType } from "@invessiv/common/constants/auth/access-scope-types";
 import { Permission } from "@invessiv/common/constants/auth/permissions";
 import type { AccessScopeEntryDto } from "@invessiv/common/contracts/auth/access-scope-entry.dto";
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { getCrmAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { getSettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
 import { CustomerAccessSection } from "./customer-access-section";
@@ -197,5 +197,39 @@ describe("CustomerAccessSection", () => {
       }),
     );
     expect(mocks.refresh).toHaveBeenCalled();
+  });
+
+  it("counts distinct visible members in the collapsed head", () => {
+    render(
+      <CustomerAccessSection
+        accessScopes={[
+          assignment,
+          {
+            ...assignment,
+            id: "scope-2",
+            scope: {
+              type: AccessScopeType.Project,
+              customerId: customer.id,
+              projectId: "project-1",
+            },
+            projectTitle: "Website-Relaunch",
+          },
+          { ...assignment, id: "scope-3", workspaceMemberId: "member-2" },
+        ]}
+        content={content}
+        customer={customer}
+        members={[member]}
+        permissionsContent={getSettingsPermissionsDictionary("de")}
+        projects={projects}
+        roles={roles}
+        rolesHref="/de/settings?tab=roles"
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        formatMessage(content.section.assignedCount, { count: "1" }),
+      ),
+    ).toBeVisible();
   });
 });

@@ -3,23 +3,24 @@
 import { useState } from "react";
 import { faStopwatch } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import type { CustomerHoursProjectDto } from "@invessiv/common/contracts/crm/hours/customer-hours-project.dto";
 import type { TimeEntryDto } from "@invessiv/common/contracts/crm/hours/time-entry.dto";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { ButtonControl, HoursMeter, PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { ButtonControl, HoursMeter, SecondaryCtaButton } from "@invessiv/ui";
 import { hoursDistribution } from "@invessiv/common/patterns/time/hours-distribution";
 import { HourAllocationDirection } from "@/common/constants/crm/hour-allocation-directions";
 import type { TimeEntryTaskOption } from "@/common/contracts/crm/hours/time-entry-task-option";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { projectHoursActions } from "@/common/patterns/crm/hours/project-hours-actions";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import { useProjectTimeEntries } from "@/hooks/workspace/crm/use-project-time-entries";
 import type { CrmHoursDictionary } from "@/i18n/dictionaries/workspace/crm";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { HourAllocationDialog } from "../hour-allocation-dialog/hour-allocation-dialog";
 import { TimeEntryDeleteDialog } from "../time-entry-delete-dialog/time-entry-delete-dialog";
 import { ProjectTimeEntryContent } from "./project-time-entry-content";
-import { projectHoursActions } from "@/common/patterns/crm/hours/project-hours-actions";
 import styles from "./project-hours-section.module.css";
 
 export type ProjectHoursSectionProps = {
@@ -42,6 +43,7 @@ export type ProjectHoursSectionProps = {
   revision: number;
   /** Null without the right to read tasks: entries then show no task line. */
   tasks: readonly TimeEntryTaskOption[] | null;
+  variant?: CollapsibleSectionVariant;
 };
 
 /**
@@ -62,6 +64,7 @@ export function ProjectHoursSection({
   project,
   revision,
   tasks,
+  variant,
 }: ProjectHoursSectionProps) {
   const list = useProjectTimeEntries(project.projectId, revision);
   const [direction, setDirection] = useState<HourAllocationDirection | null>(
@@ -96,16 +99,17 @@ export function ProjectHoursSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         canBook ? (
-          <PrimaryCtaButton
-            className={styles.actionButton}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={onBookAction}
             type="button"
           >
             <FontAwesomeIcon aria-hidden="true" icon={faStopwatch} />
             {text.bookAction}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : null
       }
       after={

@@ -141,6 +141,9 @@ test.describe.serial("portal access", () => {
       expect(
         (await page.goto(`/de/crm?cockpit=${fixture.customerA}`))?.status(),
       ).toBe(HttpResponseCode.Ok);
+      await page
+        .getByRole("button", { name: "Portalzugang aufklappen" })
+        .click();
       await page.getByRole("button", { name: "Kontakt einladen" }).click();
       await page.getByRole("button", { name: "Kontakt", exact: true }).click();
       await page

@@ -1,20 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { faClipboardList } from "@fortawesome/free-solid-svg-icons";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import { TaskStatus } from "@invessiv/common/constants/crm/task-statuses";
 import type { TaskDto } from "@invessiv/common/contracts/crm/task.dto";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
-import { ButtonControl, PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { ButtonControl, SecondaryCtaButton } from "@invessiv/ui";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
+import type { ProjectAreaState } from "@/common/contracts/crm/project-area-state";
 import type { TaskAssigneeOption } from "@/common/contracts/crm/tasks-view-model";
 import type { TaskHoursContext } from "@/common/contracts/crm/hours/task-hours-context";
+import { taskDueStateService } from "@/common/patterns/tasks/task-due-state";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import { useTaskStatusChange } from "@/hooks/workspace/use-task-status-change";
 import type { CrmTasksDictionary } from "@/i18n/dictionaries/workspace/crm";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { taskDueStateService } from "@/common/patterns/tasks/task-due-state";
 import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
 import { TaskFormDialog } from "../task-form-dialog/task-form-dialog";
@@ -35,6 +37,9 @@ type ProjectTasksSectionProps = {
    * as before. Booking is offered only when `onBookTimeAction` is passed as well.
    */
   hours?: TaskHoursContext;
+  closedTasksState?: ProjectAreaState<boolean>;
+  trackStatusChangeAction?: (request: Promise<void>) => void;
+  variant?: CollapsibleSectionVariant;
 };
 
 /**
@@ -51,11 +56,15 @@ export function ProjectTasksSection({
   tasks,
   today,
   hours,
+  closedTasksState,
+  trackStatusChangeAction,
+  variant,
 }: ProjectTasksSectionProps) {
   const statusChange = useTaskStatusChange(content);
   const [editing, setEditing] = useState<TaskDto | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [showClosed, setShowClosed] = useState(false);
+  const localClosedTasks = useState(false);
+  const [showClosed, setShowClosed] = closedTasksState ?? localClosedTasks;
   // The task that was just marked done here; booking time for it is offered once, never forced.
   const [justDoneTaskId, setJustDoneTaskId] = useState<string | null>(null);
 
@@ -74,7 +83,8 @@ export function ProjectTasksSection({
 
   function changeStatus(task: TaskDto, status: TaskStatus) {
     setJustDoneTaskId(status === TaskStatus.Done ? task.id : null);
-    statusChange.changeStatus(task, status);
+    const request = statusChange.changeStatus(task, status);
+    trackStatusChangeAction?.(request);
   }
 
   function bookTime(task: TaskDto) {
@@ -132,16 +142,17 @@ export function ProjectTasksSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         canWrite ? (
-          <PrimaryCtaButton
-            className={styles.actionButton}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={() => openDialog(null)}
             type="button"
           >
-            <FontAwesomeIcon aria-hidden="true" icon={faClipboardList} />
+            <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
             {content.section.addAction}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : null
       }
       after={

@@ -1,28 +1,41 @@
 "use client";
 
-import { CustomerServiceRequestsSection } from "@/components/workspace/crm/service-requests/customer-service-requests-section/customer-service-requests-section";
-import type { ServiceRequestsViewModel } from "@/common/contracts/crm/service-requests-view-model";
-import type { CrmServiceRequestsDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { useId, useState } from "react";
-import { faEnvelope, faUserTie } from "@fortawesome/free-solid-svg-icons";
+import {
+  faArrowRight,
+  faEnvelope,
+  faUserTie,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import type { CustomerCockpitDto } from "@invessiv/common/contracts/crm/customer-cockpit.dto";
 import type { PortalAccessDto } from "@invessiv/common/contracts/crm/portal-access.dto";
 import type { InternalConversationDto } from "@invessiv/common/contracts/crm/internal-conversation.dto";
-import { CustomerConversation } from "@/components/workspace/crm/messages/customer-conversation/customer-conversation";
-import { describeUnreadBadge } from "@/common/patterns/crm/describe-unread-badge";
-import { PortalAccessSection } from "@/components/workspace/crm/portal-access/portal-access-section/portal-access-section";
 import type { AccessScopeEntryDto } from "@invessiv/common/contracts/auth/access-scope-entry.dto";
 import type { AccessProjectOptionDto } from "@invessiv/common/contracts/auth/access-project-option.dto";
 import type { RoleAssignmentOptionDto } from "@invessiv/common/contracts/auth/role-assignment-option.dto";
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
-import { CustomerProjectsSection } from "@/components/workspace/crm/projects/customer-projects-section/customer-projects-section";
-import { CustomerAccessSection } from "@/components/workspace/crm/detail/customer-access-section/customer-access-section";
-import { ChatDock } from "@invessiv/ui";
-import { OwnerWithoutAccessBadge } from "@/components/workspace/crm/shared/owner-without-access-badge/owner-without-access-badge";
-import { CustomerStatusBadge } from "@/components/workspace/crm/list/customer-status-badge/customer-status-badge";
+import { ChatDock, QuaternaryCta, SecondaryCtaLink } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
 import { formatCustomerNumber } from "@invessiv/common/patterns/crm/format-customer-number";
+import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
+import type { ServiceRequestsViewModel } from "@/common/contracts/crm/service-requests-view-model";
+import { describeUnreadBadge } from "@/common/patterns/crm/describe-unread-badge";
+import type { ProjectLineItemsViewModel } from "@/common/contracts/crm/project-line-items-view-model";
+import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
+import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
+import type { OpenFeedbackKpiViewModel } from "@/common/contracts/crm/open-feedback-kpi-view-model";
+import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
+import type { CredentialsViewModel } from "@/common/contracts/crm/credentials/credentials-view-model";
+import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
+import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
+import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
+import { taskDueStateService } from "@/common/patterns/tasks/task-due-state";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+import type { CrmQuestionnaireErrorsDictionary } from "@/common/contracts/crm/questionnaire/crm-questionnaire-errors-dictionary";
 import type {
+  CrmServiceRequestsDictionary,
   CrmAccessDictionary,
   CrmCockpitDictionary,
   CrmCredentialsDictionary,
@@ -34,25 +47,21 @@ import type {
   CrmTasksDictionary,
   CrmFeedbackRoundsDictionary,
   CrmOnboardingDictionary,
-  CrmQuestionnaireDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
 import type { SettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
-import type { ProjectLineItemsViewModel } from "@/common/contracts/crm/project-line-items-view-model";
-import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
-import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
-import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
-import type { CredentialsViewModel } from "@/common/contracts/crm/credentials/credentials-view-model";
-import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
+import { useCockpitSelection } from "@/hooks/workspace/crm/use-cockpit-selection";
+import type { Locale } from "@/config/i18n";
+import { formatEuroCents } from "@/lib/workspace/crm/format-service-price";
+import { CustomerServiceRequestsSection } from "@/components/workspace/crm/service-requests/customer-service-requests-section/customer-service-requests-section";
+import { CustomerConversation } from "@/components/workspace/crm/messages/customer-conversation/customer-conversation";
+import { PortalAccessSection } from "@/components/workspace/crm/portal-access/portal-access-section/portal-access-section";
+import { CustomerProjectsSection } from "@/components/workspace/crm/projects/customer-projects-section/customer-projects-section";
+import { CustomerAccessSection } from "@/components/workspace/crm/detail/customer-access-section/customer-access-section";
+import { OwnerWithoutAccessBadge } from "@/components/workspace/crm/shared/owner-without-access-badge/owner-without-access-badge";
+import { CustomerStatusBadge } from "@/components/workspace/crm/list/customer-status-badge/customer-status-badge";
 import { CustomerHoursSection } from "@/components/workspace/crm/hours/customer-hours-section/customer-hours-section";
-import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
-import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
 import { CustomerCredentialsSection } from "@/components/workspace/crm/credentials/customer-credentials-section/customer-credentials-section";
 import { CustomerFilesSection } from "@/components/workspace/crm/files/customer-files-section/customer-files-section";
-import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
-import type { Locale } from "@/config/i18n";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { formatEuroCents } from "@/lib/workspace/crm/format-service-price";
-import { taskDueStateService } from "@/common/patterns/tasks/task-due-state";
 import styles from "./customer-cockpit-view.module.css";
 
 type CustomerCockpitViewProps = {
@@ -97,6 +106,8 @@ type CustomerCockpitViewProps = {
   rolesHref?: string;
   /** False inside the dialog, whose chrome already names the customer. */
   showHeading?: boolean;
+  /** Rounds the team is on turn in; absent without a readable project of the customer. */
+  openFeedback?: OpenFeedbackKpiViewModel;
   tasks?: TasksViewModel;
   tasksContent?: CrmTasksDictionary;
   /** Project tab from the URL. */
@@ -106,7 +117,7 @@ type CustomerCockpitViewProps = {
   feedbackContent?: CrmFeedbackRoundsDictionary;
   onboarding?: OnboardingViewModel;
   onboardingContent?: CrmOnboardingDictionary;
-  questionnaireErrors?: CrmQuestionnaireDictionary["errors"];
+  questionnaireErrors?: CrmQuestionnaireErrorsDictionary;
   portalAccess?: PortalAccessDto;
   portalAccessContent?: CrmPortalAccessDictionary;
 };
@@ -147,6 +158,7 @@ export function CustomerCockpitView({
   projectLineItemsContent,
   rolesHref,
   showHeading = true,
+  openFeedback,
   tasks,
   tasksContent,
   selectedProjectId,
@@ -181,6 +193,8 @@ export function CustomerCockpitView({
       (member) => member.id === customerOwnerMemberId && member.active,
     ),
   );
+  const selection = useCockpitSelection(customer.id);
+  const nextFeedbackRound = openFeedback?.next ?? null;
   const taskSummary = tasks
     ? taskDueStateService.summarize(tasks.tasks, tasks.today)
     : null;
@@ -198,11 +212,6 @@ export function CustomerCockpitView({
               </span>
               <h2 className={styles.customerName}>{customer.displayName}</h2>
             </div>
-          ) : null}
-          {isWorkspaceOwner && portalHref ? (
-            <a className={styles.portalLink} href={portalHref}>
-              {content.portal.view}
-            </a>
           ) : null}
           <dl className={styles.meta}>
             <div className={styles.metaItem}>
@@ -314,14 +323,48 @@ export function CustomerCockpitView({
                 </span>
               </li>
             ) : null}
-            <li className={styles.kpi} data-mock="true">
-              <span className={styles.kpiLabel}>
-                {content.kpis.openFeedback}
-              </span>
-              <span className={styles.kpiValue}>{content.kpis.mockValue}</span>
-              <span className={styles.kpiNote}>{content.mock.badge}</span>
-            </li>
+            {openFeedback ? (
+              <li className={styles.kpi}>
+                <span className={styles.kpiLabel}>
+                  {content.kpis.openFeedback}
+                </span>
+                <span className={styles.kpiValue}>
+                  {openFeedback.openCount}
+                </span>
+                {openFeedback.unreadCount > 0 ? (
+                  <span className={styles.kpiNote} data-tone="attention">
+                    {formatMessage(content.kpis.newFeedback, {
+                      count: String(openFeedback.unreadCount),
+                    })}
+                  </span>
+                ) : null}
+                {nextFeedbackRound ? (
+                  <QuaternaryCta
+                    arrow
+                    className={styles.kpiAction}
+                    href={selection.hrefFor({
+                      projectId: nextFeedbackRound.projectId,
+                      feedbackRoundId: nextFeedbackRound.roundId,
+                    })}
+                    linkComponent={Link}
+                    linkComponentProps={{ scroll: false }}
+                  >
+                    {content.kpis.openNextRound}
+                  </QuaternaryCta>
+                ) : null}
+              </li>
+            ) : null}
           </ul>
+          {isWorkspaceOwner && portalHref ? (
+            <SecondaryCtaLink
+              className={styles.portalAction}
+              href={portalHref}
+              size={ButtonSize.Control}
+            >
+              {content.portal.view}
+              <FontAwesomeIcon aria-hidden="true" icon={faArrowRight} />
+            </SecondaryCtaLink>
+          ) : null}
         </header>
         <div className={styles.columns}>
           <div className={styles.main}>
@@ -371,6 +414,7 @@ export function CustomerCockpitView({
                   content={serviceRequestsContent}
                   lineItemsContent={serviceRequestLineItemsContent}
                   locale={locale}
+                  variant={CollapsibleSectionVariant.Card}
                 />
               ) : null}
               {files && filesContent ? (
@@ -380,15 +424,8 @@ export function CustomerCockpitView({
                   locale={locale}
                   onChangedAction={bumpFilesRevision}
                   revision={filesRevision}
+                  variant={CollapsibleSectionVariant.Card}
                   viewModel={files}
-                />
-              ) : null}
-              {credentials && credentialsContent ? (
-                <CustomerCredentialsSection
-                  content={credentialsContent}
-                  customerId={customer.id}
-                  locale={locale}
-                  viewModel={credentials}
                 />
               ) : null}
               {hours && hoursContent ? (
@@ -396,6 +433,7 @@ export function CustomerCockpitView({
                   content={hoursContent}
                   customerId={customer.id}
                   locale={locale}
+                  variant={CollapsibleSectionVariant.Card}
                   viewModel={hours}
                 />
               ) : null}
@@ -408,12 +446,22 @@ export function CustomerCockpitView({
               <p className={styles.groupLabel} id={accessSecurityLabelId}>
                 {content.groups.accessSecurity}
               </p>
+              {credentials && credentialsContent ? (
+                <CustomerCredentialsSection
+                  content={credentialsContent}
+                  customerId={customer.id}
+                  locale={locale}
+                  variant={CollapsibleSectionVariant.Card}
+                  viewModel={credentials}
+                />
+              ) : null}
               {portalAccess && portalAccessContent && permissionsContent ? (
                 <PortalAccessSection
                   access={portalAccess}
                   content={portalAccessContent}
                   permissionsContent={permissionsContent}
                   locale={locale}
+                  variant={CollapsibleSectionVariant.Card}
                 />
               ) : null}
               {accessContent &&
@@ -441,6 +489,7 @@ export function CustomerCockpitView({
                   onRequestedDialogCloseAction={() =>
                     setRequestedAccessMemberId(null)
                   }
+                  variant={CollapsibleSectionVariant.Card}
                 />
               ) : null}
             </div>

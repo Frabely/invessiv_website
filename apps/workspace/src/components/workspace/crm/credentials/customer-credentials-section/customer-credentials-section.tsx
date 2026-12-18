@@ -7,20 +7,22 @@ import type { CredentialRevealIntent } from "@invessiv/common/constants/credenti
 import type { CredentialSecretField } from "@invessiv/common/constants/credentials/credential-secret-fields";
 import type { CredentialDto } from "@invessiv/common/contracts/credentials/credential.dto";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { ButtonControl, PrimaryCtaButton } from "@invessiv/ui";
-import { credentialsApiService } from "@/client/crm/credentials-api-service";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { ButtonControl, SecondaryCtaButton } from "@invessiv/ui";
 import { CredentialListLoadStatus } from "@/common/constants/credentials/credential-list-load-status";
 import type { CredentialRevealOutcome } from "@/common/contracts/credentials/credential-reveal-outcome";
 import type { CredentialsViewModel } from "@/common/contracts/crm/credentials/credentials-view-model";
 import { groupCredentials } from "@/common/patterns/crm/credentials/credential-groups";
 import { crmScopeRights as scopeRights } from "@/common/patterns/crm/crm-scope-rights";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
-import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+import { credentialsApiService } from "@/client/crm/credentials-api-service";
 import type { Locale } from "@/config/i18n";
 import { useCredentialProjectFilter } from "@/hooks/workspace/crm/use-credential-project-filter";
 import { useCustomerCredentials } from "@/hooks/workspace/crm/use-customer-credentials";
 import { useDialogReturnFocus } from "@/hooks/shared/use-dialog-return-focus";
 import type { CrmCredentialsDictionary } from "@/i18n/dictionaries/workspace/crm";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
 import { CredentialDeleteDialog } from "../credential-delete-dialog/credential-delete-dialog";
 import { CredentialFormDialog } from "../credential-form-dialog/credential-form-dialog";
 import { CredentialGroup } from "../credential-group/credential-group";
@@ -34,6 +36,7 @@ type CustomerCredentialsSectionProps = {
   customerId: string;
   locale: Locale;
   viewModel: CredentialsViewModel;
+  variant?: CollapsibleSectionVariant;
 };
 
 const CredentialOverlayKind = {
@@ -61,6 +64,7 @@ export function CustomerCredentialsSection({
   customerId,
   locale,
   viewModel,
+  variant,
 }: CustomerCredentialsSectionProps) {
   const filter = useCredentialProjectFilter(viewModel.read.projectIds);
   const [revision, setRevision] = useState(0);
@@ -125,21 +129,21 @@ export function CustomerCredentialsSection({
   }
 
   const addButton = (
-    <PrimaryCtaButton
+    <SecondaryCtaButton
       ref={focus.targetRef(CredentialOverlayKind.Create)}
       disabled={!configured}
       onClick={() => open({ kind: CredentialOverlayKind.Create })}
+      size={ButtonSize.Control}
       type="button"
     >
-      <span className={styles.actionIcon}>
-        <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
-      </span>
+      <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
       {content.actions.add}
-    </PrimaryCtaButton>
+    </SecondaryCtaButton>
   );
 
   return (
     <CollapsibleSection
+      variant={variant}
       toggleRef={focus.fallbackRef}
       action={canWrite ? addButton : null}
       after={

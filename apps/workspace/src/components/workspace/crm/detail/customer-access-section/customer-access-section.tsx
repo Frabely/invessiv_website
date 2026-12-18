@@ -3,7 +3,6 @@
 import { useId, useRef, useState } from "react";
 import { faKey } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import { AccessScopeType } from "@invessiv/common/constants/auth/access-scope-types";
 import type { AccessCustomerOptionDto } from "@invessiv/common/contracts/auth/access-customer-option.dto";
 import type { AccessProjectOptionDto } from "@invessiv/common/contracts/auth/access-project-option.dto";
@@ -11,16 +10,19 @@ import type { AccessScopeEntryDto } from "@invessiv/common/contracts/auth/access
 import type { RoleAssignmentOptionDto } from "@invessiv/common/contracts/auth/role-assignment-option.dto";
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
 import { formatCustomerNumber } from "@invessiv/common/patterns/crm/format-customer-number";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
 import {
   ButtonControl,
   CustomSelect,
   Dialog,
   DialogSize,
   PrimaryCtaButton,
+  SecondaryCtaButton,
 } from "@invessiv/ui";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { CrmAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import type { SettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { AccessScopeTree } from "@/components/workspace/settings/shared/access-scope-tree/access-scope-tree";
 import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { CustomerAccessAssignmentRow } from "../customer-access-assignment-row/customer-access-assignment-row";
@@ -37,6 +39,7 @@ type CustomerAccessSectionProps = {
   rolesHref: string;
   requestedMemberId?: string | null;
   onRequestedDialogCloseAction?: () => void;
+  variant?: CollapsibleSectionVariant;
 };
 
 export function CustomerAccessSection({
@@ -50,6 +53,7 @@ export function CustomerAccessSection({
   rolesHref,
   requestedMemberId = null,
   onRequestedDialogCloseAction,
+  variant,
 }: CustomerAccessSectionProps) {
   const memberSelectId = useId();
   const accessFormId = useId();
@@ -72,13 +76,19 @@ export function CustomerAccessSection({
     eligibleMembers[0] ??
     null;
   const membersById = new Map(members.map((member) => [member.id, member]));
-  const customerAssignments = accessScopes.filter(
+  const visibleAssignments = accessScopes.filter(({ workspaceMemberId }) =>
+    membersById.has(workspaceMemberId),
+  );
+  const assignedMemberCount = new Set(
+    visibleAssignments.map((assignment) => assignment.workspaceMemberId),
+  ).size;
+  const customerAssignments = visibleAssignments.filter(
     (assignment) => assignment.scope.type === AccessScopeType.Customer,
   );
   const knownProjects = new Map(
     projects.map((project) => [project.id, project] as const),
   );
-  for (const assignment of accessScopes) {
+  for (const assignment of visibleAssignments) {
     if (
       assignment.scope.type === AccessScopeType.Project &&
       !knownProjects.has(assignment.scope.projectId)
@@ -146,17 +156,25 @@ export function CustomerAccessSection({
   return (
     <>
       <CollapsibleSection
+        variant={variant}
         action={
           eligibleMembers.length > 0 ? (
-            <PrimaryCtaButton
-              className={styles.actionButton}
+            <SecondaryCtaButton
+              size={ButtonSize.Control}
               onClick={() => openDialog()}
               type="button"
             >
               <FontAwesomeIcon aria-hidden="true" icon={faKey} />
               {content.section.giveAccess}
-            </PrimaryCtaButton>
+            </SecondaryCtaButton>
           ) : null
+        }
+        count={
+          assignedMemberCount > 0
+            ? formatMessage(content.section.assignedCount, {
+                count: String(assignedMemberCount),
+              })
+            : content.section.assignedNone
         }
         description={content.section.description}
         labelCollapse={content.section.collapseLabel}
@@ -175,7 +193,7 @@ export function CustomerAccessSection({
             const heading = formatMessage(content.section.projectHeading, {
               project: project.title,
             });
-            const projectAssignments = accessScopes.filter(
+            const projectAssignments = visibleAssignments.filter(
               (assignment) =>
                 assignment.scope.type === AccessScopeType.Project &&
                 assignment.scope.projectId === project.id,

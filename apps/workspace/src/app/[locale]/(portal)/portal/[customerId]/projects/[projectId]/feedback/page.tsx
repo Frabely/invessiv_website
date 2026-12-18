@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { Permission } from "@invessiv/common/constants/auth/permissions";
 import { WorkspaceArea } from "@/common/constants/auth/workspace-areas";
 import { buildCustomerCockpitHref } from "@/common/patterns/crm/customer-dialog-query";
-import { FeedbackPageView } from "@/components/portal/feedback/feedback-page-view/feedback-page-view";
+import { PortalFeedbackPageState } from "@/common/constants/portal/portal-feedback-page-states";
+import { PortalWidgetKey } from "@/common/constants/portal/portal-widget-keys";
+import { buildPortalHref } from "@/common/patterns/portal/build-portal-href";
+import { findPortalExtraRoundService } from "@/common/patterns/portal/find-portal-extra-round-service";
+import { portalFeedbackPageState } from "@/common/patterns/portal/portal-feedback-page-state";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
 import { isSupportedLocale, type Locale } from "@/config/i18n";
 import {
   getPortalFeedbackDictionary,
@@ -14,12 +19,8 @@ import { isPortalOwnerView } from "@/server/portal/auth/portal-owner-view";
 import { requirePortalReader } from "@/server/portal/auth/require-portal-reader";
 import { getPortalProjectFeedback } from "@/server/portal/query-handler/get-portal-project-feedback.query-handler";
 import { portalCanOn } from "@/server/portal/shared/portal-can-on";
-import { PortalFeedbackPageState } from "@/common/constants/portal/portal-feedback-page-states";
-import { PortalWidgetKey } from "@/common/constants/portal/portal-widget-keys";
-import { buildPortalHref } from "@/common/patterns/portal/build-portal-href";
-import { findPortalExtraRoundService } from "@/common/patterns/portal/find-portal-extra-round-service";
-import { portalFeedbackPageState } from "@/common/patterns/portal/portal-feedback-page-state";
 import { getPortalServices } from "@/server/portal/query-handler/get-portal-services.query-handler";
+import { FeedbackPageView } from "@/components/portal/feedback/feedback-page-view/feedback-page-view";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -78,7 +79,10 @@ export default async function PortalFeedbackPage({
               workspaceAreaPathFor(activeLocale, WorkspaceArea.Crm),
               reader.customerId,
               "",
-              { projectId: feedback.projectId },
+              {
+                projectId: feedback.projectId,
+                area: CockpitProjectArea.Feedback,
+              },
             )
           : null
       }

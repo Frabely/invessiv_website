@@ -47,6 +47,7 @@ type FeedbackRoundDetailProps = {
   processSteps: readonly string[];
   feedbackRoundPositions: readonly number[];
   onAnnounceAction: (message: string) => void;
+  trackStatusChangeAction?: (request: Promise<void>) => void;
   onHandOverNextAction: () => void;
 };
 
@@ -83,6 +84,7 @@ export function FeedbackRoundDetail({
   processSteps,
   feedbackRoundPositions,
   onAnnounceAction,
+  trackStatusChangeAction,
   onHandOverNextAction,
 }: FeedbackRoundDetailProps) {
   useMarkFeedbackRoundRead(round);
@@ -181,6 +183,7 @@ export function FeedbackRoundDetail({
           processSteps={processSteps}
           feedbackRoundPositions={feedbackRoundPositions}
           onAnnounceAction={onAnnounceAction}
+          trackStatusChangeAction={trackStatusChangeAction}
           onHandOverNextAction={onHandOverNextAction}
           round={round}
         />

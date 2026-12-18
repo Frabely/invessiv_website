@@ -13,7 +13,9 @@
     "giveAccess": "Zugriff geben",
     "emptyMembers": "Es gibt kein aktives Mitglied, dem du hier Zugriff geben kannst.",
     "expandLabel": "Zugriff aufklappen",
-    "collapseLabel": "Zugriff zuklappen"
+    "collapseLabel": "Zugriff zuklappen",
+    "assignedCount": "{count} zugewiesen",
+    "assignedNone": "Niemand zugewiesen"
   },
   "dialog": {
     "title": "Zugriff geben",

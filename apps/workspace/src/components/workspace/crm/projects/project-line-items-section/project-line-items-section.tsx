@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { faTag } from "@fortawesome/free-solid-svg-icons";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import { ServicePricingMode } from "@invessiv/common/constants/crm/service-pricing-modes";
 import { ProjectLineItemStatus } from "@invessiv/common/constants/crm/project-line-item-statuses";
 import type { ProjectLineItemDto } from "@invessiv/common/contracts/crm/project-line-item.dto";
@@ -12,11 +11,13 @@ import type { LineItemTemplateDto } from "@invessiv/common/contracts/crm/line-it
 import type { ProjectLineItemValue } from "@invessiv/common/contracts/crm/project-line-item-value";
 import { hoursLineItemAmountCents } from "@invessiv/common/patterns/crm/project-line-item-value";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
-import { ButtonLink, PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { ButtonLink, SecondaryCtaButton } from "@invessiv/ui";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import type { LineItemAssignmentBlockers } from "@/common/contracts/crm/line-item-assignment-blockers";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import type { CrmProjectLineItemsDictionary } from "@/i18n/dictionaries/workspace/crm";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { formatEuroCents } from "@/lib/workspace/crm/format-service-price";
 import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
@@ -34,6 +35,7 @@ export type ProjectLineItemsSectionProps = {
   services: readonly ProjectLineItemDto[];
   templates: readonly LineItemTemplateDto[];
   value?: ProjectLineItemValue;
+  variant?: CollapsibleSectionVariant;
 };
 
 const NO_BLOCKERS: LineItemAssignmentBlockers = {
@@ -72,6 +74,7 @@ export function ProjectLineItemsSection({
   services,
   templates,
   value = { oneTimeCents: 0, monthlyCents: 0 },
+  variant,
 }: ProjectLineItemsSectionProps) {
   const [editing, setEditing] = useState<ProjectLineItemDto | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -132,16 +135,17 @@ export function ProjectLineItemsSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         canWrite ? (
-          <PrimaryCtaButton
-            className={styles.actionButton}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={() => openDialog(null)}
             type="button"
           >
-            <FontAwesomeIcon aria-hidden="true" icon={faTag} />
+            <FontAwesomeIcon aria-hidden="true" icon={faPlus} />
             {content.section.assignAction}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : null
       }
       after={

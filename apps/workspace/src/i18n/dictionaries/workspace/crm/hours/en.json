@@ -1,11 +1,11 @@
 {
   "section": {
-    "title": "Hours",
+    "title": "Hour budget",
     "remaining": "{duration} left",
     "overdrawn": "{duration} over the allowance",
     "purchaseAction": "Add hours",
-    "collapseLabel": "Collapse hours",
-    "expandLabel": "Expand hours"
+    "collapseLabel": "Collapse hour budget",
+    "expandLabel": "Expand hour budget"
   },
   "kpi": {
     "free": "{duration} unallocated",

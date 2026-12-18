@@ -41,6 +41,7 @@ export function CustomerCockpitContent({
     portalAccess,
     projectLineItemsViewModel,
     tasksViewModel,
+    openFeedbackViewModel,
     filesViewModel,
     credentialsViewModel,
     hoursViewModel,
@@ -149,6 +150,7 @@ export function CustomerCockpitContent({
           : undefined
       }
       rolesHref={customerAccessData ? rolesHref : undefined}
+      openFeedback={openFeedbackViewModel ?? undefined}
       tasks={tasksViewModel ?? undefined}
       tasksContent={
         tasksViewModel ? getCrmTasksDictionary(activeLocale) : undefined

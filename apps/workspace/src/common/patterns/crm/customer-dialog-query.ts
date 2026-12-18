@@ -1,3 +1,7 @@
+import {
+  COCKPIT_PROJECT_AREA_VALUES,
+  CockpitProjectArea,
+} from "@/common/constants/crm/cockpit-project-areas";
 import { ServiceRequestInboxQueryParam } from "@/common/constants/crm/service-request-inbox-query-params";
 import { CustomerFormDialogMode } from "@/common/constants/crm/forms/customer-form-dialog-modes";
 import { CustomerListQueryParam } from "@/common/constants/crm/list/customer-list-query-params";
@@ -27,13 +31,15 @@ function listParams(queryString = ""): URLSearchParams {
   return params;
 }
 
-/** Project tab and round detail belong to one cockpit; they never outlive it. */
+/** Project tab, area and round detail belong to one cockpit; they never outlive it. */
 function deleteCockpitParams(params: URLSearchParams) {
   params.delete(ServiceRequestInboxQueryParam.Request);
   params.delete(ServiceRequestInboxQueryParam.Action);
   params.delete(CustomerListQueryParam.Cockpit);
   params.delete(CustomerListQueryParam.Project);
   params.delete(CustomerListQueryParam.FeedbackRound);
+  params.delete(CustomerListQueryParam.ProjectArea);
+  params.delete(CustomerListQueryParam.CustomerFiles);
 }
 
 export function buildCustomerCreateHref(
@@ -81,9 +87,21 @@ export function readCockpitFeedbackRoundId(
   return readSingle(searchParams, CustomerListQueryParam.FeedbackRound);
 }
 
+function isCockpitProjectArea(value: string): value is CockpitProjectArea {
+  return (COCKPIT_PROJECT_AREA_VALUES as readonly string[]).includes(value);
+}
+
+export function readCockpitProjectArea(
+  searchParams: SearchParamsInput,
+): CockpitProjectArea | null {
+  const value = readSingle(searchParams, CustomerListQueryParam.ProjectArea);
+  return value && isCockpitProjectArea(value) ? value : null;
+}
+
 /**
- * Opens a customer cockpit, optionally on one project tab and one feedback round. Chat notices,
- * the feedback inbox and the tabs themselves link through here, so the URL shape exists once.
+ * Opens a customer cockpit, optionally on one project tab, one area and one feedback round. Chat
+ * notices, the feedback inbox and the tabs themselves link through here, so the URL shape exists
+ * once. A round always opens the feedback area; otherwise an existing area stays.
  */
 export function buildCustomerCockpitHref(
   basePath: string,
@@ -101,6 +119,14 @@ export function buildCustomerCockpitHref(
     params.set(CustomerListQueryParam.Project, selection.projectId);
   if (selection.projectId && selection.feedbackRoundId)
     params.set(CustomerListQueryParam.FeedbackRound, selection.feedbackRoundId);
+  const area =
+    selection.area ??
+    (selection.projectId && selection.feedbackRoundId
+      ? CockpitProjectArea.Feedback
+      : undefined);
+  if (area) params.set(CustomerListQueryParam.ProjectArea, area);
+  if (selection.customerFiles)
+    params.set(CustomerListQueryParam.CustomerFiles, "1");
   if (selection.serviceRequestId)
     params.set(
       ServiceRequestInboxQueryParam.Request,

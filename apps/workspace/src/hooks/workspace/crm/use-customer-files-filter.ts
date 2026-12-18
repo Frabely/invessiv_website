@@ -1,25 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import type { CustomerFilesFilter } from "@/common/contracts/crm/files/customer-files-filter";
+import type { ProjectAreaState } from "@/common/contracts/crm/project-area-state";
 import { customerFilesFilter } from "@/common/patterns/crm/files/customer-files-filter";
+import { useUrlSearch } from "@/hooks/shared/use-url-search";
 
 /**
  * Filter state of a files section. With `syncUrl` the project, type and origin filters live in
- * the URL; they are written with `history.replaceState`, which Next.js picks up without a server
- * round trip, so filtering never re-renders the cockpit. A fixed project pins the project filter.
+ * the URL; they are written through `useUrlSearch` without a server round trip, so filtering
+ * never re-renders the cockpit. A fixed project pins the project filter.
  * The search debounce lives in `ListSearchField`; this hook only ever sees the committed value.
  */
 export function useCustomerFilesFilter(options: {
   readableProjectIds: readonly string[];
   syncUrl: boolean;
   fixedProjectId?: string;
+  filterState?: ProjectAreaState<CustomerFilesFilter>;
 }) {
   const { readableProjectIds, syncUrl, fixedProjectId } = options;
-  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [filter, setFilterState] = useState<CustomerFilesFilter>(() =>
+  const { replace } = useUrlSearch();
+  const localState = useState<CustomerFilesFilter>(() =>
     fixedProjectId
       ? { projectId: fixedProjectId, search: "" }
       : syncUrl
@@ -29,6 +32,8 @@ export function useCustomerFilesFilter(options: {
           )
         : { search: "" },
   );
+
+  const [filter, setFilterState] = options.filterState ?? localState;
 
   function setSearch(search: string) {
     setFilterState((current) => ({ ...current, search }));
@@ -42,16 +47,11 @@ export function useCustomerFilesFilter(options: {
     };
     setFilterState(merged);
     if (!syncUrl) return;
-    const params = customerFilesFilter.write(
-      new URLSearchParams(window.location.search),
-      merged,
-    );
-    const query = params.toString();
-    window.history.replaceState(
-      window.history.state,
-      "",
-      query ? `${pathname}?${query}` : pathname,
-    );
+    replace((params) => {
+      const next = customerFilesFilter.write(params, merged);
+      for (const key of [...params.keys()]) params.delete(key);
+      for (const [key, value] of next) params.append(key, value);
+    });
   }
 
   function reset() {

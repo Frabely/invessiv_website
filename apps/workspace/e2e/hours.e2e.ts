@@ -50,6 +50,11 @@ test.describe("hours manager", () => {
     const response = await page.goto(`/de/crm?cockpit=${hoursCustomerId}`);
     expect(response?.status()).toBe(200);
 
+    // The customer budget is a collapsed card in the cockpit column.
+    await page
+      .getByRole("button", { name: "Stundenkontingent aufklappen" })
+      .click();
+
     // Purchase: every run adds its own two hours, so the test does not depend on earlier runs.
     await page
       .getByRole("button", { name: "Stunden gutschreiben", exact: true })
@@ -77,6 +82,13 @@ test.describe("hours manager", () => {
     // Booking on the project tab.
     await page
       .getByRole("tab", { name: hoursProjectTitle, exact: true })
+      .click();
+    await page
+      .getByRole("tablist", {
+        name: `Bereiche von ${hoursProjectTitle}`,
+        exact: true,
+      })
+      .getByRole("tab", { name: "Stunden", exact: true })
       .click();
     await page
       .getByRole("button", { name: "Zeit buchen", exact: true })
@@ -119,15 +131,11 @@ test.describe("hours manager", () => {
       .getByRole("button", { name: "Zeit buchen", exact: true })
       .click();
     await expect(booking).toBeHidden();
-    const panel = page.getByRole("tabpanel");
+    const panel = page.getByRole("tabpanel", { name: "Stunden", exact: true });
     await expect(
       panel.getByText(remainingLabel(beforeBooking - 45), { exact: true }),
     ).toBeVisible();
 
-    const expandHours = panel.getByRole("button", {
-      name: "Stunden aufklappen",
-    });
-    if (await expandHours.isVisible()) await expandHours.click();
     await expect(page.getByText(description, { exact: true })).toBeVisible();
     const entryRow = panel
       .getByRole("listitem")
@@ -159,6 +167,10 @@ test.describe("hours manager", () => {
       panel.getByText(remainingLabel(beforeBooking), { exact: true }),
     ).toBeVisible();
 
+    const expandBudget = page.getByRole("button", {
+      name: "Stundenkontingent aufklappen",
+    });
+    if (await expandBudget.isVisible()) await expandBudget.click();
     await page
       .getByRole("button", { name: `Freigeben: ${hoursProjectTitle}` })
       .click();

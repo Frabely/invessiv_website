@@ -8,14 +8,13 @@ import { FeedbackHandOverBlocker } from "@invessiv/common/constants/crm/feedback
 import type { FeedbackRoundSummaryDto } from "@invessiv/common/contracts/crm/feedback-round-summary.dto";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { formatCountMessage } from "@invessiv/common/patterns/i18n/format-count-message";
-import { PrimaryCtaButton } from "@invessiv/ui";
+import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
+import { SecondaryCtaButton } from "@invessiv/ui";
 import { StatusRowTone } from "@/common/constants/ui/status-row-tones";
 import { CustomerListQueryParam } from "@/common/constants/crm/list/customer-list-query-params";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
-import { FeedbackRoundStatusBadge } from "@/components/shared/feedback/feedback-round-status-badge/feedback-round-status-badge";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
-import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
-import { StatusRow } from "@/components/workspace/shared/status-row/status-row";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import { useCockpitSelection } from "@/hooks/workspace/crm/use-cockpit-selection";
 import type {
@@ -24,6 +23,10 @@ import type {
 } from "@/i18n/dictionaries/workspace/crm";
 import { formatCalendarDay } from "@/lib/i18n/format-calendar-day";
 import { formatMomentDay } from "@/lib/i18n/format-moment-day";
+import { FeedbackRoundStatusBadge } from "@/components/shared/feedback/feedback-round-status-badge/feedback-round-status-badge";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
+import { StatusRow } from "@/components/workspace/shared/status-row/status-row";
 import { FeedbackHandoverDialog } from "../feedback-handover-dialog/feedback-handover-dialog";
 import { FeedbackRoundDetail } from "../feedback-round-detail/feedback-round-detail";
 import styles from "./project-feedback-section.module.css";
@@ -34,6 +37,8 @@ type ProjectFeedbackSectionProps = {
   filesContent: CrmFilesDictionary;
   locale: Locale;
   viewModel: FeedbackRoundsViewModel;
+  trackStatusChangeAction?: (request: Promise<void>) => void;
+  variant?: CollapsibleSectionVariant;
 };
 
 /** The latest step of a round is what the list row tells; earlier dates live in the detail. */
@@ -70,6 +75,8 @@ export function ProjectFeedbackSection({
   filesContent,
   locale,
   viewModel,
+  trackStatusChangeAction,
+  variant,
 }: ProjectFeedbackSectionProps) {
   const { overview, detail, projectId } = viewModel;
   const requestedRoundId = useSearchParams().get(
@@ -113,10 +120,11 @@ export function ProjectFeedbackSection({
 
   return (
     <CollapsibleSection
+      variant={variant}
       action={
         overview.canHandOver ? (
-          <PrimaryCtaButton
-            className={styles.action}
+          <SecondaryCtaButton
+            size={ButtonSize.Control}
             onClick={() => setDialogOpen(true)}
             type="button"
           >
@@ -124,7 +132,7 @@ export function ProjectFeedbackSection({
             {formatMessage(content.section.handOver, {
               number: nextRoundNumber,
             })}
-          </PrimaryCtaButton>
+          </SecondaryCtaButton>
         ) : null
       }
       after={
@@ -160,7 +168,10 @@ export function ProjectFeedbackSection({
     >
       {detail ? (
         <FeedbackRoundDetail
-          backHref={selection.hrefFor({ projectId })}
+          backHref={selection.hrefFor({
+            projectId,
+            area: CockpitProjectArea.Feedback,
+          })}
           canReadFiles={viewModel.canReadFiles}
           canWrite={viewModel.canWrite}
           content={content}
@@ -170,6 +181,7 @@ export function ProjectFeedbackSection({
           included={overview.quota.included}
           locale={locale}
           onAnnounceAction={setAnnouncement}
+          trackStatusChangeAction={trackStatusChangeAction}
           onHandOverNextAction={() => setDialogOpen(true)}
           round={detail}
           processSteps={viewModel.processSteps}
