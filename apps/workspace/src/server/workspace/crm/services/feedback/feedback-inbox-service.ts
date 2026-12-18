@@ -67,6 +67,38 @@ function queueCondition(actor: WorkspaceActor): SQL {
   )!;
 }
 
+function queueOrder(unread: SQL) {
+  return [
+    desc(unread),
+    asc(feedbackRounds.submitted_at),
+    asc(feedbackRounds.id),
+  ];
+}
+
+/** Window counts cover the readable queue before LIMIT picks the first target. */
+async function customerSummary(
+  executor: ContactDatabaseReader,
+  customerId: string,
+  actor: WorkspaceActor,
+) {
+  const unread = unreadCondition();
+  const [first] = await executor
+    .select({
+      projectId: feedbackRounds.project_id,
+      roundId: feedbackRounds.id,
+      openCount: sql<number>`count(*) over ()`.mapWith(Number),
+      unreadCount:
+        sql<number>`count(*) filter (where ${unread}) over ()`.mapWith(Number),
+    })
+    .from(feedbackRounds)
+    .where(
+      and(queueCondition(actor), eq(feedbackRounds.customer_id, customerId)),
+    )
+    .orderBy(...queueOrder(sql<boolean>`(${unread})`))
+    .limit(1);
+  return first ?? null;
+}
+
 /**
  * One statement for the whole inbox: item count, readable file count and the first item's text
  * come from correlated subqueries, so the list never issues a query per round.
@@ -124,11 +156,7 @@ async function list(
           : undefined,
       ),
     )
-    .orderBy(
-      desc(unread),
-      asc(feedbackRounds.submitted_at),
-      asc(feedbackRounds.id),
-    );
+    .orderBy(...queueOrder(unread));
 }
 
 /** Filter options come from the unfiltered queue, so choosing a customer never hides the others. */
@@ -200,6 +228,7 @@ async function markRead(
 
 export const feedbackInboxService = {
   list,
+  customerSummary,
   listCustomers,
   countUnread,
   findReadable,

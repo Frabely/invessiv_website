@@ -3,9 +3,8 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-import { CollapsibleSection } from "./collapsible-section";
 import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+import { CollapsibleSection } from "./collapsible-section";
 
 describe("CollapsibleSection", () => {
   afterEach(cleanup);

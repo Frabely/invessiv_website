@@ -1,7 +1,6 @@
 "use client";
 
 import { type ReactNode, type Ref, useId, useState } from "react";
-
 import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import { SectionCollapseToggle } from "../section-collapse-toggle/section-collapse-toggle";
 import styles from "./collapsible-section.module.css";

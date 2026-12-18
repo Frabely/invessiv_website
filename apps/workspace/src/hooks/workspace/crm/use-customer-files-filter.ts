@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { CustomerFilesFilter } from "@/common/contracts/crm/files/customer-files-filter";
+import type { ProjectAreaState } from "@/common/contracts/crm/project-area-state";
 import { customerFilesFilter } from "@/common/patterns/crm/files/customer-files-filter";
 
 /**
@@ -15,11 +16,12 @@ export function useCustomerFilesFilter(options: {
   readableProjectIds: readonly string[];
   syncUrl: boolean;
   fixedProjectId?: string;
+  filterState?: ProjectAreaState<CustomerFilesFilter>;
 }) {
   const { readableProjectIds, syncUrl, fixedProjectId } = options;
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [filter, setFilterState] = useState<CustomerFilesFilter>(() =>
+  const localState = useState<CustomerFilesFilter>(() =>
     fixedProjectId
       ? { projectId: fixedProjectId, search: "" }
       : syncUrl
@@ -29,6 +31,8 @@ export function useCustomerFilesFilter(options: {
           )
         : { search: "" },
   );
+
+  const [filter, setFilterState] = options.filterState ?? localState;
 
   function setSearch(search: string) {
     setFilterState((current) => ({ ...current, search }));

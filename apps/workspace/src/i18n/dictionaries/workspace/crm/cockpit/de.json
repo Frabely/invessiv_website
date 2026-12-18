@@ -69,7 +69,7 @@
     "formTitleCreate": "Neues Projekt anlegen",
     "formTitleEdit": "Projekt bearbeiten",
     "formDescription": "Lege Status und Prozessschritte fest. Beides kann später angepasst werden.",
-    "empty": "Noch kein Projekt angelegt. Aufgaben, Dateien, Feedback und Onboarding gehören immer zu einem Projekt.",
+    "empty": "Noch kein Projekt angelegt. Aufgaben, Feedback und Onboarding gehören immer zu einem Projekt.",
     "phase": "Phase",
     "phaseProgress": "Schritt {current} von {total}",
     "phaseStatus": {

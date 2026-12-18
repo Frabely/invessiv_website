@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-
 import { Permission } from "@invessiv/common/constants/auth/permissions";
 import { OnboardingFormStatus } from "@invessiv/common/constants/crm/onboarding/onboarding-form-statuses";
 import { isOnboardingStructureEditable } from "@invessiv/common/patterns/crm/onboarding/onboarding-form-state";
@@ -9,8 +8,7 @@ import { WorkspaceArea } from "@/common/constants/auth/workspace-areas";
 import { QuestionnaireCatalogStatusFilter } from "@/common/constants/crm/questionnaire/questionnaire-catalog-status-filters";
 import { canOn } from "@/common/patterns/auth/can-on";
 import { buildCustomerCockpitHref } from "@/common/patterns/crm/customer-dialog-query";
-import { OnboardingFormPageView } from "@/components/workspace/crm/onboarding/form/onboarding-form-page-view/onboarding-form-page-view";
-import { WorkspaceScrollablePageShell } from "@/components/workspace/shared/workspace-scrollable-page-shell/workspace-scrollable-page-shell";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
 import { isSupportedLocale } from "@/config/i18n";
 import {
   getCrmFilesDictionary,
@@ -24,7 +22,8 @@ import { getOnboardingFormContext } from "@/server/workspace/crm/query-handler/g
 import { getOnboardingForm } from "@/server/workspace/crm/query-handler/get-onboarding-form.query-handler";
 import { listQuestionnaireBlocks } from "@/server/workspace/crm/query-handler/list-questionnaire-blocks.query-handler";
 import { listQuestionnaireTemplates } from "@/server/workspace/crm/query-handler/list-questionnaire-templates.query-handler";
-import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
+import { OnboardingFormPageView } from "@/components/workspace/crm/onboarding/form/onboarding-form-page-view/onboarding-form-page-view";
+import { WorkspaceScrollablePageShell } from "@/components/workspace/shared/workspace-scrollable-page-shell/workspace-scrollable-page-shell";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;

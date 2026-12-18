@@ -7,10 +7,10 @@ import { workspaceActorWith } from "@/server/tests/support/workspace-auth-fixtur
 
 vi.mock("server-only", () => ({}));
 
-const mocks = vi.hoisted(() => ({ listFeedbackInbox: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getCustomerFeedbackSummary: vi.fn() }));
 vi.mock(
-  "@/server/workspace/crm/query-handler/list-feedback-inbox.query-handler",
-  () => ({ listFeedbackInbox: mocks.listFeedbackInbox }),
+  "@/server/workspace/crm/query-handler/get-customer-feedback-summary.query-handler",
+  () => ({ getCustomerFeedbackSummary: mocks.getCustomerFeedbackSummary }),
 );
 
 const CUSTOMER_ID = "11111111-1111-4111-8111-111111111111";
@@ -22,7 +22,7 @@ const projects = [
 ] as unknown as CockpitProjectDto[];
 
 describe("buildOpenFeedbackKpiViewModel", () => {
-  beforeEach(() => mocks.listFeedbackInbox.mockReset());
+  beforeEach(() => mocks.getCustomerFeedbackSummary.mockReset());
 
   it("returns null without querying when no project of the customer is readable", async () => {
     await expect(
@@ -32,16 +32,15 @@ describe("buildOpenFeedbackKpiViewModel", () => {
         projects,
       }),
     ).resolves.toBeNull();
-    expect(mocks.listFeedbackInbox).not.toHaveBeenCalled();
+    expect(mocks.getCustomerFeedbackSummary).not.toHaveBeenCalled();
   });
 
   it("counts open and new rounds and targets the first round of the queue", async () => {
-    mocks.listFeedbackInbox.mockResolvedValue({
-      items: [
-        { id: "round-new", projectId: PROJECT_B, unread: true },
-        { id: "round-old", projectId: PROJECT_A, unread: false },
-      ],
-      customers: [],
+    mocks.getCustomerFeedbackSummary.mockResolvedValue({
+      openCount: 2,
+      unreadCount: 1,
+      projectId: PROJECT_B,
+      roundId: "round-new",
     });
     const actor = workspaceActorWith([Permission.ProjectsRead]);
     await expect(
@@ -55,14 +54,14 @@ describe("buildOpenFeedbackKpiViewModel", () => {
       unreadCount: 1,
       next: { projectId: PROJECT_B, roundId: "round-new" },
     });
-    expect(mocks.listFeedbackInbox).toHaveBeenCalledWith(
-      { status: null, unreadOnly: false, customerId: CUSTOMER_ID },
+    expect(mocks.getCustomerFeedbackSummary).toHaveBeenCalledWith(
+      CUSTOMER_ID,
       actor,
     );
   });
 
   it("has no target without open rounds", async () => {
-    mocks.listFeedbackInbox.mockResolvedValue({ items: [], customers: [] });
+    mocks.getCustomerFeedbackSummary.mockResolvedValue(null);
     await expect(
       buildOpenFeedbackKpiViewModel({
         actor: workspaceActorWith([Permission.ProjectsRead]),

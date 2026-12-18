@@ -5,7 +5,7 @@ import type { WorkspaceActor } from "@/common/contracts/auth/workspace-actor";
 import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
 import type { OpenFeedbackKpiViewModel } from "@/common/contracts/crm/open-feedback-kpi-view-model";
 import { canOn } from "@/common/patterns/auth/can-on";
-import { listFeedbackInbox } from "@/server/workspace/crm/query-handler/list-feedback-inbox.query-handler";
+import { getCustomerFeedbackSummary } from "@/server/workspace/crm/query-handler/get-customer-feedback-summary.query-handler";
 
 /**
  * Counts the customer's rounds the team is on turn in, from the same source and order as the
@@ -25,14 +25,10 @@ export async function buildOpenFeedbackKpiViewModel(options: {
   );
   if (!canReadAny) return null;
 
-  const { items } = await listFeedbackInbox(
-    { status: null, unreadOnly: false, customerId },
-    actor,
-  );
-  const first = items[0];
+  const first = await getCustomerFeedbackSummary(customerId, actor);
   return {
-    openCount: items.length,
-    unreadCount: items.filter((item) => item.unread).length,
-    next: first ? { projectId: first.projectId, roundId: first.id } : null,
+    openCount: first?.openCount ?? 0,
+    unreadCount: first?.unreadCount ?? 0,
+    next: first ? { projectId: first.projectId, roundId: first.roundId } : null,
   };
 }

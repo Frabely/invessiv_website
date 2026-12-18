@@ -9,6 +9,7 @@ import { submitPortalFeedbackRound } from "@/server/portal/command-handler/submi
 import { handOverFeedbackRound } from "@/server/workspace/crm/command-handler/hand-over-feedback-round.command-handler";
 import { markFeedbackRoundRead } from "@/server/workspace/crm/command-handler/mark-feedback-round-read.command-handler";
 import { countUnreadFeedbackRounds } from "@/server/workspace/crm/query-handler/count-unread-feedback-rounds.query-handler";
+import { getCustomerFeedbackSummary } from "@/server/workspace/crm/query-handler/get-customer-feedback-summary.query-handler";
 import { listFeedbackInbox } from "@/server/workspace/crm/query-handler/list-feedback-inbox.query-handler";
 import { createFeedbackIntegrationFixture } from "../../shared/services/feedback/feedback-integration-fixture";
 
@@ -79,6 +80,12 @@ describe.skipIf(process.env.CRM_DB_INTEGRATION !== "true")(
       const actor = boundTo(projectId);
 
       const inbox = await listFeedbackInbox(NO_FILTERS, actor);
+      expect(await getCustomerFeedbackSummary(f.customerId, actor)).toEqual({
+        projectId,
+        roundId: inbox.items[0].id,
+        openCount: inbox.items.length,
+        unreadCount: inbox.items.filter((item) => item.unread).length,
+      });
       expect(inbox.items).toEqual([
         expect.objectContaining({
           id: roundId,
@@ -196,6 +203,40 @@ describe.skipIf(process.env.CRM_DB_INTEGRATION !== "true")(
       expect(await countUnreadFeedbackRounds(actor)).toBe(0);
     });
 
+    it("matches the inbox order and counts across readable and hidden projects", async () => {
+      const read = await submittedRound();
+      const unread = await submittedRound();
+      await submittedRound();
+      const actor = f.actor({
+        permissions: new Set(),
+        projectPermissions: new Map(
+          [read, unread].map(({ projectId }) => [
+            projectId,
+            {
+              customerId: f.customerId,
+              permissions: new Set([Permission.ProjectsRead]),
+            },
+          ]),
+        ),
+      });
+      const { version } = await f.readRound(read.roundId);
+      await markFeedbackRoundRead(read.roundId, { version }, actor);
+      const { items } = await listFeedbackInbox(
+        { ...NO_FILTERS, customerId: f.customerId },
+        actor,
+      );
+      expect(items.map((item) => item.id)).toEqual([
+        unread.roundId,
+        read.roundId,
+      ]);
+      expect(await getCustomerFeedbackSummary(f.customerId, actor)).toEqual({
+        openCount: items.length,
+        unreadCount: 1,
+        projectId: items[0].projectId,
+        roundId: items[0].id,
+      });
+    });
+
     it("hides rounds outside a bound role, in the list, the counter and the stamp", async () => {
       const { roundId } = await submittedRound();
       const version = (await f.readRound(roundId)).version;
@@ -208,6 +249,9 @@ describe.skipIf(process.env.CRM_DB_INTEGRATION !== "true")(
       });
 
       for (const actor of [sibling, foreign]) {
+        expect(
+          await getCustomerFeedbackSummary(f.customerId, actor),
+        ).toBeNull();
         const inbox = await listFeedbackInbox(NO_FILTERS, actor);
         expect(inbox.items.map((item) => item.id)).not.toContain(roundId);
         expect(inbox.customers.map((c) => c.id)).not.toContain(f.customerId);

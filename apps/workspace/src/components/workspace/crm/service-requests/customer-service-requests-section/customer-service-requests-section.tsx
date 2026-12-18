@@ -9,27 +9,28 @@ import { canTransitionServiceRequest } from "@invessiv/common/patterns/crm/servi
 import type { ServiceRequestDto } from "@invessiv/common/contracts/crm/service-requests/service-request.dto";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import type { ServiceRequestsViewModel } from "@/common/contracts/crm/service-requests-view-model";
-import type {
-  CrmProjectLineItemsDictionary,
-  CrmServiceRequestsDictionary,
-} from "@/i18n/dictionaries/workspace/crm";
-import type { Locale } from "@/config/i18n";
 import {
   ServiceRequestInboxQueryParam as Q,
   ServiceRequestDialogAction as Action,
 } from "@/common/constants/crm/service-request-inbox-query-params";
 import { buildServiceRequestActionHref } from "@/common/patterns/crm/service-request-inbox-query";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+import type {
+  CrmProjectLineItemsDictionary,
+  CrmServiceRequestsDictionary,
+} from "@/i18n/dictionaries/workspace/crm";
+import type { Locale } from "@/config/i18n";
 import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { StatusRow } from "@/components/workspace/shared/status-row/status-row";
-import { ServiceRequestDetails } from "../service-request-details/service-request-details";
 import { ServiceRequestStatusBadge } from "@/components/shared/service-requests/service-request-status-badge/service-request-status-badge";
+import { ServiceRequestDetails } from "../service-request-details/service-request-details";
 import { ServiceRequestActions } from "../service-request-actions/service-request-actions";
 import { ServiceRequestAcceptDialog } from "../service-request-accept-dialog/service-request-accept-dialog";
 import { ServiceRequestDeclineDialog } from "../service-request-decline-dialog/service-request-decline-dialog";
 import { ServiceRequestOfferDialog } from "../service-request-offer-dialog/service-request-offer-dialog";
 import { ServiceRequestWithdrawDialog } from "../service-request-withdraw-dialog/service-request-withdraw-dialog";
 import styles from "./customer-service-requests-section.module.css";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+
 type CustomerServiceRequestsSectionProps = {
   viewModel: ServiceRequestsViewModel;
   content: CrmServiceRequestsDictionary;
@@ -151,7 +152,7 @@ export function CustomerServiceRequestsSection({
       count={formatMessage(content.section.open, { count: open.length })}
       // expandOn only reacts to a change, so a request linked on first render opens the card here.
       defaultExpanded={open.length > 0 || selected !== undefined}
-      expandOn={selected?.id}
+      expandOn={selected?.id ?? (open.length > 0 ? "open" : null)}
       labelExpand={content.section.expand}
       labelCollapse={content.section.collapse}
       after={dialog}

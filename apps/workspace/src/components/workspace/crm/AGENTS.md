@@ -165,6 +165,9 @@ Plan: `apps/workspace/plans/crm/33-cockpit-ux/README.md` (Grundlage: `12c-cockpi
 - Der Bereich ist URL-State (`area`) und wird ausschließlich über `useUrlSearch` geschrieben. Welcher Bereich offen ist,
   entscheidet nur `resolveCockpitProjectArea`. Links entstehen über `buildCustomerCockpitHref`: Eine Runde setzt den
   Bereich Feedback, ein anderer Kunde und das Schließen entfernen ihn.
+  Beim Bereichswechsel bleibt die Runde in der URL, damit die Rückkehr zu Feedback das Detail wieder öffnet.
+  Dateifilter und die Anzeige abgeschlossener Aufgaben bleiben bis zum Projektwechsel erhalten.
+  Der Portal-Link zum Upload öffnet über `customerFiles=1` die kundenweite Dateikarte.
 - **Nur der aktive Bereich ist gemountet.** Was beim Anzeigen etwas auslöst (Lesestempel einer Feedbackrunde),
   passiert so nur sichtbar. Die Panels der übrigen Reiter bleiben leer und `hidden` im DOM.
 - Bereichsabschnitte nutzen `CollapsibleSection` mit `variant="panel"`: kein Toggle, Titel nur für Screenreader,

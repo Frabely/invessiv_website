@@ -228,7 +228,9 @@ describe("PortalFilesPage", () => {
     const props = await renderPage();
 
     expect(props.canUpload).toBe(false);
-    expect(props.cockpitHref).toBe("/de/crm?cockpit=customer-1");
+    expect(props.cockpitHref).toBe(
+      "/de/crm?cockpit=customer-1&customerFiles=1",
+    );
   });
 
   it("returns localized no-index metadata", async () => {

@@ -3,7 +3,6 @@
 import { useId, useRef, useState } from "react";
 import { faKey } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import { AccessScopeType } from "@invessiv/common/constants/auth/access-scope-types";
 import type { AccessCustomerOptionDto } from "@invessiv/common/contracts/auth/access-customer-option.dto";
 import type { AccessProjectOptionDto } from "@invessiv/common/contracts/auth/access-project-option.dto";
@@ -20,14 +19,14 @@ import {
   PrimaryCtaButton,
   SecondaryCtaButton,
 } from "@invessiv/ui";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { CrmAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import type { SettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { AccessScopeTree } from "@/components/workspace/settings/shared/access-scope-tree/access-scope-tree";
 import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { CustomerAccessAssignmentRow } from "../customer-access-assignment-row/customer-access-assignment-row";
 import styles from "./customer-access-section.module.css";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type CustomerAccessSectionProps = {
   accessScopes: readonly AccessScopeEntryDto[];
@@ -77,16 +76,19 @@ export function CustomerAccessSection({
     eligibleMembers[0] ??
     null;
   const membersById = new Map(members.map((member) => [member.id, member]));
+  const visibleAssignments = accessScopes.filter(({ workspaceMemberId }) =>
+    membersById.has(workspaceMemberId),
+  );
   const assignedMemberCount = new Set(
-    accessScopes.map((assignment) => assignment.workspaceMemberId),
+    visibleAssignments.map((assignment) => assignment.workspaceMemberId),
   ).size;
-  const customerAssignments = accessScopes.filter(
+  const customerAssignments = visibleAssignments.filter(
     (assignment) => assignment.scope.type === AccessScopeType.Customer,
   );
   const knownProjects = new Map(
     projects.map((project) => [project.id, project] as const),
   );
-  for (const assignment of accessScopes) {
+  for (const assignment of visibleAssignments) {
     if (
       assignment.scope.type === AccessScopeType.Project &&
       !knownProjects.has(assignment.scope.projectId)
@@ -191,7 +193,7 @@ export function CustomerAccessSection({
             const heading = formatMessage(content.section.projectHeading, {
               project: project.title,
             });
-            const projectAssignments = accessScopes.filter(
+            const projectAssignments = visibleAssignments.filter(
               (assignment) =>
                 assignment.scope.type === AccessScopeType.Project &&
                 assignment.scope.projectId === project.id,

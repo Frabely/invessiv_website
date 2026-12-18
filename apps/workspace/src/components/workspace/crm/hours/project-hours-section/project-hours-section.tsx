@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { faStopwatch } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import type { CustomerHoursProjectDto } from "@invessiv/common/contracts/crm/hours/customer-hours-project.dto";
 import type { TimeEntryDto } from "@invessiv/common/contracts/crm/hours/time-entry.dto";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
@@ -13,16 +12,16 @@ import { ButtonControl, HoursMeter, SecondaryCtaButton } from "@invessiv/ui";
 import { hoursDistribution } from "@invessiv/common/patterns/time/hours-distribution";
 import { HourAllocationDirection } from "@/common/constants/crm/hour-allocation-directions";
 import type { TimeEntryTaskOption } from "@/common/contracts/crm/hours/time-entry-task-option";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { projectHoursActions } from "@/common/patterns/crm/hours/project-hours-actions";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import { useProjectTimeEntries } from "@/hooks/workspace/crm/use-project-time-entries";
 import type { CrmHoursDictionary } from "@/i18n/dictionaries/workspace/crm";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
 import { HourAllocationDialog } from "../hour-allocation-dialog/hour-allocation-dialog";
 import { TimeEntryDeleteDialog } from "../time-entry-delete-dialog/time-entry-delete-dialog";
 import { ProjectTimeEntryContent } from "./project-time-entry-content";
-import { projectHoursActions } from "@/common/patterns/crm/hours/project-hours-actions";
 import styles from "./project-hours-section.module.css";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 export type ProjectHoursSectionProps = {
   /** True only with `hours.manage` on the customer; shows allocate and release. */

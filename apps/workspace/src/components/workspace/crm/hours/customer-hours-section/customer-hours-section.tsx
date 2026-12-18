@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import type { CustomerHoursProjectDto } from "@invessiv/common/contracts/crm/hours/customer-hours-project.dto";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
@@ -12,17 +11,17 @@ import { SecondaryCtaButton } from "@invessiv/ui";
 import { CustomerHoursDialogKind } from "@/common/constants/crm/customer-hours-dialog-kinds";
 import type { HourAllocationDirection } from "@/common/constants/crm/hour-allocation-directions";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
-import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import type { CrmHoursDictionary } from "@/i18n/dictionaries/workspace/crm";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
 import { HourAllocationDialog } from "../hour-allocation-dialog/hour-allocation-dialog";
 import { HourPurchaseDialog } from "../hour-purchase-dialog/hour-purchase-dialog";
 import { HoursBalanceSummary } from "../hours-balance-summary/hours-balance-summary";
 import { HoursHistoryList } from "../hours-history-list/hours-history-list";
 import { HoursProjectList } from "../hours-project-list/hours-project-list";
 import styles from "./customer-hours-section.module.css";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 export type CustomerHoursSectionProps = {
   content: CrmHoursDictionary;

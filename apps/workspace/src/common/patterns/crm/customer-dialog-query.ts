@@ -39,6 +39,7 @@ function deleteCockpitParams(params: URLSearchParams) {
   params.delete(CustomerListQueryParam.Project);
   params.delete(CustomerListQueryParam.FeedbackRound);
   params.delete(CustomerListQueryParam.ProjectArea);
+  params.delete(CustomerListQueryParam.CustomerFiles);
 }
 
 export function buildCustomerCreateHref(
@@ -124,6 +125,8 @@ export function buildCustomerCockpitHref(
       ? CockpitProjectArea.Feedback
       : undefined);
   if (area) params.set(CustomerListQueryParam.ProjectArea, area);
+  if (selection.customerFiles)
+    params.set(CustomerListQueryParam.CustomerFiles, "1");
   if (selection.serviceRequestId)
     params.set(
       ServiceRequestInboxQueryParam.Request,

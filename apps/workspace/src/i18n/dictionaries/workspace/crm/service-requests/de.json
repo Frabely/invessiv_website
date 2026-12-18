@@ -50,9 +50,9 @@
   "section": {
     "title": "Leistungsanfragen",
     "expand": "Leistungsanfragen aufklappen",
-    "collapse": "Leistungsanfragen einklappen",
+    "collapse": "Leistungsanfragen zuklappen",
     "expandCompleted": "Erledigte Leistungsanfragen aufklappen",
-    "collapseCompleted": "Erledigte Leistungsanfragen einklappen",
+    "collapseCompleted": "Erledigte Leistungsanfragen zuklappen",
     "completed": "Erledigt ({count})",
     "open": "{count} offen"
   },

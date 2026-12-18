@@ -69,7 +69,7 @@
     "formTitleCreate": "Create project",
     "formTitleEdit": "Edit project",
     "formDescription": "Set the status and process steps. Both can be adjusted later.",
-    "empty": "No project yet. Tasks, files, feedback and onboarding always belong to a project.",
+    "empty": "No project yet. Tasks, feedback and onboarding always belong to a project.",
     "phase": "Phase",
     "phaseProgress": "Step {current} of {total}",
     "phaseStatus": {

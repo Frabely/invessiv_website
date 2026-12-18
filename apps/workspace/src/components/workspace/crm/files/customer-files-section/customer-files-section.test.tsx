@@ -155,6 +155,16 @@ describe("CustomerFilesSection", () => {
       screen.queryByRole("list", { name: content.section.listLabel }),
     ).toBeNull();
   });
+  it("opens the customer card from the portal upload link", async () => {
+    mocks.search = "customerFiles=1";
+    renderSection(viewModel(), undefined, false);
+    expect(
+      screen.getByRole("button", { name: content.section.collapseLabel }),
+    ).toHaveAttribute("aria-expanded", "true");
+    expect(
+      await screen.findByRole("button", { name: content.actions.upload }),
+    ).toBeVisible();
+  });
   it("stores a selected file in customer-scoped URL state", async () => {
     renderSection();
     const checkbox = await screen.findByRole("checkbox", {

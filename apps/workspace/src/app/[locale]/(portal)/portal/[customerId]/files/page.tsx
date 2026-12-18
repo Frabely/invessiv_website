@@ -94,6 +94,8 @@ export default async function PortalFilesPage({
           ? buildCustomerCockpitHref(
               workspaceAreaPathFor(activeLocale, WorkspaceArea.Crm),
               reader.customerId,
+              "",
+              { customerFiles: true },
             )
           : null
       }

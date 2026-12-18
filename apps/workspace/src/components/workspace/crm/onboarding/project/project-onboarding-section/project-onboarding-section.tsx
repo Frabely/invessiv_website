@@ -15,15 +15,15 @@ import { SecondaryCtaButton, SecondaryCtaLink } from "@invessiv/ui";
 import type { OnboardingFormErrorTexts } from "@/common/contracts/crm/onboarding/onboarding-form-error-texts";
 import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
 import { describeOnboardingReviewSummary } from "@/common/patterns/crm/onboarding/onboarding-review-summary-text";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
-import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import type { CrmOnboardingDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { formatMomentDay } from "@/lib/i18n/format-moment-day";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
 import { OnboardingStartDialog } from "../onboarding-start-dialog/onboarding-start-dialog";
 import { OnboardingStatusBadge } from "../onboarding-status-badge/onboarding-status-badge";
 import styles from "./project-onboarding-section.module.css";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type ProjectOnboardingSectionProps = {
   content: CrmOnboardingDictionary;

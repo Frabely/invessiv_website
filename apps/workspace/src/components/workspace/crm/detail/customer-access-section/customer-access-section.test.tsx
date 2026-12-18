@@ -9,15 +9,14 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import { AccessScopeType } from "@invessiv/common/constants/auth/access-scope-types";
 import { Permission } from "@invessiv/common/constants/auth/permissions";
 import type { AccessScopeEntryDto } from "@invessiv/common/contracts/auth/access-scope-entry.dto";
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { getCrmAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { getSettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
 import { CustomerAccessSection } from "./customer-access-section";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 
 const mocks = vi.hoisted(() => ({
   refresh: vi.fn(),
@@ -200,7 +199,7 @@ describe("CustomerAccessSection", () => {
     expect(mocks.refresh).toHaveBeenCalled();
   });
 
-  it("counts assigned members in the collapsed head", () => {
+  it("counts distinct visible members in the collapsed head", () => {
     render(
       <CustomerAccessSection
         accessScopes={[
@@ -229,7 +228,7 @@ describe("CustomerAccessSection", () => {
 
     expect(
       screen.getByText(
-        formatMessage(content.section.assignedCount, { count: "2" }),
+        formatMessage(content.section.assignedCount, { count: "1" }),
       ),
     ).toBeVisible();
   });

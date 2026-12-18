@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ServiceRequestStatus } from "@invessiv/common/constants/crm/service-request-statuses";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import {
   serviceRequestFixture,
   serviceRequestsViewModelFixture,
@@ -11,7 +12,6 @@ import {
   getCrmProjectLineItemsDictionary,
   getCrmServiceRequestsDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import { CustomerServiceRequestsSection } from "./customer-service-requests-section";
 
 const mocks = vi.hoisted(() => ({
@@ -237,6 +237,36 @@ describe("CustomerServiceRequestsSection", () => {
     expect(screen.getByText(done.title)).toBeVisible();
     expect(screen.getByText(done.declineReason!)).toBeVisible();
   });
+  it("opens on the first pending request and respects manual collapse on refresh", () => {
+    const done = serviceRequestFixture({
+      id: "done",
+      status: ServiceRequestStatus.Declined,
+    });
+    const section = (pending: boolean) => (
+      <CustomerServiceRequestsSection
+        viewModel={serviceRequestsViewModelFixture({
+          requests: pending ? [done, serviceRequestFixture()] : [done],
+        })}
+        content={content}
+        lineItemsContent={lineItemsContent}
+        locale="en"
+        variant={CollapsibleSectionVariant.Card}
+      />
+    );
+    const view = render(section(false));
+    expect(
+      screen.getByRole("button", { name: content.section.expand }),
+    ).toBeVisible();
+    view.rerender(section(true));
+    fireEvent.click(
+      screen.getByRole("button", { name: content.section.collapse }),
+    );
+    view.rerender(section(true));
+    expect(
+      screen.getByRole("button", { name: content.section.expand }),
+    ).toBeVisible();
+  });
+
   it("opens the card for a linked request even when nothing is open", () => {
     const done = serviceRequestFixture({
       id: "done",

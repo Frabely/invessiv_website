@@ -1,11 +1,10 @@
 "use client";
 
-import { type ReactNode, useId } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { TabList } from "@invessiv/ui";
-
 import {
   COCKPIT_PROJECT_AREA_VALUES,
   CockpitProjectArea,
@@ -15,6 +14,7 @@ import { CustomerListQueryParam } from "@/common/constants/crm/list/customer-lis
 import type { CrmCockpitAreasDictionary } from "@/common/contracts/crm/crm-cockpit-areas-dictionary";
 import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
+import type { CustomerFilesFilter } from "@/common/contracts/crm/files/customer-files-filter";
 import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
 import type { OnboardingViewModel } from "@/common/contracts/crm/onboarding/onboarding-view-model";
@@ -24,12 +24,6 @@ import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
 import { readCockpitProjectArea } from "@/common/patterns/crm/customer-dialog-query";
 import { resolveCockpitProjectArea } from "@/common/patterns/crm/resolve-cockpit-project-area";
 import { taskDueStateService } from "@/common/patterns/tasks/task-due-state";
-import { CustomerFilesSection } from "@/components/workspace/crm/files/customer-files-section/customer-files-section";
-import { ProjectFeedbackSection } from "@/components/workspace/crm/feedback-rounds/project-feedback-section/project-feedback-section";
-import { ProjectHoursCanvas } from "@/components/workspace/crm/hours/project-hours-canvas/project-hours-canvas";
-import { ProjectOnboardingSection } from "@/components/workspace/crm/onboarding/project/project-onboarding-section/project-onboarding-section";
-import { ProjectLineItemsSection } from "@/components/workspace/crm/projects/project-line-items-section/project-line-items-section";
-import { ProjectTasksSection } from "@/components/workspace/crm/tasks/project-tasks-section/project-tasks-section";
 import type { Locale } from "@/config/i18n";
 import { useUrlSearch } from "@/hooks/shared/use-url-search";
 import type {
@@ -41,6 +35,12 @@ import type {
   CrmProjectLineItemsDictionary,
   CrmTasksDictionary,
 } from "@/i18n/dictionaries/workspace/crm";
+import { CustomerFilesSection } from "@/components/workspace/crm/files/customer-files-section/customer-files-section";
+import { ProjectFeedbackSection } from "@/components/workspace/crm/feedback-rounds/project-feedback-section/project-feedback-section";
+import { ProjectHoursCanvas } from "@/components/workspace/crm/hours/project-hours-canvas/project-hours-canvas";
+import { ProjectOnboardingSection } from "@/components/workspace/crm/onboarding/project/project-onboarding-section/project-onboarding-section";
+import { ProjectLineItemsSection } from "@/components/workspace/crm/projects/project-line-items-section/project-line-items-section";
+import { ProjectTasksSection } from "@/components/workspace/crm/tasks/project-tasks-section/project-tasks-section";
 import styles from "./project-areas.module.css";
 
 // Stable reference: useUrlSearch resubscribes when its options change.
@@ -70,6 +70,18 @@ export type ProjectAreasProps = {
   questionnaireErrors?: CrmQuestionnaireErrorsDictionary;
 };
 
+const AREA_TEXT: Record<
+  CockpitProjectArea,
+  (areas: CrmCockpitAreasDictionary) => string
+> = {
+  [CockpitProjectArea.Tasks]: (areas) => areas.tasks,
+  [CockpitProjectArea.Files]: (areas) => areas.files,
+  [CockpitProjectArea.Feedback]: (areas) => areas.feedback,
+  [CockpitProjectArea.Onboarding]: (areas) => areas.onboarding,
+  [CockpitProjectArea.Hours]: (areas) => areas.hours,
+  [CockpitProjectArea.LineItems]: (areas) => areas.lineItems,
+};
+
 /**
  * The work areas of one project as tabs, ordered by daily use. Only the open area is mounted, so
  * what an area does on display (marking a feedback round read) only happens when it is visible.
@@ -97,7 +109,15 @@ export function ProjectAreas({
 }: ProjectAreasProps) {
   const areas = content.projects.areas;
   const idPrefix = useId();
+  const closedTasksState = useState(false);
+  const fileFilterState = useState<CustomerFilesFilter>({
+    projectId: project.id,
+    search: "",
+  });
   const { search, replace } = useUrlSearch({ localParams: AREA_PARAMS });
+  const areaValues = new URLSearchParams(search).getAll(
+    CustomerListQueryParam.ProjectArea,
+  );
   const projectTasks =
     tasks && tasks.readableProjectIds.includes(project.id)
       ? tasks.tasks.filter((task) => task.projectId === project.id)
@@ -118,18 +138,19 @@ export function ProjectAreas({
     label: ReactNode;
     accessibleName?: string;
   } {
+    const text = AREA_TEXT[area](areas);
     if (area === CockpitProjectArea.Tasks && openTasks > 0)
       return {
         label: (
           <>
-            {areas.tasks}
+            {text}
             <span aria-hidden="true" className={styles.tabCount}>
               {openTasks}
             </span>
           </>
         ),
         accessibleName: formatMessage(areas.openCount, {
-          area: areas.tasks,
+          area: text,
           count: String(openTasks),
         }),
       };
@@ -137,7 +158,7 @@ export function ProjectAreas({
       return {
         label: (
           <>
-            {areas.feedback}
+            {text}
             <span aria-hidden="true" className={styles.tabNew}>
               <FontAwesomeIcon icon={faCircle} />
               {areas.newBadge}
@@ -145,10 +166,10 @@ export function ProjectAreas({
           </>
         ),
         accessibleName: formatMessage(areas.withNew, {
-          area: areas.feedback,
+          area: text,
         }),
       };
-    return { label: AREA_TEXT[area](areas) };
+    return { label: text };
   }
 
   return (
@@ -166,6 +187,7 @@ export function ProjectAreas({
         if (tasks && projectTasks && tasksContent)
           panels[CockpitProjectArea.Tasks] = () => (
             <ProjectTasksSection
+              closedTasksState={closedTasksState}
               canWrite={tasks.writableProjectIds.includes(project.id)}
               content={tasksContent}
               hours={taskHours}
@@ -180,6 +202,7 @@ export function ProjectAreas({
         if (files && filesContent && files.read.projectIds.includes(project.id))
           panels[CockpitProjectArea.Files] = () => (
             <CustomerFilesSection
+              filterState={fileFilterState}
               content={filesContent}
               customerId={customerId}
               locale={locale}
@@ -254,9 +277,10 @@ export function ProjectAreas({
           (area) => panels[area] !== undefined,
         );
         const active = resolveCockpitProjectArea({
-          requested: readCockpitProjectArea(
-            Object.fromEntries(new URLSearchParams(search)),
-          ),
+          requested: readCockpitProjectArea({
+            [CustomerListQueryParam.ProjectArea]:
+              areaValues.length === 1 ? areaValues[0] : undefined,
+          }),
           available,
           roundRequested: Boolean(feedback?.detail),
         });
@@ -296,15 +320,3 @@ export function ProjectAreas({
     </ProjectHoursCanvas>
   );
 }
-
-const AREA_TEXT: Record<
-  CockpitProjectArea,
-  (areas: CrmCockpitAreasDictionary) => string
-> = {
-  [CockpitProjectArea.Tasks]: (areas) => areas.tasks,
-  [CockpitProjectArea.Files]: (areas) => areas.files,
-  [CockpitProjectArea.Feedback]: (areas) => areas.feedback,
-  [CockpitProjectArea.Onboarding]: (areas) => areas.onboarding,
-  [CockpitProjectArea.Hours]: (areas) => areas.hours,
-  [CockpitProjectArea.LineItems]: (areas) => areas.lineItems,
-};

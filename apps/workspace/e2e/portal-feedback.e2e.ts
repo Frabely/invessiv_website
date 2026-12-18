@@ -53,7 +53,13 @@ test.describe.serial("portal feedback", () => {
     const cockpit = `/de/crm?cockpit=${fixture.feedbackCustomer}&project=${fixture.feedbackProject}`;
 
     await page.goto(cockpit);
-    await page.getByRole("tab", { name: /^Feedback/ }).click();
+    await page
+      .getByRole("tablist", {
+        name: `Bereiche von Feedback-Website`,
+        exact: true,
+      })
+      .getByRole("tab", { name: /^Feedback/ })
+      .click();
     await page.getByRole("button", { name: "Runde 1 übergeben" }).click();
     const dialog = page.getByRole("dialog", {
       name: "Feedbackrunde 1 übergeben",
@@ -195,6 +201,16 @@ test.describe.serial("portal feedback", () => {
     await page.goto(`${cockpit}&feedbackRound=${roundId}`);
     await expect(page.getByText(`Hero zu dunkel ${suffix}`)).toBeVisible();
     await expect(page.getByText(/Eingereicht von/)).toBeVisible();
+    await page.getByRole("link", { name: "Alle Runden" }).click();
+    await expect(page).not.toHaveURL(/feedbackRound=/);
+    await expect(
+      page
+        .getByRole("tablist", {
+          name: "Bereiche von Feedback-Website",
+          exact: true,
+        })
+        .getByRole("tab", { name: /^Feedback/, selected: true }),
+    ).toBeVisible();
   });
 
   test("processes round 1 and the customer submits round 2", async ({

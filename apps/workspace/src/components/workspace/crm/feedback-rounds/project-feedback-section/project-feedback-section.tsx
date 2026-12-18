@@ -13,10 +13,8 @@ import { SecondaryCtaButton } from "@invessiv/ui";
 import { StatusRowTone } from "@/common/constants/ui/status-row-tones";
 import { CustomerListQueryParam } from "@/common/constants/crm/list/customer-list-query-params";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
-import { FeedbackRoundStatusBadge } from "@/components/shared/feedback/feedback-round-status-badge/feedback-round-status-badge";
-import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
-import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
-import { StatusRow } from "@/components/workspace/shared/status-row/status-row";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 import type { Locale } from "@/config/i18n";
 import { useCockpitSelection } from "@/hooks/workspace/crm/use-cockpit-selection";
 import type {
@@ -25,10 +23,13 @@ import type {
 } from "@/i18n/dictionaries/workspace/crm";
 import { formatCalendarDay } from "@/lib/i18n/format-calendar-day";
 import { formatMomentDay } from "@/lib/i18n/format-moment-day";
+import { FeedbackRoundStatusBadge } from "@/components/shared/feedback/feedback-round-status-badge/feedback-round-status-badge";
+import { CollapsibleSection } from "@/components/workspace/crm/shared/collapsible-section/collapsible-section";
+import { SectionEmptyState } from "@/components/workspace/crm/shared/section-empty-state/section-empty-state";
+import { StatusRow } from "@/components/workspace/shared/status-row/status-row";
 import { FeedbackHandoverDialog } from "../feedback-handover-dialog/feedback-handover-dialog";
 import { FeedbackRoundDetail } from "../feedback-round-detail/feedback-round-detail";
 import styles from "./project-feedback-section.module.css";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
 
 type ProjectFeedbackSectionProps = {
   content: CrmFeedbackRoundsDictionary;
@@ -165,7 +166,10 @@ export function ProjectFeedbackSection({
     >
       {detail ? (
         <FeedbackRoundDetail
-          backHref={selection.hrefFor({ projectId })}
+          backHref={selection.hrefFor({
+            projectId,
+            area: CockpitProjectArea.Feedback,
+          })}
           canReadFiles={viewModel.canReadFiles}
           canWrite={viewModel.canWrite}
           content={content}

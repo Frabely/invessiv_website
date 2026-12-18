@@ -9,8 +9,14 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import type { WorkspaceMemberDto } from "@invessiv/common/contracts/auth/workspace-member.dto";
+import {
+  MessageSenderSide,
+  MessageType,
+} from "@invessiv/common/constants/crm/message-types";
+import type { InternalConversationDto } from "@invessiv/common/contracts/crm/internal-conversation.dto";
+import { TaskStatus } from "@invessiv/common/constants/crm/task-statuses";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import {
   getCrmAccessDictionary,
   getCrmCockpitDictionary,
@@ -26,18 +32,11 @@ import {
   serviceRequestFixture,
   serviceRequestsViewModelFixture,
 } from "@/server/tests/support/service-request-fixtures";
-import {
-  MessageSenderSide,
-  MessageType,
-} from "@invessiv/common/constants/crm/message-types";
-import type { InternalConversationDto } from "@invessiv/common/contracts/crm/internal-conversation.dto";
 import { getSettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
-import { TaskStatus } from "@invessiv/common/constants/crm/task-statuses";
 import {
   customerDetailFixture,
   taskFixture,
 } from "@/server/tests/workspace/crm/support/crm-fixtures";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { CustomerCockpitView } from "./customer-cockpit-view";
 
 vi.mock("next/navigation", () => ({

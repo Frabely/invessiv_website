@@ -9,8 +9,6 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
-import { ProjectStatus } from "@invessiv/common/constants/crm/project-statuses";
 import {
   afterEach,
   beforeAll,
@@ -20,12 +18,16 @@ import {
   it,
   vi,
 } from "vitest";
-
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
+import { AssetKind } from "@invessiv/common/constants/files/asset-kind";
+import { TaskStatus } from "@invessiv/common/constants/crm/task-statuses";
+import { ProjectStatus } from "@invessiv/common/constants/crm/project-statuses";
 import type { CockpitProjectDto } from "@/common/contracts/crm/cockpit-project.dto";
 import type { FeedbackRoundsViewModel } from "@/common/contracts/crm/feedback-rounds-view-model";
 import type { FilesViewModel } from "@/common/contracts/crm/files/files-view-model";
 import type { HoursViewModel } from "@/common/contracts/crm/hours/hours-view-model";
 import type { TasksViewModel } from "@/common/contracts/crm/tasks-view-model";
+import { filesApiService } from "@/client/crm/files-api-service";
 import { feedbackRoundsApiService } from "@/client/crm/feedback-rounds-api-service";
 import {
   getCrmCockpitDictionary,
@@ -45,6 +47,15 @@ import {
   feedbackRoundsViewModelFixture,
 } from "@/test/fixtures/crm/feedback-rounds-view-model-fixture";
 import { ProjectAreas } from "./project-areas";
+
+vi.mock("@/client/crm/files-api-service", () => ({
+  filesApiService: {
+    listFiles: vi.fn().mockResolvedValue({
+      ok: true,
+      value: { files: [], total: 0, page: 1, pageSize: 25 },
+    }),
+  },
+}));
 
 const navigation = vi.hoisted(() => ({ replace: vi.fn(), refresh: vi.fn() }));
 
@@ -78,7 +89,15 @@ const project: CockpitProjectDto = {
 };
 
 const tasks: TasksViewModel = {
-  tasks: [taskFixture({ projectId: website.id })],
+  tasks: [
+    taskFixture({ projectId: website.id }),
+    taskFixture({
+      id: "closed",
+      projectId: website.id,
+      status: TaskStatus.Done,
+      title: "Finished task",
+    }),
+  ],
   readableProjectIds: [website.id],
   writableProjectIds: [],
   members: [],
@@ -217,21 +236,78 @@ describe("ProjectAreas", () => {
     );
   });
 
-  it("opens feedback for a requested round", async () => {
-    renderAreas(
-      feedback({
-        detail: feedbackRoundDetailFixture({ projectId: website.id }),
-      }),
+  it("restores the project file filter after leaving the tab", async () => {
+    const labels = getCrmFilesDictionary("de");
+    renderAreas();
+    const openFiles = () =>
+      fireEvent.click(screen.getByRole("tab", { name: areas.files }));
+    openFiles();
+    fireEvent.click(
+      await screen.findByRole("button", { name: labels.toolbar.kind }),
     );
-
-    expect(screen.getByRole("tab", { name: /^Feedback/ })).toHaveAttribute(
-      "aria-selected",
-      "true",
+    fireEvent.click(
+      screen.getByRole("option", { name: labels.kinds[AssetKind.Image] }),
     );
+    fireEvent.click(screen.getByRole("tab", { name: /^Aufgaben/ }));
+    vi.mocked(filesApiService.listFiles).mockClear();
+    openFiles();
     await waitFor(() =>
-      expect(feedbackRoundsApiService.markRead).toHaveBeenCalled(),
+      expect(filesApiService.listFiles).toHaveBeenCalledWith(
+        TEST_CUSTOMER_ID,
+        expect.objectContaining({
+          assetKind: AssetKind.Image,
+          projectId: website.id,
+        }),
+      ),
     );
   });
+
+  it("keeps closed tasks visible across area changes", () => {
+    renderAreas();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: getCrmTasksDictionary("de").section.showClosedOne,
+      }),
+    );
+    fireEvent.click(screen.getByRole("tab", { name: /^Feedback/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /^Aufgaben/ }));
+    expect(screen.getByText("Finished task")).toBeVisible();
+  });
+
+  it.each(["", "&area=files&area=tasks"])(
+    "opens the requested round and links back to feedback for %s",
+    async (suffix) => {
+      window.history.replaceState(
+        null,
+        "",
+        "/de/crm?cockpit=" +
+          TEST_CUSTOMER_ID +
+          "&project=" +
+          website.id +
+          "&feedbackRound=round" +
+          suffix,
+      );
+      renderAreas(
+        feedback({
+          detail: feedbackRoundDetailFixture({ projectId: website.id }),
+        }),
+      );
+
+      expect(screen.getByRole("tab", { name: /^Feedback/ })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      const back = new URL(
+        screen.getByRole("link", { name: "Alle Runden" }).getAttribute("href")!,
+        window.location.origin,
+      );
+      expect(back.searchParams.get("area")).toBe("feedback");
+      expect(back.searchParams.has("feedbackRound")).toBe(false);
+      await waitFor(() =>
+        expect(feedbackRoundsApiService.markRead).toHaveBeenCalled(),
+      );
+    },
+  );
 
   it("does not mount the round detail while another area is open", () => {
     window.history.replaceState(null, "", "/de/crm?area=tasks");

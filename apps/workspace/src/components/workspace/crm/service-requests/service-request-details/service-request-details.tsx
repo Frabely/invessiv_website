@@ -4,14 +4,14 @@ import type { ServiceRequestDto } from "@invessiv/common/contracts/crm/service-r
 import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { formatDuration } from "@invessiv/common/patterns/time/format-duration";
 import { buildCustomerCockpitHref } from "@/common/patterns/crm/customer-dialog-query";
-import { describeServiceRequestOffer } from "@/lib/workspace/crm/describe-service-request-offer";
 import { describeServiceRequestProjectWish } from "@/common/patterns/crm/service-requests/service-request-project-wish-label";
+import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
+import { describeServiceRequestOffer } from "@/lib/workspace/crm/describe-service-request-offer";
 import type { Locale } from "@/config/i18n";
 import type { CrmServiceRequestsDictionary } from "@/i18n/dictionaries/workspace/crm";
 import { formatMomentDay } from "@/lib/i18n/format-moment-day";
 import { ServiceRequestKindBadge } from "../service-request-kind-badge/service-request-kind-badge";
 import styles from "./service-request-details.module.css";
-import { CockpitProjectArea } from "@/common/constants/crm/cockpit-project-areas";
 
 export type ServiceRequestDetailsProps = {
   content: CrmServiceRequestsDictionary;

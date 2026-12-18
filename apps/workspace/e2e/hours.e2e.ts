@@ -83,7 +83,13 @@ test.describe("hours manager", () => {
     await page
       .getByRole("tab", { name: hoursProjectTitle, exact: true })
       .click();
-    await page.getByRole("tab", { name: "Stunden", exact: true }).click();
+    await page
+      .getByRole("tablist", {
+        name: `Bereiche von ${hoursProjectTitle}`,
+        exact: true,
+      })
+      .getByRole("tab", { name: "Stunden", exact: true })
+      .click();
     await page
       .getByRole("button", { name: "Zeit buchen", exact: true })
       .click();

@@ -7,8 +7,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { ButtonSize } from "@invessiv/common/constants/ui/button-sizes";
 import { SecondaryCtaButton } from "@invessiv/ui";
 import type { PortalAccessDto } from "@invessiv/common/contracts/crm/portal-access.dto";
-import { portalAccessApiService } from "@/client/crm/portal-access-api-service";
+import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 import { portalAccessErrorMessage } from "@/common/patterns/crm/portal-access-error-message";
+import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
+import { portalAccessApiService } from "@/client/crm/portal-access-api-service";
 import type { Locale } from "@/config/i18n";
 import type { CrmPortalAccessDictionary } from "@/i18n/dictionaries/workspace/crm";
 import type { SettingsPermissionsDictionary } from "@/i18n/dictionaries/workspace/settings";
@@ -18,8 +20,6 @@ import { PortalAccessList } from "../portal-access-list/portal-access-list";
 import { PortalMembershipRolesDialog } from "../portal-membership-roles-dialog/portal-membership-roles-dialog";
 import { RevokePortalMembershipDialog } from "../revoke-portal-membership-dialog/revoke-portal-membership-dialog";
 import styles from "./portal-access-section.module.css";
-import { CollapsibleSectionVariant } from "@/common/constants/crm/collapsible-section-variants";
-import { formatMessage } from "@invessiv/common/patterns/i18n/format-message";
 
 export interface PortalAccessSectionProps {
   access: PortalAccessDto;
@@ -37,6 +37,9 @@ export function PortalAccessSection({
   variant,
 }: PortalAccessSectionProps) {
   const router = useRouter();
+  const pendingCount = access.invitations.filter(
+    ({ expired }) => !expired,
+  ).length;
   const summary =
     [
       access.memberships.length > 0
@@ -44,9 +47,9 @@ export function PortalAccessSection({
             count: String(access.memberships.length),
           })
         : null,
-      access.invitations.length > 0
+      pendingCount > 0
         ? formatMessage(content.summary.invited, {
-            count: String(access.invitations.length),
+            count: String(pendingCount),
           })
         : null,
     ]
