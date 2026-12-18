@@ -17,11 +17,11 @@
       "step": "03",
       "title": "Onboarding",
       "effort": "Aufwand: Bilder, Texte & Zugangsdaten übergeben",
-      "result": "Ergebnis: Ich habe deine Bilder, Texte und Zugangsdaten beisammen und kann mit deiner Website loslegen."
+      "result": "Ergebnis: Ich habe deine Bilder, Texte und Zugangsdaten beisammen und kann mit deiner Webseite loslegen."
     },
     {
       "step": "04",
-      "title": "Erster Website-Entwurf",
+      "title": "Erster Webseiten-Entwurf",
       "effort": "Aufwand: Keiner – Ich arbeite",
       "result": "Ergebnis: Du siehst den ersten vollständigen Entwurf und bekommst einen Eindruck davon, wie die Seiten zusammenspielen."
     },
@@ -35,7 +35,7 @@
       "step": "06",
       "title": "Technik & Launch",
       "effort": "Aufwand: Ein letzter gemeinsamer Check",
-      "result": "Ergebnis: Wir schauen gemeinsam ein letztes Mal über die Website. Danach geht sie online und ist für Besucher erreichbar."
+      "result": "Ergebnis: Wir schauen gemeinsam ein letztes Mal über die Webseite. Danach geht sie online und ist für Besucher erreichbar."
     }
   ],
   "processCtaLabel": "Kostenlose Startseite besprechen"

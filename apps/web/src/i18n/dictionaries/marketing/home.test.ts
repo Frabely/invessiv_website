@@ -43,7 +43,7 @@ describe("home dictionary", () => {
       const expectedQuestionsByLocale = {
         de: [
           "Was ist mit dem kostenlosen Startseitenentwurf gemeint?",
-          "Was kostet es, eine Website erstellen zu lassen?",
+          "Was kostet es, eine Webseite erstellen zu lassen?",
           "Was ist, wenn mir der Entwurf nicht gefällt?",
         ],
         en: [
@@ -304,9 +304,9 @@ describe("home dictionary", () => {
 
     expect(deHero).toEqual({
       id: "hero",
-      title: "Websites, die Vertrauen schaffen und dir Anfragen bringen.",
+      title: "Webseiten, die Vertrauen schaffen und dir Anfragen bringen.",
       description:
-        "Ich bin Moritz Hecht. Ich gestalte Websites für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Besucher verstehen sofort, wobei du hilfst, und fragen gezielt an.",
+        "Ich bin Moritz Hecht. Ich gestalte Webseiten für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Besucher verstehen sofort, wobei du hilfst, und fragen gezielt an.",
     });
     expect(getHomeUiContent("de")).toMatchObject({
       heroPrimaryCta: "Kostenlose Startseite besprechen",

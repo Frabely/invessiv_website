@@ -3,7 +3,7 @@
   "dialog": {
     "eyebrow": "KI-Entwurf",
     "title": "Outreach entwerfen",
-    "description": "Erstelle eine kurze Nachricht, die persönlich klingt und direkt kopiert werden kann. Der Server nutzt dafür Lead-Fakten, Website-Kontext und den Zusatzkontext aus dem Formular.",
+    "description": "Erstelle eine kurze Nachricht, die persönlich klingt und direkt kopiert werden kann. Der Server nutzt dafür Lead-Fakten, Webseiten-Kontext und den Zusatzkontext aus dem Formular.",
     "closeAriaLabel": "Dialog schließen"
   },
   "channel": {

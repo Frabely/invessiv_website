@@ -312,7 +312,7 @@ describe("LeadsPageHeader", () => {
       const group = screen.getByRole("toolbar", { name: "Profile" });
       expect(group).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Website" }),
+        screen.getByRole("button", { name: "Webseite" }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Telefon" }),
@@ -331,7 +331,7 @@ describe("LeadsPageHeader", () => {
     it("includes a profile type on first click", () => {
       renderToolbar("");
 
-      fireEvent.click(screen.getByRole("button", { name: "Website" }));
+      fireEvent.click(screen.getByRole("button", { name: "Webseite" }));
 
       const params = lastPushedParams();
       expect(params.get("profile_include")).toBe("website");
@@ -342,7 +342,7 @@ describe("LeadsPageHeader", () => {
       renderToolbar("profile_include=website");
 
       const chip = screen.getByRole("button", {
-        name: "Website: eingeschlossen",
+        name: "Webseite: eingeschlossen",
       });
       expect(chip).toHaveAttribute("data-state", "include");
 
@@ -357,7 +357,7 @@ describe("LeadsPageHeader", () => {
       renderToolbar("profile_exclude=website");
 
       const chip = screen.getByRole("button", {
-        name: "Website: ausgeschlossen",
+        name: "Webseite: ausgeschlossen",
       });
       expect(chip).toHaveAttribute("data-state", "exclude");
 
@@ -450,7 +450,7 @@ describe("LeadsPageHeader", () => {
 
       fireEvent.click(
         within(listbox as HTMLElement).getByRole("button", {
-          name: "Website",
+          name: "Webseite",
         }),
       );
 

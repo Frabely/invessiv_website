@@ -21,6 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localizedRouteEntries(SITE_ROUTES.HOME),
     ...localizedRouteEntries(SITE_ROUTES.REFERENCES),
     ...localizedRouteEntries(SITE_ROUTES.LANDING_PAGE_SERVICE),
-    ...localizedRouteEntries(SITE_ROUTES.LINKEDIN_POST_SERVICE),
   ];
 }

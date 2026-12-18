@@ -17,7 +17,7 @@ describe("home-meta", () => {
     );
     expect(content.serviceName).toBe("Webdesign und Landingpages aus Chemnitz");
     expect(content.serviceType).toBe(
-      "Webdesign, Landingpages und Website-Betreuung",
+      "Webdesign, Landingpages und Webseiten-Betreuung",
     );
     expect(content.title.length).toBeLessThanOrEqual(60);
     expect(content.description.length).toBeLessThanOrEqual(160);

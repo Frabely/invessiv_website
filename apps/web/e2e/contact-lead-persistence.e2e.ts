@@ -68,7 +68,7 @@ test.describe("contact lead persistence", () => {
 
     await page.locator('input[name="displayName"]').fill("Lead E2E");
     await page.locator('input[name="email"]').fill(email);
-    await page.getByRole("radio", { name: "Kompakte Website" }).check();
+    await page.getByRole("radio", { name: "Kompakte Webseite" }).check();
     await page.locator('textarea[name="message"]').fill(message);
     await page.locator('input[name="consentAccepted"]').check();
     await page.getByRole("button", { name: "Anfrage senden" }).click();
@@ -87,7 +87,7 @@ test.describe("contact lead persistence", () => {
       .toMatchObject({
         email,
         displayName: "Lead E2E",
-        message: `Leistungsmodell: Kompakte Website\n\n${message}`,
+        message: `Leistungsmodell: Kompakte Webseite\n\n${message}`,
         sourceForm: "quick_contact",
       });
 
@@ -114,7 +114,7 @@ test.describe("contact lead persistence", () => {
 
     await page.locator('input[name="displayName"]').fill("Call E2E");
     await page.locator('input[name="email"]').fill(email);
-    await page.getByRole("radio", { name: "Business Website" }).check();
+    await page.getByRole("radio", { name: "Business-Webseite" }).check();
     await page.locator('textarea[name="message"]').fill(message);
     await page.locator('input[name="consentAccepted"]').check();
 
@@ -140,7 +140,7 @@ test.describe("contact lead persistence", () => {
     await popup.waitForURL(/calendly\.com/);
     const calendlyUrl = new URL(popup.url());
     expect(calendlyUrl.searchParams.get("a1")).toBe(message);
-    expect(calendlyUrl.searchParams.get("a2")).toBe("Business Website");
+    expect(calendlyUrl.searchParams.get("a2")).toBe("Business-Webseite");
 
     await popup.close();
     await deleteLeadByEmail(email);

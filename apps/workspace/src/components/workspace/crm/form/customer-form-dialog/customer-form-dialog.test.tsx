@@ -183,7 +183,9 @@ describe("CustomerFormDialog", () => {
     fireEvent.change(input(/^E-Mail/), {
       target: { value: "kontakt@kluge.example" },
     });
-    fireEvent.change(input(/^Website/), { target: { value: "kluge.example" } });
+    fireEvent.change(input(/^Webseite/), {
+      target: { value: "kluge.example" },
+    });
     fireEvent.change(input(/^Stundensatz/), { target: { value: "12,345" } });
 
     submit(content.buttons.submitCreate);

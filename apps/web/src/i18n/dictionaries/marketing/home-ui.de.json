@@ -1,7 +1,7 @@
 {
   "heroPrimaryCta": "Kostenlose Startseite besprechen",
   "heroSecondaryCta": "Leistungen ansehen",
-  "heroDescription": "Ich bin Moritz Hecht. Ich gestalte Websites für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Besucher verstehen sofort, wobei du hilfst, und fragen gezielt an.",
+  "heroDescription": "Ich bin Moritz Hecht. Ich gestalte Webseiten für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Besucher verstehen sofort, wobei du hilfst, und fragen gezielt an.",
   "heroTag": "Webdesign aus Chemnitz",
   "heroTrustChips": [
     {
@@ -22,13 +22,13 @@
     "backdropAlt": "Moritz lehnt an einem Baum im Herbstpark und blickt aufs Handy, vorn ein unscharfes Herbstblatt.",
     "secondaryBackdropAlt": "Moritz telefoniert an einen Baum gelehnt, hinter ihm scheint die tief stehende Herbstsonne über den Park.",
     "kicker": "KOMMT DIR DAS BEKANNT VOR?",
-    "title": "Welchen Eindruck hinterlässt deine Website?",
+    "title": "Welchen Eindruck hinterlässt deine Webseite?",
     "listAriaLabel": "Häufige Probleme mit der eigenen Webseite",
     "photoAlt": "Selbstständiger sitzt mit Telefon am Ohr vor dem Laptop und blickt angestrengt auf seine Webseite",
     "problems": [
       {
         "iconKey": "outdated",
-        "label": "Deine Website wirkt veraltet, obwohl sich dein Angebot weiterentwickelt hat."
+        "label": "Deine Webseite wirkt veraltet, obwohl sich dein Angebot weiterentwickelt hat."
       },
       {
         "iconKey": "unclear",
@@ -63,16 +63,16 @@
       {
         "author": "owner",
         "highlights": ["kostenlos einen ersten Entwurf für deine Startseite"],
-        "text": "Was soll deine Website vermitteln? Das klären wir gemeinsam. Ich zeige dir kostenlos einen ersten Entwurf für deine Startseite. Dann entscheidest du, ob wir zusammenarbeiten."
+        "text": "Was soll deine Webseite vermitteln? Das klären wir gemeinsam. Ich zeige dir kostenlos einen ersten Entwurf für deine Startseite. Dann entscheidest du, ob wir zusammenarbeiten."
       },
       {
         "author": "visitor",
-        "text": "Und wer setzt die Website um?"
+        "text": "Und wer setzt die Webseite um?"
       },
       {
         "author": "owner",
         "highlights": ["Webdesign und Programmierung übernehme ich selbst"],
-        "text": "Webdesign und Programmierung übernehme ich selbst. Wenn du später ein weiteres Rechtsgebiet vorstellen oder eine Terminbuchung einbinden möchtest, kann ich deine Website entsprechend erweitern."
+        "text": "Webdesign und Programmierung übernehme ich selbst. Wenn du später ein weiteres Rechtsgebiet vorstellen oder eine Terminbuchung einbinden möchtest, kann ich deine Webseite entsprechend erweitern."
       },
       {
         "author": "visitor",
@@ -94,8 +94,8 @@
   "servicesMoreAboutLabels": {
     "landing": "Landingpages",
     "process": "internen Tools",
-    "upgrade": "kompakten Websites",
-    "web": "Business Websites"
+    "upgrade": "kompakten Webseiten",
+    "web": "Business-Webseiten"
   },
   "servicesRecommendedBadgeLabel": "Empfohlen für dich",
   "servicesKicker": "LEISTUNGEN",
@@ -145,9 +145,9 @@
   "servicesPrimaryCta": "Kostenloses Erstgespräch anfragen",
   "servicesPrimaryCtaLabels": {
     "landing": "Landingpage besprechen",
-    "web": "Business Website besprechen",
+    "web": "Business-Webseite besprechen",
     "process": "Kostenloses Erstgespräch anfragen",
-    "upgrade": "Kompakte Website besprechen",
+    "upgrade": "Kompakte Webseite besprechen",
     "maintenance": "Kostenloses Erstgespräch anfragen"
   },
   "servicesDetailPageCta": "Mehr zu Landingpages",

@@ -65,6 +65,7 @@ describe("LinkedInPostRoute", () => {
       absolute: "LinkedIn-Post Generator | Invessiv",
     });
     expect(metadata.description).toContain("Generator");
+    expect(metadata.robots).toMatchObject({ index: false });
     expect(metadata.openGraph?.locale).toBe("de_DE");
     expect(metadata.openGraph?.url).toBe(
       "https://www.invessiv.com/de/services/linkedin-post",
@@ -82,6 +83,7 @@ describe("LinkedInPostRoute", () => {
     expect(metadata.title).toEqual({
       absolute: "LinkedIn Post Generator | Invessiv",
     });
+    expect(metadata.robots).toMatchObject({ index: false });
     expect(metadata.openGraph?.locale).toBe("en_US");
   });
 
