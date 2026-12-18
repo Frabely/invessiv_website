@@ -22,6 +22,13 @@ describe("createReferencesStructuredData", () => {
     ]);
   });
 
+  it("links the organization to the company profiles", () => {
+    expect(graphEntry(data, "Organization")?.sameAs).toEqual([
+      "https://www.linkedin.com/company/invessiv/",
+      "https://www.instagram.com/invessiv/",
+    ]);
+  });
+
   it("lists every visible reference project as a creative work", () => {
     const itemList = graphEntry(data, "CollectionPage")?.mainEntity;
 

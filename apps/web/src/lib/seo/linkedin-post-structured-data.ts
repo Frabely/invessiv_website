@@ -1,8 +1,4 @@
-import {
-  COMPANY,
-  COMPANY_SOCIAL_INSTAGRAM,
-  COMPANY_SOCIAL_LINKEDIN,
-} from "@/config/company";
+import { COMPANY, COMPANY_ORGANIZATION_SAME_AS } from "@/config/company";
 import type { Locale } from "@/config/i18n";
 import { getLinkedInPostMetaContent } from "@/i18n/dictionaries/linkedin-post/meta";
 import { SITE_LOGO_URL, SITE_URL } from "@/lib/site-metadata";
@@ -32,7 +28,7 @@ export function createLinkedInPostStructuredData(locale: Locale) {
         logo: SITE_LOGO_URL,
         email: COMPANY.contact.email,
         telephone: PHONE_DISPLAY_BY_LOCALE[locale],
-        sameAs: [COMPANY_SOCIAL_LINKEDIN, COMPANY_SOCIAL_INSTAGRAM],
+        sameAs: COMPANY_ORGANIZATION_SAME_AS,
       },
       {
         "@type": "SoftwareApplication",

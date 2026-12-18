@@ -80,6 +80,7 @@ describe("landing-structured-data", () => {
     )["@graph"].find((entry) => entry["@type"] === "Organization");
 
     expect(landingOrganization?.["@id"]).toBe(marketingOrganization?.["@id"]);
+    expect(landingOrganization?.sameAs).toEqual(marketingOrganization?.sameAs);
   });
 
   it("localizes service and offer fields", () => {

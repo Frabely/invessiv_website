@@ -1,8 +1,7 @@
 import {
   COMPANY,
-  COMPANY_SOCIAL_INSTAGRAM,
+  COMPANY_ORGANIZATION_SAME_AS,
   COMPANY_SOCIAL_LINKEDIN,
-  COMPANY_SOCIAL_LINKEDIN_ORGANIZATION,
 } from "@/config/company";
 import type { QnaItemCopy } from "@/common/contracts/marketing/qna-copy";
 import type { Locale } from "@/config/i18n";
@@ -70,10 +69,7 @@ export function createMarketingStructuredData(
         },
         email: COMPANY.contact.email,
         telephone: phoneDisplay,
-        sameAs: [
-          COMPANY_SOCIAL_LINKEDIN_ORGANIZATION,
-          COMPANY_SOCIAL_INSTAGRAM,
-        ],
+        sameAs: COMPANY_ORGANIZATION_SAME_AS,
         founder: {
           "@id": personId,
         },
