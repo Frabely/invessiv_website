@@ -86,6 +86,25 @@ describe("SiteHeader", () => {
     expect(screen.getByTestId("reading-progress")).toBeTruthy();
   });
 
+  it.each([
+    ["de", "#references", "Referenzen", "/de/references"],
+    ["en", "/en#references", "References", "/en/references"],
+  ])(
+    "links both %s menus directly to the references page",
+    (locale, href, label, destination) => {
+      mockUseLanguage.mockReturnValue({ locale, setLocale: vi.fn() });
+      mockUseTheme.mockReturnValue({ theme: "dark", toggleTheme: vi.fn() });
+
+      render(<SiteHeader navigation={[{ href }]} />);
+
+      const links = screen.getAllByText(label);
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link.getAttribute("href")).toBe(destination);
+      }
+    },
+  );
+
   it("triggers locale and theme actions", () => {
     const setLocale = vi.fn();
     const toggleTheme = vi.fn();

@@ -23,6 +23,7 @@ import {
 import { ReadingProgress } from "@/components/marketing/shared/reading-progress/reading-progress";
 import type { NavigationItem } from "@/config/navigation/home";
 import { SECTION_HREFS } from "@/config/navigation/home";
+import { SITE_ROUTES } from "@/config/routes";
 import {
   getSiteHeaderUiContent,
   type SiteHeaderUiContent,
@@ -138,8 +139,19 @@ export function SiteHeader({
       item: getNavigationItem(href),
       area,
     });
-  const mobileNavigation = navigation.filter(
-    (item) => getLabelKey(item.href) !== ctaLabelKey,
+  const headerNavigation = navigation.map(({ href }) => {
+    const labelKey = getLabelKey(href);
+    return {
+      labelKey,
+      label: ui.labelsByHref[labelKey] ?? href,
+      href:
+        labelKey === SECTION_HREFS.references
+          ? createLocalePathname(SITE_ROUTES.REFERENCES, locale)
+          : href,
+    };
+  });
+  const mobileNavigation = headerNavigation.filter(
+    (item) => item.labelKey !== ctaLabelKey,
   );
   const headerClassName = isScrolled
     ? `${styles.header} ${styles.headerScrolled} site-header is-scrolled`
@@ -160,7 +172,7 @@ export function SiteHeader({
         {isMinimalHeader ? null : (
           <nav aria-label={ui.navAriaLabel} className={styles.desktopNav}>
             <ul className={styles.navList}>
-              {navigation.map((item) => (
+              {headerNavigation.map((item) => (
                 <li key={item.href}>
                   <a
                     className={styles.navLink}
@@ -170,7 +182,7 @@ export function SiteHeader({
                       AnalyticsArea.Header,
                     )}
                   >
-                    {ui.labelsByHref[getLabelKey(item.href)] ?? item.href}
+                    {item.label}
                   </a>
                 </li>
               ))}
@@ -271,7 +283,7 @@ export function SiteHeader({
                           AnalyticsArea.HeaderMobile,
                         )}
                       >
-                        {ui.labelsByHref[getLabelKey(item.href)] ?? item.href}
+                        {item.label}
                       </a>
                     </li>
                   ))}
