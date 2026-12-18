@@ -121,7 +121,7 @@ describe("PortalShell", () => {
     ).toBeInTheDocument();
     expect(menu.getByText(CONTENT.header.menuLanguage)).toBeInTheDocument();
     expect(
-      menu.getByLabelText(CONTENT.header.localeMenuLabel),
+      menu.getByLabelText(`DE, ${CONTENT.header.localeMenuLabel}`),
     ).toBeInTheDocument();
   });
 

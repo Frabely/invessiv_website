@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getReferencesPageContent } from "@/i18n/dictionaries/marketing/references";
 import { SITE_URL } from "@/lib/site-metadata";
+import { createOrganizationStructuredData } from "./organization-structured-data";
 import { createReferencesStructuredData } from "./references-structured-data";
 
 function graphEntry<T extends string>(
@@ -16,10 +17,16 @@ describe("createReferencesStructuredData", () => {
 
   it("declares the organization, collection and breadcrumb nodes", () => {
     expect(data["@graph"].map((entry) => entry["@type"])).toEqual([
-      "Organization",
+      "ProfessionalService",
       "CollectionPage",
       "BreadcrumbList",
     ]);
+  });
+
+  it("reuses the shared local business node", () => {
+    expect(graphEntry(data, "ProfessionalService")).toEqual(
+      createOrganizationStructuredData("de"),
+    );
   });
 
   it("lists every visible reference project as a creative work", () => {

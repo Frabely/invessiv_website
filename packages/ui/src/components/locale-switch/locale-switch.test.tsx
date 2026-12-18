@@ -18,7 +18,7 @@ function renderOpenSwitcher() {
       <button type="button">Outside</button>
     </>,
   );
-  const summary = screen.getByLabelText("Select language");
+  const summary = screen.getByLabelText("DE, Select language");
   const details = summary.closest("details")!;
   fireEvent.click(summary);
   expect(details.open).toBe(true);
@@ -86,10 +86,10 @@ describe("LocaleSwitch details group", () => {
     );
 
     const grouped = screen
-      .getByLabelText("Grouped language")
+      .getByLabelText("DE, Grouped language")
       .closest("details");
     const ungrouped = screen
-      .getByLabelText("Ungrouped language")
+      .getByLabelText("DE, Ungrouped language")
       .closest("details");
 
     expect(grouped?.getAttribute("name")).toBe("site-header-mobile");

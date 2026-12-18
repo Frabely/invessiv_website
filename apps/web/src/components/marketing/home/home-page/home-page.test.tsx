@@ -112,13 +112,13 @@ describe("HomePage", () => {
 
     const hero = screen.getByRole("heading", { level: 1 });
     const problemHeading = screen.getByRole("heading", {
-      name: "Welchen Eindruck hinterlässt deine Website?",
+      name: "Welchen Eindruck hinterlässt deine Webseite?",
     });
     const uspHeading = screen.getByRole("heading", {
       name: "Woher weiß ich, ob dein Design zu mir passt?",
     });
     const servicesHeading = screen.getByRole("heading", {
-      name: "Was hast du mit deiner Website vor?",
+      name: "Was hast du mit deiner Webseite vor?",
     });
     const referencesHeading = screen.getByRole("heading", {
       name: "Was entsteht, wenn wir zusammenarbeiten?",

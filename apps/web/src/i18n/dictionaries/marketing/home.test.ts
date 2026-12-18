@@ -43,7 +43,7 @@ describe("home dictionary", () => {
       const expectedQuestionsByLocale = {
         de: [
           "Was ist mit dem kostenlosen Startseitenentwurf gemeint?",
-          "Was kostet es, eine Website erstellen zu lassen?",
+          "Was kostet es, eine Webseite erstellen zu lassen?",
           "Was ist, wenn mir der Entwurf nicht gefällt?",
         ],
         en: [
@@ -269,7 +269,7 @@ describe("home dictionary", () => {
       [
         "Dann entscheidest du",
         "kostenlos einen ersten Entwurf für deine Startseite",
-        "Ich gestalte und entwickle deine Website selbst",
+        "Webdesign und Programmierung übernehme ich selbst",
         "direkt mit mir",
         "24 Stunden",
         "nach dem Launch",
@@ -280,7 +280,7 @@ describe("home dictionary", () => {
       [
         "before you decide",
         "show you a free preview of your homepage",
-        "I design and build your website myself",
+        "I handle the web design and development myself",
         "directly with me",
         "24 hours",
         "after launch",
@@ -304,14 +304,14 @@ describe("home dictionary", () => {
 
     expect(deHero).toEqual({
       id: "hero",
-      title: "Websites, die Vertrauen schaffen und dir Anfragen bringen.",
+      title: "Webseiten, die Vertrauen schaffen und dir Anfragen bringen.",
       description:
-        "Ich bin Moritz Hecht. Ich gestalte Websites für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Besucher verstehen sofort, wobei du hilfst, und fragen gezielt an.",
+        "Ich bin Moritz Hecht. Ich gestalte Webseiten für Anwälte, Steuerberater, Notare und kleine B2B-Dienstleister. Besucher verstehen sofort, wobei du hilfst, und fragen gezielt an.",
     });
     expect(getHomeUiContent("de")).toMatchObject({
       heroPrimaryCta: "Kostenlose Startseite besprechen",
       heroSecondaryCta: "Leistungen ansehen",
-      heroTag: "WEBDESIGN AUS CHEMNITZ",
+      heroTag: "Webdesign aus Chemnitz",
       heroTrustChips: [
         { iconKey: "directContact", label: "Direkter Ansprechpartner" },
         {
@@ -332,7 +332,7 @@ describe("home dictionary", () => {
     expect(getHomeUiContent("en")).toMatchObject({
       heroPrimaryCta: "Discuss a free homepage draft",
       heroSecondaryCta: "Explore services",
-      heroTag: "WEB DESIGN FROM CHEMNITZ",
+      heroTag: "Web design from Chemnitz",
       heroTrustChips: [
         { iconKey: "directContact", label: "Direct point of contact" },
         {

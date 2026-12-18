@@ -346,7 +346,7 @@
     "customer_company_name": "Firmenname des Kunden",
     "customer_address": "Anschrift des Kunden",
     "customer_vat_id": "USt-ID des Kunden",
-    "customer_website_url": "Website des Kunden",
+    "customer_website_url": "Webseite des Kunden",
     "primary_contact_name": "Name des Hauptkontakts",
     "primary_contact_email": "E-Mail des Hauptkontakts",
     "primary_contact_phone": "Telefon des Hauptkontakts"

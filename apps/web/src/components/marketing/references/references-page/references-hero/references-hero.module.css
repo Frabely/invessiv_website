@@ -17,9 +17,11 @@
 }
 
 .copy {
+  --references-copy-gap: 16px;
+
   grid-area: copy;
   display: grid;
-  gap: 16px;
+  gap: var(--references-copy-gap);
 }
 
 .title,
@@ -29,11 +31,17 @@
 }
 
 .title {
+  display: grid;
+  gap: var(--references-copy-gap);
   max-width: 14ch;
   font-size: var(--font-size-hero-title);
   line-height: 0.98;
   letter-spacing: -0.05em;
   text-wrap: balance;
+}
+
+.kicker {
+  font-family: var(--font-family-base), sans-serif;
 }
 
 .questions {

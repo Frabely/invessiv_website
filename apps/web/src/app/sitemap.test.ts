@@ -11,14 +11,7 @@ describe("sitemap", () => {
     expect(urls).toContain(`${SITE_URL}/en/references`);
     expect(urls).toContain(`${SITE_URL}/de/services/landing-page`);
     expect(urls).toContain(`${SITE_URL}/en/services/landing-page`);
-    expect(urls).toContain(`${SITE_URL}/de/services/linkedin-post`);
-    expect(urls).toContain(`${SITE_URL}/en/services/linkedin-post`);
-    expect(
-      entries.find(
-        (entry) => entry.url === `${SITE_URL}/de/services/linkedin-post`,
-      ),
-    ).toEqual({
-      url: `${SITE_URL}/de/services/linkedin-post`,
-    });
+    expect(urls).not.toContain(`${SITE_URL}/de/services/linkedin-post`);
+    expect(urls).not.toContain(`${SITE_URL}/en/services/linkedin-post`);
   });
 });

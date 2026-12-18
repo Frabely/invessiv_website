@@ -252,7 +252,7 @@ const HOME_SECTIONS = [
     id: "hero",
     copy: {
       de: {
-        title: "Websites, die Vertrauen schaffen und dir Anfragen bringen.",
+        title: "Webseiten, die Vertrauen schaffen und dir Anfragen bringen.",
         description: homeUiDe.heroDescription,
       },
       en: {
@@ -282,7 +282,7 @@ const HOME_SECTIONS = [
     id: "services",
     copy: {
       de: {
-        title: "Was hast du mit deiner Website vor?",
+        title: "Was hast du mit deiner Webseite vor?",
         serviceCards: [
           {
             key: "landing",
@@ -298,8 +298,8 @@ const HOME_SECTIONS = [
           {
             key: "upgrade",
             iconSrc: "/services/compact-site.svg",
-            iconAlt: "Kompakte Website Icon",
-            title: "Kompakte Website",
+            iconAlt: "Kompakte Webseite Icon",
+            title: "Kompakte Webseite",
             ...homeUiDe.servicesCompactWebsiteCard,
             highlight: "alle wichtigen Inhalte in einem stimmigen Webauftritt",
             pricingHint: "Individuelles Angebot nach Aufbau und Umfang",
@@ -308,8 +308,8 @@ const HOME_SECTIONS = [
           {
             key: "web",
             iconSrc: "/services/business-website.svg",
-            iconAlt: "Business Website Icon",
-            title: "Business Website",
+            iconAlt: "Business-Webseite Icon",
+            title: "Business-Webseite",
             ...homeUiDe.servicesBusinessWebsiteCard,
             highlight:
               "eine starke digitale Basis, die mit dem Unternehmen wachsen kann",
@@ -322,8 +322,8 @@ const HOME_SECTIONS = [
             iconAlt: "Wartung und Support Icon",
             title: "Wartung & Support",
             description:
-              "Planbare Pflege, technische Betreuung und kleinere Weiterentwicklungen für deine Website.",
-            fit: "Websites, die nach dem Launch verlässlich betreut und weiterentwickelt werden sollen.",
+              "Planbare Pflege, technische Betreuung und kleinere Weiterentwicklungen für deine Webseite.",
+            fit: "Webseiten, die nach dem Launch verlässlich betreut und weiterentwickelt werden sollen.",
             highlight: "verlässliche Hilfe für laufende Anpassungen",
             pricingHint: "Nach Aufwand oder abgestimmtem Betreuungspaket",
             delivery: "ca. 24h",
@@ -436,10 +436,10 @@ const HOME_SECTIONS = [
           {
             question: "Was ist mit dem kostenlosen Startseitenentwurf gemeint?",
             answer:
-              "Ich gestalte vorab den ersten Bereich deiner Website, also das, was Besucher ohne zu scrollen sehen. Er zeigt auf einen Blick, wer du bist, was du anbietest, wie du deinen Besuchern hilfst und wie sie dich erreichen. So siehst du, wie deine Website wirken kann, bevor du dich für eine Zusammenarbeit entscheidest.",
+              "Ich gestalte vorab den ersten Bereich deiner Webseite, also das, was Besucher ohne zu scrollen sehen. Er zeigt auf einen Blick, wer du bist, was du anbietest, wie du deinen Besuchern hilfst und wie sie dich erreichen. So siehst du, wie deine Webseite wirken kann, bevor du dich für eine Zusammenarbeit entscheidest.",
           },
           {
-            question: "Was kostet es, eine Website erstellen zu lassen?",
+            question: "Was kostet es, eine Webseite erstellen zu lassen?",
             answer:
               "Der Preis hängt vom Umfang ab, deshalb nenne ich dir keinen Preis ins Blaue hinein. Wir sprechen vorher über dein Ziel und den nötigen Aufwand, danach bekommst du ein schriftliches Festpreisangebot ohne versteckte Posten. Alles, was später dazukommt, stimme ich vorher mit dir ab.",
           },
@@ -449,19 +449,19 @@ const HOME_SECTIONS = [
               "Dann sagst du es mir einfach. Der Entwurf ist kostenlos und verpflichtet dich zu nichts. Du entscheidest danach frei, ob wir zusammenarbeiten.",
           },
           {
-            question: "Wem gehört die Website danach?",
+            question: "Wem gehört die Webseite danach?",
             answer:
-              "Dir. Domain, Hosting-Zugänge, Inhalte und der fertige Code laufen über Accounts auf deinen Namen und werden sauber übergeben. Du behältst die volle Kontrolle über deine Website.",
+              "Dir. Domain, Hosting-Zugänge, Inhalte und der fertige Code laufen über Accounts auf deinen Namen und werden sauber übergeben. Du behältst die volle Kontrolle über deine Webseite.",
           },
           {
             question: "Was passiert nach dem Launch?",
             answer:
-              "Nach dem Go-live bist du nicht von mir abhängig. Üblicherweise geht das in eine laufende Wartung oder Betreuung über, wenn du das möchtest. Mir ist wichtig, Kunden auch nach dem Launch verlässlich und professionell weiter zu begleiten. Theoretisch kannst du die Website aber auch einfach übernehmen und ohne weitere Zusammenarbeit weiterlaufen lassen. Wir entscheiden dann gemeinsam, was für dich sinnvoll ist.",
+              "Nach dem Go-live bist du nicht von mir abhängig. Üblicherweise geht das in eine laufende Wartung oder Betreuung über, wenn du das möchtest. Mir ist wichtig, Kunden auch nach dem Launch verlässlich und professionell weiter zu begleiten. Theoretisch kannst du die Webseite aber auch einfach übernehmen und ohne weitere Zusammenarbeit weiterlaufen lassen. Wir entscheiden dann gemeinsam, was für dich sinnvoll ist.",
           },
           {
             question: "Welche Tools setzt du ein?",
             answer:
-              "Deine Website entsteht nicht in einem Baukasten wie WordPress, Wix oder Jimdo, sondern wird individuell programmiert, in der Regel mit Next.js. So bist du an keine Vorlage und keine Plattform gebunden, und die Seite lädt schnell. KI nutze ich als Werkzeug, um schneller umzusetzen. Konzept, Gestaltung und Qualitätskontrolle bleiben bei mir.",
+              "Deine Webseite entsteht nicht in einem Baukasten wie WordPress, Wix oder Jimdo, sondern wird individuell programmiert, in der Regel mit Next.js. So bist du an keine Vorlage und keine Plattform gebunden, und die Seite lädt schnell. KI nutze ich als Werkzeug, um schneller umzusetzen. Konzept, Gestaltung und Qualitätskontrolle bleiben bei mir.",
           },
           {
             question: "Kann ich Inhalte später selbst ändern?",
@@ -477,7 +477,7 @@ const HOME_SECTIONS = [
             question:
               "Kümmerst du dich um Impressum, Datenschutz und Cookie-Hinweis?",
             answer:
-              "Ich baue Impressum und Datenschutzerklärung als eigene Seiten ein und verlinke sie überall, wo sie hingehören. Einen Cookie-Hinweis braucht deine Website nur, wenn sie Cookies oder Tracking nutzt; das klären wir vorher. Die rechtlichen Texte selbst lieferst du, zum Beispiel aus einem Generator, denn eine Rechtsberatung ersetze ich nicht.",
+              "Ich baue Impressum und Datenschutzerklärung als eigene Seiten ein und verlinke sie überall, wo sie hingehören. Einen Cookie-Hinweis braucht deine Webseite nur, wenn sie Cookies oder Tracking nutzt; das klären wir vorher. Die rechtlichen Texte selbst lieferst du, zum Beispiel aus einem Generator, denn eine Rechtsberatung ersetze ich nicht.",
           },
           {
             question: "Was brauche ich von dir für einen sauberen Start?",
@@ -586,8 +586,8 @@ const HOME_SECTIONS = [
           projectScopeLabel: "Leistungsmodell (optional)",
           projectScopeOptions: {
             [CONTACT_PROJECT_SCOPE.LandingPage]: "Landingpage",
-            [CONTACT_PROJECT_SCOPE.CompactWebsite]: "Kompakte Website",
-            [CONTACT_PROJECT_SCOPE.BusinessWebsite]: "Business Website",
+            [CONTACT_PROJECT_SCOPE.CompactWebsite]: "Kompakte Webseite",
+            [CONTACT_PROJECT_SCOPE.BusinessWebsite]: "Business-Webseite",
           },
           messageLabel: "Worum geht es? (optional)",
           messagePlaceholder: "Zwei Sätze reichen.",
@@ -670,7 +670,7 @@ const HOME_SECTIONS = [
     copy: {
       de: {
         description:
-          "Ich gestalte Websites für Dienstleister und kleine Unternehmen. Deine Besucher verstehen dein Angebot und finden einen direkten Weg für ihre Anfragen.",
+          "Ich gestalte Webseiten für Dienstleister und kleine Unternehmen. Deine Besucher verstehen dein Angebot und finden einen direkten Weg für ihre Anfragen.",
         navColumn: { title: "Menü", links: [] },
       },
       en: {

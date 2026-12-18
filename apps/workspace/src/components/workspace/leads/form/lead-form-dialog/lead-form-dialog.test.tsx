@@ -383,9 +383,9 @@ describe("LeadFormDialog", () => {
       />,
     );
 
-    const websiteInput = screen.getByLabelText("Website");
+    const websiteInput = screen.getByLabelText("Webseite");
     const websiteButton = screen.getByRole("button", {
-      name: "Website öffnen",
+      name: "Webseite öffnen",
     });
 
     expect(websiteButton).toBeDisabled();

@@ -156,7 +156,7 @@ export function ProcessSection({
             const parsedResult = parseProcessField(step.result);
 
             return (
-              <article
+              <div
                 className={styles.step}
                 data-process-step="true"
                 key={step.step}
@@ -195,7 +195,7 @@ export function ProcessSection({
                     </div>
                   ) : null}
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

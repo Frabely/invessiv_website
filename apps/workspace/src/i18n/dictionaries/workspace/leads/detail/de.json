@@ -11,7 +11,7 @@
     "email": "E-Mail",
     "phone": "Telefon",
     "company": "Unternehmen",
-    "website": "Website",
+    "website": "Webseite",
     "owner": "Owner",
     "source": "Quelle",
     "score": "Score",
@@ -32,7 +32,7 @@
   },
   "empty": {
     "phone": "Keine Telefonnummer",
-    "website": "Keine Website",
+    "website": "Keine Webseite",
     "category": "Keine Kategorie",
     "socialProfiles": "Keine Social Profiles",
     "email": "Keine E-Mail",

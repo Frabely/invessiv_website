@@ -31,8 +31,9 @@ Ergänzt `apps/web/src/components/AGENTS.md` und die Marketing-Routen-Regeln.
   (gefehlt → entstanden → Kunden) mit hervorgehobenem Kernwort (`lead`/`keyword`/`trail`) und ein Satz Hinweis,
   rechts pro Projekt eine Karte mit Collage aus den ersten drei `shots` (Übersicht vorn) und Name/Branche direkt
   darunter in derselben Karte. Die Karte ist der Sprunglink zur Referenz. Keine zweite Einleitung daneben.
-- Das Keyword „Webdesign-Referenzen“ steht in Meta-Title, Description und als `kicker` über der H1. Der Kicker nutzt
-  die geteilte `EyebrowPill` (`components/shared/eyebrow-pill/`), kein eigenes Kicker-Markup.
+- Das Keyword „Webdesign-Referenzen“ steht in Meta-Title, Description und als `kicker` am Anfang der H1 (optisch
+  darüber, semantisch Teil der Überschrift). Der Kicker nutzt die geteilte `EyebrowPill` mit `as="span"`
+  (`components/shared/eyebrow-pill/`), kein eigenes Kicker-Markup.
 - Die drei Hero-Fragen heben ihr Kernwort mit einem blauen Marker (`--color-cta`) hervor.
 
 ## Home-Referenzabschnitt

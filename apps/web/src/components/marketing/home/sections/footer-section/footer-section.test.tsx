@@ -41,6 +41,11 @@ describe("FooterSection", () => {
     ).toBe("/de/references");
     expect(screen.queryByRole("link", { name: "Invessiv" })).toBeNull();
     expect(
+      screen
+        .getByRole("contentinfo")
+        .querySelector('a[href*="/services/linkedin-post"]'),
+    ).toBeNull();
+    expect(
       screen.getByText("Invessiv", { selector: "p" }).closest("a"),
     ).toBeNull();
     expect(screen.getByText("Moritz Hecht")).toBeTruthy();

@@ -29,6 +29,10 @@ export const COMPANY_SOCIAL_LINKEDIN =
 export const COMPANY_SOCIAL_LINKEDIN_ORGANIZATION =
   "https://www.linkedin.com/company/invessiv/";
 export const COMPANY_SOCIAL_INSTAGRAM = "https://www.instagram.com/invessiv/";
+export const COMPANY_ORGANIZATION_SAME_AS = [
+  COMPANY_SOCIAL_LINKEDIN_ORGANIZATION,
+  COMPANY_SOCIAL_INSTAGRAM,
+];
 export const COMPANY_CALENDLY =
   "https://calendly.com/service-invessiv-cxf5/30min";
 

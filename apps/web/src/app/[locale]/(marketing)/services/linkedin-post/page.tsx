@@ -35,7 +35,7 @@ export async function generateMetadata({
   const { title, description, imageAlt, imageHeight, imageUrl, imageWidth } =
     getLinkedInPostMetaContent(locale);
 
-  return createPageMetadata({
+  const metadata = createPageMetadata({
     absoluteTitle: true,
     title,
     description,
@@ -52,6 +52,8 @@ export async function generateMetadata({
       width: imageWidth,
     },
   });
+
+  return { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function LinkedInPostRoute({

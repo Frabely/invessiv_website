@@ -34,7 +34,7 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
     landingServiceHref: "/de/services/landing-page",
     imprintHref: "/de/imprint",
     imprintPageTitle: "Impressum",
-    heading: "Was hast du mit deiner Website vor?",
+    heading: "Was hast du mit deiner Webseite vor?",
     detailLinkLabel: "Mehr zu Landingpages",
     growthChip:
       "Unser Angebot mit maßgeschneiderten Funktionen erlebbar machen",
@@ -67,13 +67,13 @@ const LOCALE_EXPECTATIONS: LocaleExpectation[] = [
       "Ein geschützter Bereich für Kunden",
     ],
     webDescription:
-      "Für einen größeren Auftritt mit vielen Leistungen, mehreren Standorten oder eigenen Funktionen. Die Website hilft Besuchern, das passende Angebot zu finden und direkt anzufragen.",
+      "Für einen größeren Auftritt mit vielen Leistungen, mehreren Standorten oder eigenen Funktionen. Die Webseite hilft Besuchern, das passende Angebot zu finden und direkt anzufragen.",
     navAriaLabel: "Hauptnavigation",
     privacyPageTitle: "Datenschutzerklärung",
     privacyHref: "/de/privacy",
     skipLinkLabel: "Direkt zum Hauptinhalt springen",
     termsHref: "/de/terms",
-    webTitle: "Business Website",
+    webTitle: "Business-Webseite",
   },
   {
     localePath: "/en",

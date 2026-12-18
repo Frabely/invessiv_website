@@ -106,6 +106,7 @@ export function HomePage() {
             target: AnalyticsTarget.Services,
           }}
           secondaryCtaHref={SECTION_HREFS.services}
+          tagInTitle
           title={heroSection.title}
           visualSlot={<HomeHeroPhoto alt={ui.heroVisualAriaLabel} />}
         />

@@ -1,25 +1,16 @@
-import {
-  COMPANY,
-  COMPANY_SOCIAL_INSTAGRAM,
-  COMPANY_SOCIAL_LINKEDIN,
-} from "@/config/company";
 import type { Locale } from "@/config/i18n";
 import { getLandingFaqContent } from "@/i18n/dictionaries/landing/faq";
 import { getLandingMetaContent } from "@/i18n/dictionaries/landing/meta";
 import { getLandingPricingContent } from "@/i18n/dictionaries/landing/pricing";
 import { getLandingStructuredDataContent } from "@/i18n/dictionaries/landing/structured-data";
-import { SITE_LOGO_URL, SITE_URL } from "@/lib/site-metadata";
+import { createOrganizationStructuredData } from "@/lib/seo/organization-structured-data";
+import { SITE_URL } from "@/lib/site-metadata";
 
 type LeadTime = {
   "@type": "QuantitativeValue";
   maxValue: number;
   minValue: number;
   unitCode: "DAY";
-};
-
-const PHONE_DISPLAY_BY_LOCALE: Record<Locale, string> = {
-  de: COMPANY.contact.phoneDisplayDe,
-  en: COMPANY.contact.phoneDisplayEn,
 };
 
 export function parseLeadTime(durationValue: string): LeadTime {
@@ -40,7 +31,8 @@ export function parseLeadTime(durationValue: string): LeadTime {
 }
 
 export function createLandingStructuredData(locale: Locale) {
-  const organizationId = `${SITE_URL}#organization`;
+  const organization = createOrganizationStructuredData(locale);
+  const organizationId = organization["@id"];
   const pageUrl = `${SITE_URL}/${locale}/services/landing-page`;
   const servicesUrl = `${SITE_URL}/${locale}#services`;
   const serviceId = `${pageUrl}#service`;
@@ -55,16 +47,7 @@ export function createLandingStructuredData(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": organizationId,
-        name: COMPANY.brandName,
-        url: SITE_URL,
-        logo: SITE_LOGO_URL,
-        email: COMPANY.contact.email,
-        telephone: PHONE_DISPLAY_BY_LOCALE[locale],
-        sameAs: [COMPANY_SOCIAL_LINKEDIN, COMPANY_SOCIAL_INSTAGRAM],
-      },
+      { ...organization },
       {
         "@type": "Service",
         "@id": serviceId,
